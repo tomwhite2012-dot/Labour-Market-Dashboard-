@@ -1,0 +1,43 @@
+{
+ "club": "FUL",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Leno, Iwobi and Affengruber all started in Fulham's 1-2 home defeat to Bournemouth. Fulham play last in GW13, at Spurs on Thursday.",
+ "claims": [
+  {
+   "player_id": 250,
+   "player": "Leno",
+   "text": "Started in goal against Bournemouth.",
+   "source_name": "WhoScored, Fulham vs Bournemouth confirmed line-ups",
+   "source_url": "https://www.whoscored.com/news/yR-54ZciLkm3zVVqyTICkA/show/cng112-20261129-fulham-vs-bournemouth-confirmed-lineup-1795957281",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 261,
+   "player": "Iwobi",
+   "text": "Started in the attacking line behind Muniz.",
+   "source_name": "WhoScored, Fulham vs Bournemouth confirmed line-ups",
+   "source_url": "https://www.whoscored.com/news/yR-54ZciLkm3zVVqyTICkA/show/cng112-20261129-fulham-vs-bournemouth-confirmed-lineup-1795957281",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 640,
+   "player": "Affengruber",
+   "text": "Started in the back four.",
+   "source_name": "WhoScored, Fulham vs Bournemouth confirmed line-ups",
+   "source_url": "https://www.whoscored.com/news/yR-54ZciLkm3zVVqyTICkA/show/cng112-20261129-fulham-vs-bournemouth-confirmed-lineup-1795957281",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 250,
+   "player": "Leno",
+   "text": "Bournemouth won 2-1 at Craven Cottage. The live blog shows Tavernier scoring and a late Bournemouth red card.",
+   "source_name": "VAVEL, Fulham 1-2 Bournemouth",
+   "source_url": "https://www.vavel.com/en-us/soccer/2026/11/29/1281317-fulham-vs-bournemouth-live-score-premier-league.html",
+   "date": "2026-11-29",
+   "tag": "rumour"
+  }
+ ]
+}

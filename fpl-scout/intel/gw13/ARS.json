@@ -1,0 +1,34 @@
+{
+ "club": "ARS",
+ "generated": "2026-11-29T20:45Z",
+ "summary": "Rice missed the 2-2 with City with a dead leg. Arteta says he should be fit in a 'matter of days', but Sports Mole says it remains to be seen whether he makes Brentford on Wednesday. Calafiori was booked early and taken off at half-time. No reason was given.",
+ "claims": [
+  {
+   "player_id": 13,
+   "player": "Rice",
+   "text": "Arteta: Rice has a dead leg and it should be a 'matter of days' before he is fully fit. Sports Mole: 'it remains to be seen if he will recover in time to face Brentford in midweek'. No concern for the derby on 6 Dec.",
+   "source_name": "Sports Mole, why Rice is absent",
+   "source_url": "https://sportsmole.co.uk/football/arsenal/news/why-are-rice-cherki-absent-from-arsenal-man-city_610137.html",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 13,
+   "player": "Rice",
+   "text": "FPL flag: 75% chance of playing, added 16:30 on 29 Nov. Arteta said the City game 'came too soon'. Advice: don't sell.",
+   "source_name": "The False 9, FPL GW13 injury news",
+   "source_url": "https://thefalse9.com/2026/11/fpl-gw13-injury-news-29-november.html",
+   "date": "2026-11-29",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 8,
+   "player": "Calafiori",
+   "text": "Came off at half-time against City after an early booking. No reason was given, so it's not known to be an injury.",
+   "source_name": "NBC Sports, Arsenal vs Man City ratings",
+   "source_url": "https://www.nbcsports.com/soccer/news/player-ratings-arsenal-vs-manchester-city",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  }
+ ]
+}

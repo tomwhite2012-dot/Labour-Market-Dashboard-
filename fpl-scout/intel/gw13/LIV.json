@@ -1,0 +1,49 @@
+{
+ "club": "LIV",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Gakpo will probably miss Sunderland: Iraola says this kind of injury normally takes two or three weeks, which makes 2 December the earliest date, not the likely one. Szoboszlai scored and was player of the match in the 1-1 derby, though he was used deeper. Mac Allister started and made a stoppage-time block. He is one yellow card away from a ban.",
+ "claims": [
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Iraola (27 Nov): 'Cody, this kind of injury is normally two or three weeks.' Ruled out of the derby. The False 9 rates him a doubt for Sunderland on 2 Dec and targets Chelsea on 5 Dec.",
+   "source_name": "The False 9, Gakpo injury update",
+   "source_url": "https://thefalse9.com/2026/11/cody-gakpo-injury-update-two-three-weeks-everton-27-november.html",
+   "date": "2026-11-27",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.3,
+    "gameweeks": [
+     13
+    ]
+   }
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "FPL lists him as back on 2 December, but 'a date, not a promise'. Advice is to leave him alone before the deadline.",
+   "source_name": "The False 9, FPL GW13 injury news",
+   "source_url": "https://thefalse9.com/2026/11/fpl-gw13-injury-news-29-november.html",
+   "date": "2026-11-29",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 368,
+   "player": "Szoboszlai",
+   "text": "Scored after 5 minutes and was Liverpool's player of the match in the 1-1 draw at Everton, but SI noted he struggled when played in a defensive midfield role.",
+   "source_name": "Sky Sports, Everton 1-1 Liverpool",
+   "source_url": "https://www.skysports.com/football/everton-vs-liverpool/report/559557",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 372,
+   "player": "Mac Allister",
+   "text": "Started at Everton and made a stoppage-time block that saved the point. SI rated him 7.0 but called it an uncomfortable performance.",
+   "source_name": "SI, Liverpool player ratings vs Everton",
+   "source_url": "https://www.si.com/soccer/liverpool-player-ratings-vs-everton-own-goal-spoils-merseyside-derby-11-29-26",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  }
+ ]
+}

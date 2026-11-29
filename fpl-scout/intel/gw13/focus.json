@@ -1,0 +1,314 @@
+{
+ "gw": 13,
+ "clubs": [
+  {
+   "club": "LIV",
+   "score": 8,
+   "players": [
+    {
+     "id": 367,
+     "name": "Gakpo",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Calf injury - Expected back 2 Dec"
+    },
+    {
+     "id": 368,
+     "name": "Szoboszlai",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 372,
+     "name": "Mac Allister",
+     "pos": "MID",
+     "why": [
+      "short-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "FUL",
+   "score": 7,
+   "players": [
+    {
+     "id": 250,
+     "name": "Leno",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 261,
+     "name": "Iwobi",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 640,
+     "name": "Affengruber",
+     "pos": "DEF",
+     "why": [
+      "backup claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "IPS",
+   "score": 7,
+   "players": [
+    {
+     "id": 591,
+     "name": "Enciso",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 316,
+     "name": "Emersonn",
+     "pos": "FWD",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "BRE",
+   "score": 7,
+   "players": [
+    {
+     "id": 87,
+     "name": "Ajer",
+     "pos": "DEF",
+     "why": [
+      "medium-term pick",
+      "recommended claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 85,
+     "name": "Van den Berg",
+     "pos": "DEF",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "COV",
+   "score": 5,
+   "players": [
+    {
+     "id": 91,
+     "name": "Pinnock",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 598,
+     "name": "Cherif",
+     "pos": "FWD",
+     "why": [
+      "backup claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CHE",
+   "score": 5,
+   "players": [
+    {
+     "id": 165,
+     "name": "João Pedro",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Thigh injury - Unknown return date"
+    },
+    {
+     "id": 170,
+     "name": "Emegha",
+     "pos": "FWD",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "LEE",
+   "score": 5,
+   "players": [
+    {
+     "id": 330,
+     "name": "Bogle",
+     "pos": "DEF",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "s",
+     "news": "Suspended until 5 Dec"
+    },
+    {
+     "id": 338,
+     "name": "Ampadu",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "ARS",
+   "score": 4,
+   "players": [
+    {
+     "id": 8,
+     "name": "Calafiori",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 13,
+     "name": "Rice",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "d",
+     "news": "Unspecified injury - 75% chance of playing"
+    }
+   ]
+  },
+  {
+   "club": "NFO",
+   "score": 4,
+   "players": [
+    {
+     "id": 472,
+     "name": "Murillo",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 486,
+     "name": "McAtee",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "TOT",
+   "score": 3,
+   "players": [
+    {
+     "id": 502,
+     "name": "Robertson",
+     "pos": "DEF",
+     "why": [
+      "backup claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CRY",
+   "score": 2,
+   "players": [
+    {
+     "id": 222,
+     "name": "Strand Larsen",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "MCI",
+   "score": 2,
+   "players": [
+    {
+     "id": 389,
+     "name": "Matheus N.",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  }
+ ]
+}

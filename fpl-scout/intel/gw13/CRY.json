@@ -1,0 +1,25 @@
+{
+ "club": "CRY",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Palace are bottom after a sixth straight league defeat, 3-2 at home to Hull. Strand Larsen scored late. Frank made seven changes after Thursday's European game against Real Sociedad. Next is Chelsea away on Wednesday.",
+ "claims": [
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
+   "text": "Scored a late consolation in the 2-3 home defeat to Hull, then called the performance 'embarrassing'.",
+   "source_name": "Sky Sports, Crystal Palace 2-3 Hull",
+   "source_url": "https://www.skysports.com/football/news/13613228/crystal-palace-2-3-hull-city-oli-mcburnie-stars-as-tigers-pile-misery-on-thomas-franks-bottom-of-the-table-eagles",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
+   "text": "Frank made seven changes from the side that beat Real Sociedad three days earlier. Palace's European games mean rotation risk.",
+   "source_name": "Crystal Palace, match report",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-reports-crystal-palace-hull-city-november-2026/",
+   "date": "2026-11-29",
+   "tag": "confirmed"
+  }
+ ]
+}

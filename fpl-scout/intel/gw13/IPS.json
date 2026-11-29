@@ -1,0 +1,34 @@
+{
+ "club": "IPS",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Enciso was man of the match against Villa, with the corner for the first goal and the assist for the second. He is on corners. Emersonn scored and hit the post, but came off after 74 minutes. O'Neil said he looked better for being rested the week before, so his minutes are being managed.",
+ "claims": [
+  {
+   "player_id": 591,
+   "player": "Enciso",
+   "text": "Man of the match (8/10) in the 2-2 with Villa: his corner led to the first goal and he set up Leif Davis for the second. He took Ipswich's corners. Five league goal involvements this season.",
+   "source_name": "The False 9, Ipswich player ratings vs Villa",
+   "source_url": "https://thefalse9.com/2026/11/ipswich-player-ratings-vs-aston-villa-enciso-28-november.html",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 316,
+   "player": "Emersonn",
+   "text": "Scored the equaliser and hit the post, booked at 69', replaced at 74'. O'Neil: 'looked better for his rest last week'. That was his third league goal of the season.",
+   "source_name": "The False 9, Ipswich player ratings vs Villa",
+   "source_url": "https://thefalse9.com/2026/11/ipswich-player-ratings-vs-aston-villa-enciso-28-november.html",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 316,
+   "player": "Emersonn",
+   "text": "Scored after Villa failed to clear an Enciso corner. Ipswich came from behind twice.",
+   "source_name": "Sky Sports, Ipswich 2-2 Aston Villa",
+   "source_url": "https://www.skysports.com/football/ipswich-town-vs-aston-villa/7036744804794087232",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  }
+ ]
+}

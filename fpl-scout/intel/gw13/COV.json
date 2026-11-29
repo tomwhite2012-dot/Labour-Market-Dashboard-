@@ -1,0 +1,25 @@
+{
+ "club": "COV",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Coventry lost 3-0 at Leeds. Pinnock played the full 90. Cherif started but went off after 63 minutes. Ipswich come to Coventry first in GW13, on Tuesday night.",
+ "claims": [
+  {
+   "player_id": 91,
+   "player": "Pinnock",
+   "text": "Played 90 minutes in the 3-0 defeat at Leeds.",
+   "source_name": "xg.football, Leeds v Coventry",
+   "source_url": "https://xg.football/matches/leeds-coventry-2026-11-28",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 598,
+   "player": "Cherif",
+   "text": "Started up front and threatened early, but was substituted on 63 minutes.",
+   "source_name": "Yorkshire Post, Leeds 3-0 Coventry",
+   "source_url": "https://www.yorkshirepost.co.uk/sport/football/leeds-united/leeds-united-machine-gives-hope-europe-can-be-reached-after-3-0-coventry-city-win-9380814",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  }
+ ]
+}

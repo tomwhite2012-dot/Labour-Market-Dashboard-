@@ -1,0 +1,16 @@
+{
+ "club": "NFO",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Forest beat Chelsea 3-2. Gibbs-White scored twice and Schlager was the best player on the pitch. Murillo played and had a volley deflected. McAtee wasn't mentioned in the reports I could read.",
+ "claims": [
+  {
+   "player_id": 472,
+   "player": "Murillo",
+   "text": "Played in the 3-2 win over Chelsea and had a deflected volley after the break.",
+   "source_name": "West London Sport, Chelsea player ratings",
+   "source_url": "https://www.westlondonsport.com/chelsea/football-nottingham-forest-chelsea-player-ratings-3-2",
+   "date": "2026-11-27",
+   "tag": "confirmed"
+  }
+ ]
+}

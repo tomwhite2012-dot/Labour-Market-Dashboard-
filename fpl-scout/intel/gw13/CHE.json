@@ -1,0 +1,61 @@
+{
+ "club": "CHE",
+ "generated": "2026-11-29T20:45Z",
+ "summary": "Emegha came on at half-time for Welbeck and scored twice in the 3-2 defeat at Forest. That's three goals in two games, and Alonso praised his impact, but he hasn't said whether Emegha starts against Palace. Pundits are calling for him to start. João Pedro is still out until around the New Year.",
+ "claims": [
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Came on for Welbeck at half-time and scored twice in the 3-2 defeat at Forest. Alonso: 'He is having a good impact in the last two games.'",
+   "source_name": "Brit Brief, Alonso backs Emegha",
+   "source_url": "https://britbrief.co.uk/sports/football/alonso-backs-emegha-to-lift-chelsea-out-of-slump.html",
+   "date": "2026-11-27",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Rated Chelsea's best player after his half-time introduction and second-half double.",
+   "source_name": "The False 9, Chelsea player ratings vs Forest",
+   "source_url": "https://thefalse9.com/2026/11/chelsea-player-ratings-vs-nottingham-forest-emegha-27-november.html",
+   "date": "2026-11-27",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Pundits agree he should start against Palace on Wednesday. This is opinion, not team news.",
+   "source_name": "Goal, English media on Emegha",
+   "source_url": "https://www.goal.com/en/news/english-media-reach-same-conclusion-on-emegha-after-stunning-display/blt3893ad4e9121193a",
+   "date": "2026-11-28",
+   "tag": "fan_speculation"
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso: out for at least a few more weeks, now targeting a New Year comeback (carried over from GW12 intel).",
+   "source_name": "3 Added Minutes, GW12 injury news",
+   "source_url": "https://www.3addedminutes.com/sport/football/arsenal-fc/raya-gakpo-joao-pedro-fantasy-premier-league-injury-news-9375205",
+   "date": "2026-11-26",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     13,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Still flagged with a thigh injury and no return date. He is the most-owned injured player.",
+   "source_name": "The False 9, FPL GW13 injury news",
+   "source_url": "https://thefalse9.com/2026/11/fpl-gw13-injury-news-29-november.html",
+   "date": "2026-11-29",
+   "tag": "rumour"
+  }
+ ]
+}

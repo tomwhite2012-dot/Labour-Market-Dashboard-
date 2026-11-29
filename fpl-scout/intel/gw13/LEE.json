@@ -1,0 +1,31 @@
+{
+ "club": "LEE",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Bogle was booked for the fifth time against Coventry and misses Wednesday's trip to Man City only. He is available again for Ipswich at home on 5 December.",
+ "claims": [
+  {
+   "player_id": 330,
+   "player": "Bogle",
+   "text": "Fifth league yellow of the season (56') against Coventry, so a one-match ban for the trip to Manchester City.",
+   "source_name": "LUFC News, Bogle suspended for Man City",
+   "source_url": "https://www.lufcnews.co.uk/jayden-bogle-suspended-leeds-manchester-city/",
+   "date": "2026-11-28",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     13
+    ]
+   }
+  },
+  {
+   "player_id": 330,
+   "player": "Bogle",
+   "text": "Receives fifth yellow card, a one-game suspension.",
+   "source_name": "theScore, Bogle fifth yellow",
+   "source_url": "https://www.thescore.com/news/3669134/leeds-uniteds-jayden-bogle-receives-fifth-yellow-card",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  }
+ ]
+}

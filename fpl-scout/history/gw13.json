@@ -1,0 +1,128 @@
+{
+ "gw": 13,
+ "generated": "2026-11-29T19:19+00:00",
+ "horizon": [
+  13,
+  14,
+  15
+ ],
+ "verdict": "SWAP",
+ "moves": [
+  {
+   "in": 87,
+   "out": 330,
+   "gain": 2.38,
+   "gain_raw": 2.97,
+   "gain_view": 2.38,
+   "gain_next": 3.15,
+   "bar": 1.5,
+   "bar_reason": "no rival is likely to want Bogle (plenty of better free agents)",
+   "soft_lock": false,
+   "fpl": "agrees",
+   "backups": [
+    {
+     "id": 640,
+     "gain": 2.19,
+     "p_land": 0.06
+    },
+    {
+     "id": 502,
+     "gain": 2.13,
+     "p_land": 0.03
+    }
+   ],
+   "p_land": 0.85,
+   "threats": [
+    "Nicky Halibutt"
+   ]
+  },
+  {
+   "in": 316,
+   "out": 170,
+   "gain": 2.51,
+   "gain_raw": 3.14,
+   "gain_view": 2.89,
+   "gain_next": 0.68,
+   "bar": 1.5,
+   "bar_reason": "no rival is likely to want Emegha (plenty of better free agents)",
+   "soft_lock": false,
+   "fpl": "disagrees",
+   "backups": [
+    {
+     "id": 598,
+     "gain": 1.67,
+     "p_land": 0.36
+    }
+   ],
+   "p_land": 0.64,
+   "threats": [
+    "Nicky Halibutt"
+   ]
+  }
+ ],
+ "short_term": {
+  "in": 372,
+  "out": 261,
+  "gain": 0.1,
+  "gain_raw": 0.13,
+  "gain_view": 0.2,
+  "gain_next": 0.52,
+  "bar": 2.5,
+  "bar_reason": "rivals would likely claim Iwobi (would be a decent free agent)",
+  "soft_lock": false,
+  "fpl": "agrees",
+  "meets_threshold": false,
+  "threats": []
+ },
+ "medium_term": {
+  "in": 87,
+  "out": 330,
+  "gain": 2.38,
+  "gain_raw": 2.97,
+  "gain_view": 2.38,
+  "gain_next": 3.15,
+  "bar": 1.5,
+  "bar_reason": "no rival is likely to want Bogle (plenty of better free agents)",
+  "soft_lock": false,
+  "fpl": "agrees",
+  "meets_threshold": true,
+  "threats": [
+   "Nicky Halibutt"
+  ]
+ },
+ "intel_effects": [
+  {
+   "player_id": 367,
+   "effect": "avail",
+   "value": 0.3,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "thefalse9.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 330,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "lufcnews.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "3addedminutes.com"
+   ],
+   "ignored": 0
+  }
+ ]
+}

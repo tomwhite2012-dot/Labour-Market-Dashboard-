@@ -1,0 +1,25 @@
+{
+ "club": "BRE",
+ "generated": "2026-11-29T20:30Z",
+ "summary": "Ajer started and scored from a corner in Brentford's 4-0 win at Old Trafford. He is a nailed starter in form going into Arsenal at home.",
+ "claims": [
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Scored Brentford's third from close range after a corner (82') in the 4-0 win at Manchester United.",
+   "source_name": "Manchester United, match report",
+   "source_url": "https://www.manutd.com/en/news/match-report-united-0-brentford-4-on-28-november",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Scorers: Wilson 19', 32', Ajer 82', Schade 90+1'. It was Brentford's first league away win of the season.",
+   "source_name": "Sky Sports, Man Utd 0-4 Brentford",
+   "source_url": "https://www.skysports.com/football/manchester-united-vs-brentford/report/559561",
+   "date": "2026-11-28",
+   "tag": "confirmed"
+  }
+ ]
+}
