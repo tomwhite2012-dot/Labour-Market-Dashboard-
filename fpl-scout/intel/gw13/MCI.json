@@ -1,7 +1,7 @@
 {
  "club": "MCI",
- "generated": "2026-11-29T20:30Z",
- "summary": "Matheus Nunes started at left-back in the 2-2 at Arsenal. SportBible rated him 6/10, City's lowest-rated starter. City host Leeds on Wednesday.",
+ "generated": "2026-11-30T16:30Z",
+ "summary": "Semenyo is back in training, but reports disagree on whether he'll be involved against Leeds on Wednesday. At most he's likely to come off the bench. Matheus Nunes started at left-back at Arsenal.",
  "claims": [
   {
    "player_id": 389,
@@ -11,6 +11,24 @@
    "source_url": "https://www.sportbible.com/football/premier-league/arsenal-vs-man-city-player-ratings-premier-league-816402-20261129",
    "date": "2026-11-29",
    "tag": "confirmed"
+  },
+  {
+   "player_id": 397,
+   "player": "Semenyo",
+   "text": "Maresca said Semenyo is close to returning and could feature against Leeds on Wednesday.",
+   "source_name": "Dongqiudi",
+   "source_url": "https://m.dongqiudi.com/en/news/291052",
+   "date": "2026-11-30",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 397,
+   "player": "Semenyo",
+   "text": "City are still waiting for clarity on Semenyo's fitness before Leeds. Two predicted-lineup pieces (Khelnow, Tips.gg) list him as out.",
+   "source_name": "Dave Sport, Man City v Leeds injury news",
+   "source_url": "https://dave.sport/news/man-city-v-leeds-injury-news-december-2026/",
+   "date": "2026-11-30",
+   "tag": "rumour"
   }
  ]
 }

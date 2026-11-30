@@ -50,23 +50,23 @@
   ],
   "final_claims": [
     {
-      "in": 170,
-      "out": 464
+      "in": 87,
+      "out": 330
     },
     {
-      "in": 271,
-      "out": 464
+      "in": 460,
+      "out": 261
     },
     {
-      "in": 591,
-      "out": 157
+      "in": 95,
+      "out": 261
     },
     {
-      "in": 286,
-      "out": 157
+      "in": 94,
+      "out": 261
     }
   ],
-  "final_claims_gw": 12,
+  "final_claims_gw": 13,
   "decision": {
     "gain_shrink": 0.8,
     "bar_low_demand": 1.5,
@@ -82,5 +82,5 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW12 moves made: Emegha for Wissa and Enciso for Estêvão at waivers, then Iwobi for Hinshelwood as a free-agent pickup (chosen over McAtee for attacking upside: 0.44 xG+xA per 90 and Fulham's corners and free kicks). Hinshelwood should be easy to reclaim if he starts league games. Suggested XI (4-4-2): Leno; Bogle, Murillo, Calafiori, Pinnock; Rice, Enciso, Szoboszlai, Iwobi; Strand Larsen, Emegha. Bench: Horníček, Matheus Nunes, Gakpo, João Pedro."
+  "final_claims_note": "GW13 list (user leaning, 30 Nov; not yet confirmed): 1. Ajer for Bogle (suspended GW13), 2. Willock for Iwobi as a one-game punt on Newcastle v Man United (Maguire banned, United joint-worst defence), 3. Dango for Iwobi, 4. Schade for Iwobi. Semenyo is not claimed this week: he's a doubt for Leeds, and the plan is to look at Willock to Semenyo for GW14 once he has played minutes. Chief's optional extra, Emersonn for Emegha, left out (10-18% to land, FPL disagrees, Emegha scored 12 in GW12)."
 }

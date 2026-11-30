@@ -1,7 +1,7 @@
 {
  "club": "BRE",
- "generated": "2026-11-29T20:30Z",
- "summary": "Ajer started and scored from a corner in Brentford's 4-0 win at Old Trafford. He is a nailed starter in form going into Arsenal at home.",
+ "generated": "2026-11-30T16:30Z",
+ "summary": "Wilson is a major doubt for Arsenal with the knock he picked up at Old Trafford, and Thiago is still suspended. Schade is expected to lead the line. Ajer and Dango Ouattara are in the predicted XI.",
  "claims": [
   {
    "player_id": 87,
@@ -20,6 +20,30 @@
    "source_url": "https://www.skysports.com/football/manchester-united-vs-brentford/report/559561",
    "date": "2026-11-28",
    "tag": "confirmed"
+  },
+  {
+   "player_id": 94,
+   "player": "Schade",
+   "text": "Andrews wouldn't confirm Wilson's availability. Schade is likely to start as the central striker against Arsenal.",
+   "source_name": "Sports Mole, Brentford predicted lineup vs Arsenal",
+   "source_url": "https://www.sportsmole.co.uk/football/brentford/predicted-lineups/no-thiago-what-about-wilson-predicted-brentford-xi-vs-arsenal_610215.html",
+   "date": "2026-11-30",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     13
+    ]
+   }
+  },
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Named at centre-back in the predicted XI against Arsenal.",
+   "source_name": "Sports Mole, Brentford predicted lineup vs Arsenal",
+   "source_url": "https://www.sportsmole.co.uk/football/brentford/predicted-lineups/no-thiago-what-about-wilson-predicted-brentford-xi-vs-arsenal_610215.html",
+   "date": "2026-11-30",
+   "tag": "rumour"
   }
  ]
 }
