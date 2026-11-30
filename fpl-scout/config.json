@@ -51,7 +51,7 @@
   "final_claims": [
     {
       "in": 87,
-      "out": 330
+      "out": 91
     },
     {
       "in": 460,
@@ -82,5 +82,5 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW13 list (user leaning, 30 Nov; not yet confirmed): 1. Ajer for Bogle (suspended GW13), 2. Willock for Iwobi as a one-game punt on Newcastle v Man United (Maguire banned, United joint-worst defence), 3. Dango for Iwobi, 4. Schade for Iwobi. Semenyo is not claimed this week: he's a doubt for Leeds, and the plan is to look at Willock to Semenyo for GW14 once he has played minutes. Chief's optional extra, Emersonn for Emegha, left out (10-18% to land, FPL disagrees, Emegha scored 12 in GW12). Suggested GW13 XI (4-4-2), assuming Ajer and Willock land: Horníček; Murillo, Pinnock, Ajer, Calafiori; Enciso, Willock, Szoboszlai, Rice; Strand Larsen, Emegha. Bench: Leno (GK), then Matheus Nunes, Gakpo, João Pedro. If Ajer fails, Matheus Nunes starts in his place and Bogle (suspended) goes last on the bench. Gakpo (calf, Chelsea on 5 Dec is the likely return) and João Pedro (thigh) are not expected to play in GW13."
+  "final_claims_note": "GW13 list (user, 30 Nov): 1. Ajer for Pinnock (Bogle kept: banned for GW13 only, 67 pts, Leeds defence strong; model: Ajer for Pinnock +2.0 over the 5-GW view against +1.1 for Ajer for Bogle, though Ajer for Bogle wins GW13 by about 2 points). 2. Willock for Iwobi as a one-game punt on Newcastle v Man United, 3. Dango for Iwobi, 4. Schade for Iwobi. No backup defender: Affengruber and Robertson are only marginally better than Pinnock. Semenyo not claimed this week (doubt for Leeds); look at Willock to Semenyo for GW14. Suggested GW13 XI (4-4-2) if both land: Horníček; Murillo, Ajer, Calafiori, Matheus Nunes; Enciso, Willock, Szoboszlai, Rice; Strand Larsen, Emegha. Bench: Leno (GK), then Gakpo, João Pedro, Bogle (suspended). If Ajer fails, Pinnock takes his place in the XI. Gakpo (calf, Chelsea on 5 Dec is the likely return) and João Pedro (thigh) are not expected to play in GW13."
 }
