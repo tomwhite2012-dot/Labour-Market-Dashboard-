@@ -1,6 +1,6 @@
 {
  "gw": 13,
- "generated": "2026-11-30T16:07+00:00",
+ "generated": "2026-11-30T16:15+00:00",
  "horizon": [
   13,
   14,
@@ -23,38 +23,15 @@
     {
      "id": 640,
      "gain": 2.18,
-     "p_land": 0.06
+     "p_land": 0.14
     },
     {
      "id": 502,
      "gain": 2.12,
-     "p_land": 0.03
+     "p_land": 0.01
     }
    ],
    "p_land": 0.85,
-   "threats": [
-    "Nicky Halibutt"
-   ]
-  },
-  {
-   "in": 316,
-   "out": 170,
-   "gain": 2.51,
-   "gain_raw": 3.14,
-   "gain_view": 2.89,
-   "gain_next": 0.68,
-   "bar": 1.5,
-   "bar_reason": "no rival is likely to want Emegha (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "disagrees",
-   "backups": [
-    {
-     "id": 598,
-     "gain": 1.67,
-     "p_land": 0.37
-    }
-   ],
-   "p_land": 0.63,
    "threats": [
     "Nicky Halibutt"
    ]
@@ -103,6 +80,17 @@
    "ignored": 0
   },
   {
+   "player_id": 367,
+   "effect": "start_prob",
+   "value": 0.05,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "liverpool.com"
+   ],
+   "ignored": 0
+  },
+  {
    "player_id": 94,
    "effect": "start_prob",
    "value": 0.75,
@@ -132,6 +120,17 @@
    "basis": "confirmed",
    "domains": [
     "3addedminutes.com"
+   ],
+   "ignored": 1
+  },
+  {
+   "player_id": 170,
+   "effect": "start_prob",
+   "value": 0.6,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "thestatszone.com"
    ],
    "ignored": 0
   }
