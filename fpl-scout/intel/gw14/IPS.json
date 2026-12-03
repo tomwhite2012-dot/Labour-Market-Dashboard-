@@ -1,0 +1,25 @@
+{
+ "club": "IPS",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Enciso played the full 90 as the number 10 in the 2-0 defeat at Coventry and was Ipswich's main threat, though he missed a good chance from the penalty spot area. Sports Mole has him starting at Leeds. O'Neil hinted at rotation in a couple of positions, but the names mentioned are the left wing and the striker, not Enciso.",
+ "claims": [
+  {
+   "player_id": 591,
+   "player": "Enciso",
+   "text": "Started as the number 10 in a 4-2-3-1 and was not substituted in the 2-0 defeat at Coventry. He won and took a short corner and shot wide from the penalty spot on 67 minutes.",
+   "source_name": "TWTD, Coventry 2-0 Ipswich match report",
+   "source_url": "https://www.twtd.co.uk/ipswich-town-news/53304/coventry-city-2-0-ipswich-town--match-report",
+   "date": "2026-12-01",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 591,
+   "player": "Enciso",
+   "text": "In Sports Mole's predicted Ipswich XI at Leeds. O'Neil hinted at 'rotating in a couple of positions'; the named candidates are Philogene's left-wing spot and the striker role. Ipswich have no injury concerns.",
+   "source_name": "Sports Mole, Leeds vs Ipswich preview",
+   "source_url": "https://www.sportsmole.co.uk/football/leeds-united/preview/leeds-vs-ipswich-prediction-team-news-lineups_610390.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  }
+ ]
+}

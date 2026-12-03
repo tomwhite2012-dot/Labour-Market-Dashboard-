@@ -1,0 +1,46 @@
+{
+ "club": "MCI",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Matheus Nunes started at right-back and completed the 2-0 win over Leeds, but was seen limping at full time. Sports Mole lists him as a minor doubt with a knock, and its predicted XI still has him at right-back. City play at Barcelona on Tuesday, three days after Brentford, and Maresca will update at his press conference.",
+ "claims": [
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Started at right-back in the 2-0 win over Leeds and 'provided steady width'; rated 6.5.",
+   "source_name": "City Xtra, Man City 2-0 Leeds report",
+   "source_url": "https://cityxtra.co.uk/match-coverage/match-report-player-ratings-manchester-city-2-0-leeds-united-premier-league",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Status: minor doubt (knock), possible return 5 December. He completed 90 minutes against Leeds but was seen limping afterwards. Maresca is likely to clarify at his press conference.",
+   "source_name": "Sports Mole, Man City injury list vs Brentford",
+   "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/anderson-nunes-latest-man-city-injury-suspension-list-vs-brentford_610371.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.85,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "In Sports Mole's predicted City XI at right-back. The preview says he and Anderson are 'set to be fit'.",
+   "source_name": "Sports Mole, Brentford vs Man City preview",
+   "source_url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-man-city-prediction-team-news-lineups_610384.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     14
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "club": "CRY",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Mateta and Pino returned from suspension and started at Chelsea. Strand Larsen was back on the bench and came on for Mateta on 69 minutes; Caicedo cleared his shot off the line and he volleyed narrowly wide late on. Wharton started, was booked and played the full game. Frank says Wharton's knock is nothing. Palace go to Jagiellonia on Thursday 10 December, three days before Man United at home in GW15.",
+ "claims": [
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
+   "text": "Started on the bench at Chelsea, with Mateta back from suspension leading the line. He came on for Mateta on 69 minutes. Caicedo cleared his shot off the line and he volleyed wide late on.",
+   "source_name": "Crystal Palace FC, match report at Chelsea",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 210,
+   "player": "Wharton",
+   "text": "Started and played the full game at Chelsea, booked on 28 minutes.",
+   "source_name": "RAW CHILI, Chelsea 2-1 Crystal Palace",
+   "source_url": "https://www.rawchili.com/5164983/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 210,
+   "player": "Wharton",
+   "text": "Frank at his press conference: Wharton took a knock (contact) against Chelsea but there is no problem and he will be okay.",
+   "source_name": "Fantasy Football Scout, GW14 Thursday team news",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/03/fpl-gameweek-14-team-news-thursdays-live-injury-updates",
+   "date": "2026-12-03",
+   "tag": "confirmed"
+  }
+ ]
+}

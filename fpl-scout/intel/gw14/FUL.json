@@ -1,0 +1,25 @@
+{
+ "club": "FUL",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Leno and Affengruber both started and played the full game in the 1-1 at Spurs on Thursday night. Both were booked, and Leno made a good save on 79 minutes. The Everton preview isn't out yet; the game is on Sunday.",
+ "claims": [
+  {
+   "player_id": 250,
+   "player": "Leno",
+   "text": "Started and played the full game in the 1-1 at Tottenham. He made an 'excellent save' on 79 minutes and was booked in stoppage time.",
+   "source_name": "TNT Sports, Tottenham 1-1 Fulham live commentary",
+   "source_url": "https://www.tntsports.co.uk/football/premier-league/2026-2027/tottenham-hotspur-fulham_mtc21883131/live-commentary.shtml",
+   "date": "2026-12-03",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 640,
+   "player": "Affengruber",
+   "text": "In Fulham's starting XI at Tottenham and not substituted; booked on 31 minutes.",
+   "source_name": "VAVEL, Tottenham vs Fulham live",
+   "source_url": "https://www.vavel.com/en-us/soccer/2026/12/03/1281846-tottenham-vs-fulham-live-where-to-watch-lineups-and-real-time-updates-for-the-premier-league.html",
+   "date": "2026-12-03",
+   "tag": "confirmed"
+  }
+ ]
+}

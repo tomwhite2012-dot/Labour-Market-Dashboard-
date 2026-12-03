@@ -1,0 +1,55 @@
+{
+ "club": "CHE",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Emegha started up front against Palace and played the whole game. Henderson saved from him twice, and Chelsea won with two stoppage-time goals. Sports Mole predicts he keeps his place against Liverpool. João Pedro could be back sooner than the New Year: on 1 December Alonso said 'for Saturday, we will see'. Sports Mole still lists him as a major doubt, and Alonso will update at Friday's press conference.",
+ "claims": [
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Started (in for Welbeck, one of three changes) and was not substituted in the 2-1 win over Palace. Henderson saved his low shot before half-time and a late poke.",
+   "source_name": "Crystal Palace FC, match report at Chelsea",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Sports Mole predicts him to start against Liverpool in an 'otherwise unchanged attack' with Rogers, Neto and Estêvão.",
+   "source_name": "Sports Mole, predicted Chelsea XI vs Liverpool",
+   "source_url": "https://www.sportsmole.co.uk/football/chelsea/predicted-lineups/palmer-out-estevao-in-predicted-chelsea-xi-vs-liverpool_610405.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.65,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso (via Football London): 'Not tomorrow. Tomorrow [Joao Pedro] is not, for Saturday, we will see.' RotoWire says he could return 'significantly earlier than initially anticipated'.",
+   "source_name": "RotoWire, João Pedro could return against Liverpool",
+   "source_url": "https://www.rotowire.com/soccer/headlines/joao-pedro-injury-could-return-against-liverpool-550388",
+   "date": "2026-12-01",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.3,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Listed as a major doubt (thigh), possible return 5 December. Alonso has told reporters to ask again at Friday's press conference.",
+   "source_name": "Sports Mole, Chelsea injury list vs Liverpool",
+   "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/pedro-hato-latest-chelsea-injury-suspension-list-vs-liverpool_610329.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  }
+ ]
+}

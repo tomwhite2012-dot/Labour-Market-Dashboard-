@@ -1,0 +1,34 @@
+{
+ "club": "NEW",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Newcastle beat Man United 2-1 on Wednesday. Horníček started in goal with Pope an unused sub, and Burn captained the side for the full game. Willock started and came off for Murphy on 66 minutes. The derby with Sunderland is on Sunday; Newcastle's press conference hasn't happened yet.",
+ "claims": [
+  {
+   "player_id": 566,
+   "player": "Horníček",
+   "text": "Started in goal and played the full game in the 2-1 win over Man United. Nick Pope was an unused substitute.",
+   "source_name": "Newcastle United, match report vs Man United",
+   "source_url": "https://www.newcastleunited.com/en/news/man-united-h-report-26-27",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Started and was replaced by Jacob Murphy on 66 minutes. He had two efforts deflected into the side-netting.",
+   "source_name": "Newcastle United, match report vs Man United",
+   "source_url": "https://www.newcastleunited.com/en/news/man-united-h-report-26-27",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 448,
+   "player": "Burn",
+   "text": "Started as captain and was not substituted in the 2-1 win over Man United.",
+   "source_name": "Newcastle United, match report vs Man United",
+   "source_url": "https://www.newcastleunited.com/en/news/man-united-h-report-26-27",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "club": "NFO",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Sports Mole's predicted Forest XI for Brighton has Murillo and Jair Cunha in a back three with Diomande. Delap is suspended after his fifth booking, and Milenkovic (illness) and McAtee (hamstring) are being assessed. I couldn't read the page on Cunha's knee knock at Hull (it's paywalled), so it's left out.",
+ "claims": [
+  {
+   "player_id": 472,
+   "player": "Murillo",
+   "text": "In Sports Mole's predicted XI against Brighton, in a back three; no fitness concern reported.",
+   "source_name": "Sports Mole, Forest vs Brighton preview",
+   "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-brighton-prediction-team-news-lineups_610406.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 474,
+   "player": "Jair Cunha",
+   "text": "In Sports Mole's predicted XI against Brighton, in a back three.",
+   "source_name": "Sports Mole, Forest vs Brighton preview",
+   "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-brighton-prediction-team-news-lineups_610406.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  }
+ ]
+}

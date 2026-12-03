@@ -1,0 +1,55 @@
+{
+ "club": "LIV",
+ "generated": "2026-12-03T23:00Z",
+ "summary": "Szoboszlai started in central midfield and played the full game in the 2-1 win over Sunderland, with six shots. Sports Mole keeps him in midfield beside Mac Allister for Chelsea. Gakpo has missed four games and hasn't been confirmed back in training. Sports Mole rates him a major doubt who 'might return' on Saturday, and he's not in its predicted XI. Liverpool host Porto on Wednesday, three days before Leeds in GW15.",
+ "claims": [
+  {
+   "player_id": 368,
+   "player": "Szoboszlai",
+   "text": "Started in central midfield and was not substituted in the 2-1 win over Sunderland; involved in Wirtz's opener.",
+   "source_name": "Anfield Index, Liverpool 2-1 Sunderland",
+   "source_url": "https://anfieldindex.com/103901/liverpool-2-1-sunderland-barcola-makes-his-mark-as-reds-get-the-job-done.html",
+   "date": "2026-12-03",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 368,
+   "player": "Szoboszlai",
+   "text": "In Sports Mole's predicted XI at Chelsea, in midfield alongside Mac Allister.",
+   "source_name": "Sports Mole, predicted Liverpool XI vs Chelsea",
+   "source_url": "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/barcola-returns-in-triple-change-predicted-liverpool-xi-vs-chelsea_610408.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.9,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Status: major doubt (calf), possible return 5 December. He has missed the last four games. Iraola 'indicated that the winger is progressing well' but has said nothing about this week.",
+   "source_name": "Sports Mole, Liverpool injury list vs Chelsea",
+   "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/will-gravenberch-make-it-liverpool-injury-suspension-list-vs-chelsea_610373.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.35,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "'Might return from a calf issue in time for Saturday', but left out of Sports Mole's predicted XI.",
+   "source_name": "Sports Mole, predicted Liverpool XI vs Chelsea",
+   "source_url": "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/barcola-returns-in-triple-change-predicted-liverpool-xi-vs-chelsea_610408.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  }
+ ]
+}
