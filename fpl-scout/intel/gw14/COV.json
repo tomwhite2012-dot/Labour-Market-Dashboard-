@@ -1,0 +1,46 @@
+{
+ "club": "COV",
+ "generated": "2026-12-03T13:20Z",
+ "summary": "Thomas-Asante scored twice against Ipswich on his first league start since GW8. Previews name him as the lone striker at Old Trafford, with Cherif on the bench. He was a substitute in GW9-12, so his place beyond this week isn't secure.",
+ "claims": [
+  {
+   "player_id": 194,
+   "player": "Thomas-Asante",
+   "text": "Scored both goals in the 2-0 win over Ipswich on his first league start since GW8.",
+   "source_name": "FPL Draft live data, GW13",
+   "source_url": "https://draft.premierleague.com/",
+   "date": "2026-12-01",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 194,
+   "player": "Thomas-Asante",
+   "text": "Named as Coventry's lone striker in the predicted XI at Old Trafford.",
+   "source_name": "Squawka, Man United v Coventry predictions",
+   "source_url": "https://www.squawka.com/en/news/previews/manchester-united-vs-coventry-predictions-betting-tips-05-12-26/",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 194,
+   "player": "Thomas-Asante",
+   "text": "Named up front in the predicted Coventry XI against Man United.",
+   "source_name": "Statz, Man Utd v Coventry predictions",
+   "source_url": "https://statz.ai/news/19722067-man-utd-vs-coventry-predictions-betting-tips",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     14
+    ]
+   }
+  }
+ ]
+}

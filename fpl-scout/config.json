@@ -62,8 +62,12 @@
       "out": 460
     },
     {
-      "in": 553,
+      "in": 194,
       "out": 170
+    },
+    {
+      "in": 553,
+      "out": 222
     }
   ],
   "final_claims_gw": 14,
@@ -82,5 +86,5 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW14 recommended list (3 Dec, not yet confirmed by user): 1. Ampadu for Willock (87%; backups Lewis-Potter, Iwobi), 2. Isidor for Emegha (about 100%; no rival lists him). Isidor for Emegha is the clear move (+1.9 for the best XI over 3 GWs; João Pedro is back training and would bench Emegha). The midfield swap is marginal (+1.4) and holding Willock is fine. Hinshelwood (one surprise start in place of Ayari, off at 79') and Anthony (led the line while Thiago was banned; Thiago is now available) both project below Willock. Revisit Hinshelwood if he starts two league games in a row; nobody else wants him. GW13 moves made: Ajer for Pinnock, Willock for Iwobi. Semenyo was claimed by Owlfish after returning. Suggested GW14 XI (5-4-1) if both land: Horníček; Bogle, Murillo, Ajer, Calafiori, Matheus Nunes; Ampadu, Szoboszlai, Enciso, Rice; Isidor. Bench: Leno (GK), then Strand Larsen, Gakpo, João Pedro."
+  "final_claims_note": "GW14 recommended list (3 Dec, not yet confirmed by user): 1. Ampadu for Willock (87%; backups Lewis-Potter, Iwobi), 2. Thomas-Asante for Emegha (GW14 punt at Man United: 3.5 expected points against Isidor's 2.7, 33% chance of a goal or assist; predicted lone striker after a brace against Ipswich), 3. Isidor for Strand Larsen (the better 3-GW forward; Strand Larsen was benched behind Mateta). Taking both forwards gives the best XI: GW14 37.8 and 109.7 to 110.8 over 3 GWs. If only one forward, Thomas-Asante for this week or Isidor for the next three. Hinshelwood and Anthony project below Willock; revisit Hinshelwood if he starts two league games in a row. Suggested GW14 XI (4-4-2) if all land: Horníček; Bogle, Murillo, Ajer, Calafiori; Ampadu, Szoboszlai, Enciso, Rice; Thomas-Asante, Isidor. Bench: Leno (GK), then Matheus Nunes, Gakpo, João Pedro."
 }

@@ -1,6 +1,6 @@
 {
  "gw": 14,
- "generated": "2026-12-03T12:06+00:00",
+ "generated": "2026-12-03T13:45+00:00",
  "horizon": [
   14,
   15,
@@ -100,6 +100,18 @@
    "basis": "single rumour",
    "domains": [
     "goal.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 194,
+   "effect": "start_prob",
+   "value": 0.75,
+   "weight": 0.75,
+   "basis": "2 independent sources",
+   "domains": [
+    "squawka.com",
+    "statz.ai"
    ],
    "ignored": 0
   },
