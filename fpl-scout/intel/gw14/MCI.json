@@ -1,8 +1,17 @@
 {
  "club": "MCI",
  "generated": "2026-12-03T23:00Z",
- "summary": "Matheus Nunes started at right-back and completed the 2-0 win over Leeds, but was seen limping at full time. Sports Mole lists him as a minor doubt with a knock, and its predicted XI still has him at right-back. City play at Barcelona on Tuesday, three days after Brentford, and Maresca will update at his press conference.",
+ "summary": "Matheus Nunes started at right-back and played 90 minutes in the 2-0 win over Leeds (clean sheet, 9 points), but was seen limping at full time. Sports Mole lists him as a minor doubt with a knock, and its predicted XI still has him at right-back. City play at Barcelona on Tuesday, three days after Brentford.",
  "claims": [
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Played 90 minutes in the 2-0 win over Leeds: clean sheet, 12 defensive contributions, 9 points.",
+   "source_name": "FPL Draft live data, GW13",
+   "source_url": "https://draft.premierleague.com/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
   {
    "player_id": 389,
    "player": "Matheus N.",

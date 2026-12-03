@@ -6,6 +6,21 @@
   {
    "player_id": 222,
    "player": "Strand Larsen",
+   "text": "Started on the bench at Stamford Bridge and came on for Mateta around 69 minutes. Mateta scored.",
+   "source_name": "Crystal Palace FC, match report",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.45,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
    "text": "Started on the bench at Chelsea, with Mateta back from suspension leading the line. He came on for Mateta on 69 minutes. Caicedo cleared his shot off the line and he volleyed wide late on.",
    "source_name": "Crystal Palace FC, match report at Chelsea",
    "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",

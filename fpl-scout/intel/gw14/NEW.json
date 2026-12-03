@@ -1,8 +1,26 @@
 {
  "club": "NEW",
  "generated": "2026-12-03T23:00Z",
- "summary": "Newcastle beat Man United 2-1 on Wednesday. Horníček started in goal with Pope an unused sub, and Burn captained the side for the full game. Willock started and came off for Murphy on 66 minutes. The derby with Sunderland is on Sunday; Newcastle's press conference hasn't happened yet.",
+ "summary": "Newcastle beat Man United 2-1 on Wednesday. Horníček started in goal with Pope an unused sub, and Burn captained the side for the full game. Willock started and came off for Murphy after 65 minutes, with 10 defensive contributions; the Stats Zone predicts him as the No. 10 in Sunday's derby.",
  "claims": [
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Predicted to start as the No. 10 behind Osula against Sunderland, with Elanga and Barnes wide.",
+   "source_name": "The Stats Zone, Newcastle v Sunderland preview",
+   "source_url": "https://www.thestatszone.com/newcastle-vs-sunderland-preview-team-news-prediction-243762",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Started against Man United and played 65 minutes (3 points, 10 defensive contributions).",
+   "source_name": "FPL Draft live data, GW13",
+   "source_url": "https://draft.premierleague.com/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
   {
    "player_id": 566,
    "player": "Horníček",

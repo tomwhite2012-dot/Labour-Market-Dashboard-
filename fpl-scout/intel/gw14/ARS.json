@@ -1,8 +1,32 @@
 {
  "club": "ARS",
  "generated": "2026-12-03T23:00Z",
- "summary": "Rice is back from his dead leg: he came off the bench on 61 minutes in the 1-1 at Brentford. Calafiori was an unused sub there. Hincapié started at left-back, and no reason was given. Neither player is on Sports Mole's injury list for Spurs; only Saka and Zubimendi are out. Arsenal host Real Madrid on Wednesday, three days after the derby.",
+ "summary": "Rice is back from his dead leg: he came off the bench for 29 minutes at Brentford. Calafiori didn't play there (unused sub, with Hincapié starting at left-back), and nobody has said whether that was rotation or fitness after his half-time withdrawal against City. Neither player is on Sports Mole's injury list for Spurs; only Saka and Zubimendi are out. Arsenal host Real Madrid on Wednesday, three days after the derby.",
  "claims": [
+  {
+   "player_id": 8,
+   "player": "Calafiori",
+   "text": "Fitness unclear after his half-time withdrawal against City, and listed as a doubt for Brentford. He didn't play.",
+   "source_name": "K47 Digital News, Arsenal injury update",
+   "source_url": "https://www.k47.co.ke/arsenal-injury-update-today-rice-saka-calafiory-and-zubimendi-news/",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.6,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 13,
+   "player": "Rice",
+   "text": "Came off the bench for 29 minutes at Brentford on his return from a dead leg.",
+   "source_name": "FPL Draft live data, GW13",
+   "source_url": "https://draft.premierleague.com/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
   {
    "player_id": 13,
    "player": "Rice",

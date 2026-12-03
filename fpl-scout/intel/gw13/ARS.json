@@ -1,7 +1,7 @@
 {
  "club": "ARS",
- "generated": "2026-11-29T20:45Z",
- "summary": "Rice missed the 2-2 with City with a dead leg. Arteta says he should be fit in a 'matter of days', but Sports Mole says it remains to be seen whether he makes Brentford on Wednesday. Calafiori was booked early and taken off at half-time. No reason was given.",
+ "generated": "2026-11-30T17:00Z",
+ "summary": "Rice has a dead leg. Arteta expects him back within days, so Brentford on Wednesday is possible but not certain (FPL: 75%). Calafiori came off at half-time against City with no reason given.",
  "claims": [
   {
    "player_id": 13,
@@ -29,6 +29,15 @@
    "source_url": "https://www.nbcsports.com/soccer/news/player-ratings-arsenal-vs-manchester-city",
    "date": "2026-11-29",
    "tag": "confirmed"
+  },
+  {
+   "player_id": 13,
+   "player": "Rice",
+   "text": "Arteta expects Rice back within days, so he could be available for Brentford on Wednesday. Otherwise it's the derby at the weekend.",
+   "source_name": "now.arsenal, Rice return date",
+   "source_url": "https://www.nowarsenal.com/latest-news/declan-rice-injury-return-date-revealed/",
+   "date": "2026-11-30",
+   "tag": "rumour"
   }
  ]
 }

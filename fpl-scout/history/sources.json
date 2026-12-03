@@ -7,6 +7,10 @@
   "hits": 2,
   "total": 2
  },
+ "liverpool.com": {
+  "hits": 1,
+  "total": 1
+ },
  "lufcnews.co.uk": {
   "hits": 1,
   "total": 1
@@ -20,14 +24,18 @@
   "total": 2
  },
  "sportsmole.co.uk": {
-  "hits": 5,
-  "total": 7
+  "hits": 6,
+  "total": 8
  },
  "thechelseachronicle.com": {
   "hits": 1,
   "total": 1
  },
  "thefalse9.com": {
+  "hits": 1,
+  "total": 1
+ },
+ "thestatszone.com": {
   "hits": 1,
   "total": 1
  },

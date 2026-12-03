@@ -1,0 +1,25 @@
+{
+ "club": "NEW",
+ "generated": "2026-11-30T16:30Z",
+ "summary": "Willock is in the predicted XI against a Man United side missing Maguire (suspended), with Mazraoui a doubt. One tips site lists Willock as a doubt, but nobody else does and FPL has no flag on him. Joelinton is out.",
+ "claims": [
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Predicted to start as the No. 10 in a 4-2-3-1 behind Osula, with Elanga and Barnes wide, against Man United on Wednesday.",
+   "source_name": "Premier League News Now, Newcastle predicted lineup",
+   "source_url": "https://premierleaguenewsnow.com/2026/11/29/newcastle-predicted-lineup-manchester-united-dedic/",
+   "date": "2026-11-29",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Listed as a doubt alongside Steur, but still named in this site's predicted XI. No other source reports a problem, and he played 70 minutes with an assist at Brighton.",
+   "source_name": "Mr Fixit's Tips, Newcastle v Man United preview",
+   "source_url": "https://mrfixitstips.co.uk/previews/newcastle-united-vs-manchester-united-prediction-and-betting-tips-2026-12-02/",
+   "date": "2026-11-30",
+   "tag": "rumour"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "club": "LIV",
- "generated": "2026-11-29T20:30Z",
- "summary": "Gakpo will probably miss Sunderland: Iraola says this kind of injury normally takes two or three weeks, which makes 2 December the earliest date, not the likely one. Szoboszlai scored and was player of the match in the 1-1 derby, though he was used deeper. Mac Allister started and made a stoppage-time block. He is one yellow card away from a ban.",
+ "generated": "2026-11-30T17:00Z",
+ "summary": "Gakpo (calf) is a doubt for Sunderland on Wednesday. He's reportedly not back in full training, and Chelsea on 5 Dec is the likely target.",
  "claims": [
   {
    "player_id": 367,
@@ -44,6 +44,30 @@
    "source_url": "https://www.si.com/soccer/liverpool-player-ratings-vs-everton-own-goal-spoils-merseyside-derby-11-29-26",
    "date": "2026-11-29",
    "tag": "confirmed"
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Sunderland on 2 Dec is listed as a doubt and Chelsea away on 5 Dec as the likely return.",
+   "source_name": "Liverpool.com, injury latest before Sunderland",
+   "source_url": "https://www.liverpool.com/liverpool-fc-news/features/injury-latest-gakpo-gravenberch-sunderland-34984241",
+   "date": "2026-11-30",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.05,
+    "gameweeks": [
+     13
+    ]
+   }
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Listed as out in the predicted line-ups for Liverpool v Sunderland.",
+   "source_name": "Tips.gg, Liverpool v Sunderland predicted lineups",
+   "source_url": "https://tips.gg/article/liverpool-vs-sunderland-predicted-lineups-team-news-2026",
+   "date": "2026-11-30",
+   "tag": "rumour"
   }
  ]
 }

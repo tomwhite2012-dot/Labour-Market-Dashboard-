@@ -1,8 +1,17 @@
 {
  "club": "SUN",
  "generated": "2026-12-03T23:00Z",
- "summary": "O'Nien started at centre-back in the 2-1 defeat at Liverpool, rated 6.5. Sunderland go to AC Milan in the Europa League on Thursday 10 December, three days before Forest at home in GW15.",
+ "summary": "O'Nien started at centre-back in the 2-1 defeat at Liverpool, rated 6.5. Isidor is the Stats Zone's predicted lone striker at Newcastle. Xhaka, Ballard and Le Fée are out, and Meunier is suspended. Sunderland go to AC Milan in the Europa League on Thursday 10 December, three days before Forest at home in GW15.",
  "claims": [
+  {
+   "player_id": 553,
+   "player": "Isidor",
+   "text": "Predicted as the lone striker in a 4-2-3-1 at St James' Park.",
+   "source_name": "The Stats Zone, Newcastle v Sunderland preview",
+   "source_url": "https://www.thestatszone.com/newcastle-vs-sunderland-preview-team-news-prediction-243762",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
   {
    "player_id": 539,
    "player": "O'Nien",

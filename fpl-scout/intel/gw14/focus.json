@@ -2,6 +2,33 @@
  "gw": 14,
  "clubs": [
   {
+   "club": "FUL",
+   "score": 6,
+   "players": [
+    {
+     "id": 250,
+     "name": "Leno",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 640,
+     "name": "Affengruber",
+     "pos": "DEF",
+     "why": [
+      "medium-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
    "club": "LEE",
    "score": 6,
    "players": [
@@ -143,58 +170,6 @@
    ]
   },
   {
-   "club": "CRY",
-   "score": 4,
-   "players": [
-    {
-     "id": 222,
-     "name": "Strand Larsen",
-     "pos": "FWD",
-     "why": [
-      "your squad"
-     ],
-     "status": "a",
-     "news": ""
-    },
-    {
-     "id": 210,
-     "name": "Wharton",
-     "pos": "MID",
-     "why": [
-      "top free agent"
-     ],
-     "status": "a",
-     "news": ""
-    }
-   ]
-  },
-  {
-   "club": "FUL",
-   "score": 4,
-   "players": [
-    {
-     "id": 250,
-     "name": "Leno",
-     "pos": "GKP",
-     "why": [
-      "your squad"
-     ],
-     "status": "a",
-     "news": ""
-    },
-    {
-     "id": 640,
-     "name": "Affengruber",
-     "pos": "DEF",
-     "why": [
-      "top free agent"
-     ],
-     "status": "a",
-     "news": ""
-    }
-   ]
-  },
-  {
    "club": "LIV",
    "score": 4,
    "players": [
@@ -247,16 +222,15 @@
    ]
   },
   {
-   "club": "SUN",
-   "score": 4,
+   "club": "CRY",
+   "score": 2,
    "players": [
     {
-     "id": 539,
-     "name": "O'Nien",
-     "pos": "DEF",
+     "id": 222,
+     "name": "Strand Larsen",
+     "pos": "FWD",
      "why": [
-      "medium-term pick",
-      "top free agent"
+      "your squad"
      ],
      "status": "a",
      "news": ""
@@ -289,6 +263,22 @@
      "pos": "MID",
      "why": [
       "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "SUN",
+   "score": 2,
+   "players": [
+    {
+     "id": 539,
+     "name": "O'Nien",
+     "pos": "DEF",
+     "why": [
+      "top free agent"
      ],
      "status": "a",
      "news": ""

@@ -1,8 +1,32 @@
 {
  "club": "LIV",
  "generated": "2026-12-03T23:00Z",
- "summary": "Szoboszlai started in central midfield and played the full game in the 2-1 win over Sunderland, with six shots. Sports Mole keeps him in midfield beside Mac Allister for Chelsea. Gakpo has missed four games and hasn't been confirmed back in training. Sports Mole rates him a major doubt who 'might return' on Saturday, and he's not in its predicted XI. Liverpool host Porto on Wednesday, three days before Leeds in GW15.",
+ "summary": "Szoboszlai started in central midfield and played the full game in the 2-1 win over Sunderland. Gakpo has missed four games. Sports Mole calls him a major doubt who 'might return' on Saturday, and he's not in its predicted XI. LiveScore and TNT also call him a major doubt. Liverpool host Porto on Wednesday, three days before Leeds in GW15.",
  "claims": [
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "The only Liverpool absentee believed to have a chance of returning for the trip to Chelsea.",
+   "source_name": "Sports Mole, Chelsea v Liverpool preview",
+   "source_url": "https://www.sportsmole.co.uk/football/chelsea/preview/chelsea-vs-liverpool-prediction-team-news-lineups_610396.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Described as a major doubt for Chelsea.",
+   "source_name": "LiveScore, Chelsea daily news",
+   "source_url": "https://www.livescore.com/en/news/football/team/chelsea/daily/thursday-chelsea-daily-news-20261203/",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.15,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
   {
    "player_id": 368,
    "player": "Szoboszlai",

@@ -1,8 +1,38 @@
 {
  "club": "CHE",
  "generated": "2026-12-03T23:00Z",
- "summary": "Emegha started up front against Palace and played the whole game. Henderson saved from him twice, and Chelsea won with two stoppage-time goals. Sports Mole predicts he keeps his place against Liverpool. João Pedro could be back sooner than the New Year: on 1 December Alonso said 'for Saturday, we will see'. Sports Mole still lists him as a major doubt, and Alonso will update at Friday's press conference.",
+ "summary": "Emegha started up front against Palace and played the whole game. He missed a big chance and Henderson saved from him twice, before two stoppage-time goals won it. Sports Mole predicts he keeps his place against Liverpool. João Pedro is training with the team. Alonso on 1 December: 'For Saturday, we will see.' Sports Mole still lists him as a major doubt, and Alonso will update at Friday's press conference.",
  "claims": [
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Started up front in the 2-1 win over Palace and missed a big chance on his weaker left foot.",
+   "source_name": "Crystal Palace FC, match report",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.5,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso: 'He's already training with the team but we want to give him more time to come back in the squad. For Saturday (vs Liverpool), we will see.'",
+   "source_name": "Chelsea FC, Alonso team news",
+   "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-crystal-palace",
+   "date": "2026-12-01",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.05,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
   {
    "player_id": 170,
    "player": "Emegha",
