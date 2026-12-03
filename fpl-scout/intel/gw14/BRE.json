@@ -1,0 +1,40 @@
+{
+ "club": "BRE",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Anthony led the line in the 1-1 with Arsenal, with Dango Ouattara (88th-minute equaliser) and Schade either side. Thiago's ban is over and his FPL flag has cleared, so Anthony's central role is at risk against City, though Goal's probable XI still includes him. Wilson is flagged with an ankle injury. Ajer and Lewis-Potter both started.",
+ "claims": [
+  {
+   "player_id": 105,
+   "player": "Anthony",
+   "text": "Led the line against Arsenal with Ouattara and Schade either side (Thiago suspended).",
+   "source_name": "WhoScored, Brentford vs Arsenal confirmed lineups",
+   "source_url": "https://www.whoscored.com/news/5IlX-j-HaE-bnNtFdCk6cw/show/cng112-20261202-brentford-vs-arsenal-confirmed-lineup-1796238782",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 105,
+   "player": "Anthony",
+   "text": "Named in Goal's probable Brentford XI against Manchester City.",
+   "source_name": "Goal, Brentford v Man City preview",
+   "source_url": "https://www.goal.com/en/news/brentford-manchester-city-premier-league-preview/bltc2a139d19bf87e78",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.65,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 95,
+   "player": "O.Dango",
+   "text": "Scored the 88th-minute equaliser in the 1-1 with Arsenal.",
+   "source_name": "World Today News, Brentford 1-1 Arsenal",
+   "source_url": "https://www.world-today-news.com/brentford-1-1-arsenal-dango-ouattara-equaliser-extends-winless-run-to-four/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  }
+ ]
+}

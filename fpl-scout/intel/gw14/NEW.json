@@ -1,0 +1,25 @@
+{
+ "club": "NEW",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Willock started in the 2-1 win over Man United and came off after 65 minutes, with 10 defensive contributions. He's in the Stats Zone's predicted XI for the derby against Sunderland on Sunday.",
+ "claims": [
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Predicted to start as the No. 10 behind Osula against Sunderland, with Elanga and Barnes wide.",
+   "source_name": "The Stats Zone, Newcastle v Sunderland preview",
+   "source_url": "https://www.thestatszone.com/newcastle-vs-sunderland-preview-team-news-prediction-243762",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 460,
+   "player": "Willock",
+   "text": "Started against Man United and played 65 minutes (3 points, 10 defensive contributions).",
+   "source_name": "FPL Draft live data, GW13",
+   "source_url": "https://draft.premierleague.com/",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  }
+ ]
+}

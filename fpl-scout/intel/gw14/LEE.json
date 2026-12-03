@@ -1,0 +1,23 @@
+{
+ "club": "LEE",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Bogle is available against Ipswich after serving his one-match ban. Farke hopes Gudmundsson (back) is fit.",
+ "claims": [
+  {
+   "player_id": 330,
+   "player": "Bogle",
+   "text": "Available after serving his one-match ban for five yellow cards.",
+   "source_name": "Rotowire, Bogle available after ban",
+   "source_url": "https://www.rotowire.com/soccer/headlines/jayden-bogle-news-available-after-serving-ban-550715",
+   "date": "2026-12-03",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 1.0,
+    "start_prob": 0.95,
+    "gameweeks": [
+     14
+    ]
+   }
+  }
+ ]
+}

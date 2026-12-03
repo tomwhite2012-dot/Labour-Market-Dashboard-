@@ -1,0 +1,22 @@
+{
+ "club": "CRY",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Strand Larsen was on the bench against Chelsea and came on for Mateta around 69 minutes. Mateta scored Palace's goal. Palace are still without a league win under Thomas Frank.",
+ "claims": [
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
+   "text": "Started on the bench at Stamford Bridge and came on for Mateta around 69 minutes. Mateta scored.",
+   "source_name": "Crystal Palace FC, match report",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.45,
+    "gameweeks": [
+     14
+    ]
+   }
+  }
+ ]
+}

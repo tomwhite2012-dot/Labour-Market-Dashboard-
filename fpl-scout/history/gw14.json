@@ -1,0 +1,173 @@
+{
+ "gw": 14,
+ "generated": "2026-12-03T12:06+00:00",
+ "horizon": [
+  14,
+  15,
+  16
+ ],
+ "verdict": "SWAP",
+ "moves": [
+  {
+   "in": 86,
+   "out": 460,
+   "gain": 1.57,
+   "gain_raw": 1.96,
+   "gain_view": 2.01,
+   "gain_next": 0.38,
+   "bar": 1.5,
+   "bar_reason": "no rival is likely to want Willock (plenty of better free agents)",
+   "soft_lock": false,
+   "fpl": "agrees",
+   "backups": [
+    {
+     "id": 338,
+     "gain": 1.7,
+     "p_land": 0.13
+    },
+    {
+     "id": 47,
+     "gain": 1.63,
+     "p_land": 0.0
+    }
+   ],
+   "p_land": 0.87,
+   "threats": [
+    "Owlfish-Inge InLand"
+   ]
+  }
+ ],
+ "short_term": {
+  "in": 338,
+  "out": 460,
+  "gain": 1.7,
+  "gain_raw": 2.12,
+  "gain_view": 1.93,
+  "gain_next": 0.75,
+  "bar": 1.5,
+  "bar_reason": "no rival is likely to want Willock (plenty of better free agents)",
+  "soft_lock": false,
+  "fpl": "agrees",
+  "meets_threshold": true,
+  "threats": [
+   "Owlfish-Inge InLand"
+  ]
+ },
+ "medium_term": {
+  "in": 640,
+  "out": 87,
+  "gain": -0.92,
+  "gain_raw": -1.15,
+  "gain_view": -1.09,
+  "gain_next": 0.24,
+  "bar": 2.5,
+  "bar_reason": "rivals would likely claim Ajer (would be a top free agent)",
+  "soft_lock": false,
+  "fpl": "disagrees",
+  "meets_threshold": false,
+  "threats": [
+   "Eddie McGoldfish"
+  ]
+ },
+ "intel_effects": [
+  {
+   "player_id": 8,
+   "effect": "start_prob",
+   "value": 0.6,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "k47.co.ke"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 367,
+   "effect": "start_prob",
+   "value": 0.15,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "livescore.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 105,
+   "effect": "start_prob",
+   "value": 0.65,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "goal.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 123,
+   "effect": "start_prob",
+   "value": 0.3,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "beinsports.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 330,
+   "effect": "avail",
+   "value": 1.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 330,
+   "effect": "start_prob",
+   "value": 0.95,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 222,
+   "effect": "start_prob",
+   "value": 0.45,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "cpfc.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 170,
+   "effect": "start_prob",
+   "value": 0.5,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "cpfc.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "start_prob",
+   "value": 0.05,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "chelseafc.com"
+   ],
+   "ignored": 0
+  }
+ ]
+}

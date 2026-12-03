@@ -1,0 +1,324 @@
+{
+ "gw": 14,
+ "clubs": [
+  {
+   "club": "FUL",
+   "score": 13,
+   "players": [
+    {
+     "id": 250,
+     "name": "Leno",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 569,
+     "name": "Gonzalo",
+     "pos": "FWD",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 640,
+     "name": "Affengruber",
+     "pos": "DEF",
+     "why": [
+      "medium-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 261,
+     "name": "Iwobi",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "BRE",
+   "score": 9,
+   "players": [
+    {
+     "id": 87,
+     "name": "Ajer",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 86,
+     "name": "Lewis-Potter",
+     "pos": "MID",
+     "why": [
+      "recommended claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 98,
+     "name": "Janelt",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "LEE",
+   "score": 6,
+   "players": [
+    {
+     "id": 330,
+     "name": "Bogle",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 338,
+     "name": "Ampadu",
+     "pos": "MID",
+     "why": [
+      "backup claim",
+      "short-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CHE",
+   "score": 5,
+   "players": [
+    {
+     "id": 165,
+     "name": "João Pedro",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Thigh injury - Unknown return date"
+    },
+    {
+     "id": 170,
+     "name": "Emegha",
+     "pos": "FWD",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "NEW",
+   "score": 5,
+   "players": [
+    {
+     "id": 460,
+     "name": "Willock",
+     "pos": "MID",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 566,
+     "name": "Horníček",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "ARS",
+   "score": 4,
+   "players": [
+    {
+     "id": 8,
+     "name": "Calafiori",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 13,
+     "name": "Rice",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CRY",
+   "score": 4,
+   "players": [
+    {
+     "id": 222,
+     "name": "Strand Larsen",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 210,
+     "name": "Wharton",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "LIV",
+   "score": 4,
+   "players": [
+    {
+     "id": 367,
+     "name": "Gakpo",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Calf injury - Expected back 5 Dec"
+    },
+    {
+     "id": 368,
+     "name": "Szoboszlai",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "NFO",
+   "score": 4,
+   "players": [
+    {
+     "id": 472,
+     "name": "Murillo",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 474,
+     "name": "Jair Cunha",
+     "pos": "DEF",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "AVL",
+   "score": 3,
+   "players": [
+    {
+     "id": 47,
+     "name": "Kamara",
+     "pos": "MID",
+     "why": [
+      "backup claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "SUN",
+   "score": 3,
+   "players": [
+    {
+     "id": 553,
+     "name": "Isidor",
+     "pos": "FWD",
+     "why": [
+      "backup claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "MCI",
+   "score": 2,
+   "players": [
+    {
+     "id": 389,
+     "name": "Matheus N.",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  }
+ ]
+}

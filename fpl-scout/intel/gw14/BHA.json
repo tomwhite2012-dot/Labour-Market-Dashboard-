@@ -1,0 +1,31 @@
+{
+ "club": "BHA",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Hinshelwood was a surprise starter in the 0-0 at Bournemouth: his first league start since the opening day, in place of Ayari, who replaced him on 79 minutes. It looks like midweek rotation, not a new first-choice role. Brighton go to Forest on Saturday.",
+ "claims": [
+  {
+   "player_id": 123,
+   "player": "Hinshelwood",
+   "text": "Surprise starter at Bournemouth: his first Premier League start since the opening day, in place of Yasin Ayari. Had a shot blocked by Silva's arm just before half-time.",
+   "source_name": "beIN Sports, Bournemouth 0-0 Brighton",
+   "source_url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/bournemouth-0-0-brighton-hosts-11-game-winning-run-comes-to-an-end-2026-12-02",
+   "date": "2026-12-02",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.3,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 129,
+   "player": "Ayari",
+   "text": "Came on for Hinshelwood around the 79th minute at Bournemouth after being rested from the start.",
+   "source_name": "Sky Sports, Bournemouth 0-0 Brighton live blog",
+   "source_url": "https://www.skysports.com/football/live-blog/13618439/bournemouth-vs-brighton-live-premier-league-score-updates-news-prediction-line-ups-and-how-to-watch-or-stream",
+   "date": "2026-12-02",
+   "tag": "confirmed"
+  }
+ ]
+}

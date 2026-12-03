@@ -1,0 +1,37 @@
+{
+ "club": "CHE",
+ "generated": "2026-12-03T12:45Z",
+ "summary": "Emegha started against Palace but missed a big chance in the 2-1 comeback win. João Pedro is training with the team, but Alonso wants to give him more time: 'For Saturday, we will see.'",
+ "claims": [
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Started up front in the 2-1 win over Palace and missed a big chance on his weaker left foot.",
+   "source_name": "Crystal Palace FC, match report",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-chelsea-crystal-palace-december-2026/",
+   "date": "2026-12-02",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.5,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso: 'He's already training with the team but we want to give him more time to come back in the squad. For Saturday (vs Liverpool), we will see.'",
+   "source_name": "Chelsea FC, Alonso team news",
+   "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-crystal-palace",
+   "date": "2026-12-01",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.05,
+    "gameweeks": [
+     14
+    ]
+   }
+  }
+ ]
+}

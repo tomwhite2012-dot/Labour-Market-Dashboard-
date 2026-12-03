@@ -50,23 +50,23 @@
   ],
   "final_claims": [
     {
-      "in": 87,
-      "out": 91
+      "in": 338,
+      "out": 460
     },
     {
-      "in": 460,
-      "out": 261
+      "in": 86,
+      "out": 460
     },
     {
-      "in": 95,
-      "out": 261
+      "in": 261,
+      "out": 460
     },
     {
-      "in": 94,
-      "out": 261
+      "in": 553,
+      "out": 170
     }
   ],
-  "final_claims_gw": 13,
+  "final_claims_gw": 14,
   "decision": {
     "gain_shrink": 0.8,
     "bar_low_demand": 1.5,
@@ -82,5 +82,5 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW13 list (user, 30 Nov): 1. Ajer for Pinnock (Bogle kept: banned for GW13 only, 67 pts, Leeds defence strong; model: Ajer for Pinnock +2.0 over the 5-GW view against +1.1 for Ajer for Bogle, though Ajer for Bogle wins GW13 by about 2 points). 2. Willock for Iwobi as a one-game punt on Newcastle v Man United, 3. Dango for Iwobi, 4. Schade for Iwobi. No backup defender: Affengruber and Robertson are only marginally better than Pinnock. Semenyo not claimed this week (doubt for Leeds); look at Willock to Semenyo for GW14. Suggested GW13 XI (4-4-2) if both land: Horníček; Murillo, Ajer, Calafiori, Matheus Nunes; Enciso, Willock, Szoboszlai, Rice; Strand Larsen, Emegha. Bench: Leno (GK), then Gakpo, João Pedro, Bogle (suspended). If Ajer fails, Pinnock takes his place in the XI. Gakpo (calf, Chelsea on 5 Dec is the likely return) and João Pedro (thigh) are not expected to play in GW13."
+  "final_claims_note": "GW14 recommended list (3 Dec, not yet confirmed by user): 1. Ampadu for Willock (87%; backups Lewis-Potter, Iwobi), 2. Isidor for Emegha (about 100%; no rival lists him). Isidor for Emegha is the clear move (+1.9 for the best XI over 3 GWs; João Pedro is back training and would bench Emegha). The midfield swap is marginal (+1.4) and holding Willock is fine. Hinshelwood (one surprise start in place of Ayari, off at 79') and Anthony (led the line while Thiago was banned; Thiago is now available) both project below Willock. Revisit Hinshelwood if he starts two league games in a row; nobody else wants him. GW13 moves made: Ajer for Pinnock, Willock for Iwobi. Semenyo was claimed by Owlfish after returning. Suggested GW14 XI (5-4-1) if both land: Horníček; Bogle, Murillo, Ajer, Calafiori, Matheus Nunes; Ampadu, Szoboszlai, Enciso, Rice; Isidor. Bench: Leno (GK), then Strand Larsen, Gakpo, João Pedro."
 }
