@@ -1,6 +1,6 @@
 {
  "club": "LIV",
- "generated": "2026-12-03T23:00Z",
+ "generated": "2026-12-04T19:40Z",
  "summary": "Szoboszlai started in central midfield and played the full game in the 2-1 win over Sunderland. Gakpo has missed four games. Sports Mole calls him a major doubt who 'might return' on Saturday, and he's not in its predicted XI. LiveScore and TNT also call him a major doubt. Liverpool host Porto on Wednesday, three days before Leeds in GW15.",
  "claims": [
   {
@@ -73,6 +73,15 @@
    "source_name": "Sports Mole, predicted Liverpool XI vs Chelsea",
    "source_url": "https://www.sportsmole.co.uk/football/liverpool/predicted-lineups/barcola-returns-in-triple-change-predicted-liverpool-xi-vs-chelsea_610408.html",
    "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "No real update on Gakpo (muscle) at Friday's press conference; he seems to still be out.",
+   "source_name": "Fantasy Football Scout, GW14 Friday team news",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2",
+   "date": "2026-12-04",
    "tag": "rumour"
   }
  ]
