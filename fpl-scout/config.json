@@ -75,23 +75,15 @@
   "final_claims": [
     {
       "in": 338,
-      "out": 460
+      "out": 335
     },
     {
-      "in": 86,
-      "out": 460
+      "in": 432,
+      "out": 335
     },
     {
-      "in": 261,
-      "out": 460
-    },
-    {
-      "in": 194,
-      "out": 170
-    },
-    {
-      "in": 553,
-      "out": 222
+      "in": 481,
+      "out": 335
     }
   ],
   "final_claims_gw": 14,
@@ -110,5 +102,5 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW14 recommended list (3 Dec, not yet confirmed by user): 1. Ampadu for Willock (87%; backups Lewis-Potter, Iwobi), 2. Thomas-Asante for Emegha (GW14 punt at Man United: 3.5 expected points against Isidor's 2.7, 33% chance of a goal or assist; predicted lone striker after a brace against Ipswich), 3. Isidor for Strand Larsen (the better 3-GW forward; Strand Larsen was benched behind Mateta). Taking both forwards gives the best XI: GW14 37.8 and 109.7 to 110.8 over 3 GWs. If only one forward, Thomas-Asante for this week or Isidor for the next three. Hinshelwood and Anthony project below Willock; revisit Hinshelwood if he starts two league games in a row. Suggested GW14 XI (4-4-2) if all land: Horníček; Bogle, Murillo, Ajer, Calafiori; Ampadu, Szoboszlai, Enciso, Rice; Thomas-Asante, Isidor. Bench: Leno (GK), then Matheus Nunes, Gakpo, João Pedro."
+  "final_claims_note": "GW14 after waivers (4 Dec, 19:40): Stach landed for Willock. Free agency is first come, first served until Saturday's 11:00 deadline. The only free-agent move that clears the bar is Ampadu for Stach, and it depends on whether Stach is back in the Leeds XI: previews are split (Sports Mole and MOT Leeds News have him starting, Last Word On Sports doesn't) and Farke hasn't said. Stach needs to start about 90% of games from here to match Ampadu. If Ampadu goes, Mainoo or Anderson are the fallbacks. Nothing else clears its bar: Isidor (the only decent free forward) is +1.4 to +1.8 against a 2.5 bar, and Burn (NEW) only beats your locked defenders. Thomas-Asante was taken as a free agent after waivers."
 }

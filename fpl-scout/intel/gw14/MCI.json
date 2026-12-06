@@ -1,6 +1,6 @@
 {
  "club": "MCI",
- "generated": "2026-12-03T23:00Z",
+ "generated": "2026-12-04T19:40Z",
  "summary": "Matheus Nunes started at right-back and played 90 minutes in the 2-0 win over Leeds (clean sheet, 9 points), but was seen limping at full time. Sports Mole lists him as a minor doubt with a knock, and its predicted XI still has him at right-back. City play at Barcelona on Tuesday, three days after Brentford.",
  "claims": [
   {
@@ -46,6 +46,21 @@
    "tag": "rumour",
    "effect": {
     "start_prob": 0.75,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Maresca on Friday: 'They are all good, and they are all available. So, we have a full squad.' FFS says the knocks from the Leeds game 'appear to have amounted to nothing'.",
+   "source_name": "Fantasy Football Scout, GW14 Friday team news",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2",
+   "date": "2026-12-04",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 1.0,
     "gameweeks": [
      14
     ]

@@ -1,7 +1,7 @@
 {
  "club": "LEE",
- "generated": "2026-12-03T23:00Z",
- "summary": "Bogle has served his one-match ban and is back for Ipswich at home. Sports Mole has him at right wing-back and Ampadu in central midfield. Daniel James (hamstring) is out and Gudmundsson (back) is 50-50, according to Farke.",
+ "generated": "2026-12-04T19:40Z",
+ "summary": "Previews disagree on Stach. Sports Mole and MOT Leeds News both have him starting in place of Longstaff after Farke praised his display off the bench; Last Word On Sports (4 Dec) leaves him out, with Ampadu and Tanaka in midfield and Wilson and Okafor in the No. 10 roles. Farke hasn't said anything on the record about him. Ampadu is in every predicted XI. Kick-off is 3pm Saturday, after the 11am deadline. Dan James is out and Gudmundsson is 50-50.",
  "claims": [
   {
    "player_id": 330,
@@ -40,6 +40,60 @@
    "text": "Named in Sports Mole's predicted XI as one of the 'strong contenders to continue in centre-midfield'.",
    "source_name": "Sports Mole, predicted Leeds lineup vs Ipswich",
    "source_url": "https://www.sportsmole.co.uk/football/leeds-united/predicted-lineups/james-blow-gudmundsson-uncertainty-predicted-leeds-lineup-vs-ipswich_610391.html",
+   "date": "2026-12-03",
+   "tag": "rumour"
+  },
+  {
+   "player_id": 335,
+   "player": "Stach",
+   "text": "In Sports Mole's predicted XI against Ipswich, in attacking midfield; the preview hedges that he 'could come in' for Longstaff. (Read in the 3 Dec run.)",
+   "source_name": "Sports Mole, predicted Leeds lineup vs Ipswich",
+   "source_url": "https://www.sportsmole.co.uk/football/leeds-united/predicted-lineups/james-blow-gudmundsson-uncertainty-predicted-leeds-lineup-vs-ipswich_610391.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.65,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 335,
+   "player": "Stach",
+   "text": "In MOT Leeds News' predicted XI in place of Longstaff: 'after Farke singled out Anton Stach for his performance off the bench, the German could come in to add that danger from deep.' No Farke quote given.",
+   "source_name": "MOT Leeds News via Yahoo Sports, predicted XI vs Ipswich",
+   "source_url": "https://sports.yahoo.com/articles/leeds-united-predicted-xi-vs-183000590.html",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.65,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 335,
+   "player": "Stach",
+   "text": "Not in Last Word On Sports' predicted XI: Ampadu and Tanaka in central midfield, Harry Wilson and Okafor behind Calvert-Lewin.",
+   "source_name": "Last Word On Sports, Leeds vs Ipswich team news",
+   "source_url": "https://lastwordonsports.com/football/2026/12/04/leeds-united-vs-ipswich-town/",
+   "date": "2026-12-04",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.2,
+    "gameweeks": [
+     14
+    ]
+   }
+  },
+  {
+   "player_id": 338,
+   "player": "Ampadu",
+   "text": "In both MOT Leeds News' and Last Word On Sports' predicted XIs. MOT: 'Ethan Ampadu has avoided his fifth yellow card for weeks now, and he'll start again at the base of midfield.'",
+   "source_name": "MOT Leeds News via Yahoo Sports, predicted XI vs Ipswich",
+   "source_url": "https://sports.yahoo.com/articles/leeds-united-predicted-xi-vs-183000590.html",
    "date": "2026-12-03",
    "tag": "rumour"
   }

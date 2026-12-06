@@ -1,6 +1,6 @@
 {
  "club": "CHE",
- "generated": "2026-12-03T23:00Z",
+ "generated": "2026-12-04T19:40Z",
  "summary": "Emegha started up front against Palace and played the whole game. He missed a big chance and Henderson saved from him twice, before two stoppage-time goals won it. Sports Mole predicts he keeps his place against Liverpool. João Pedro is training with the team. Alonso on 1 December: 'For Saturday, we will see.' Sports Mole still lists him as a major doubt, and Alonso will update at Friday's press conference.",
  "claims": [
   {
@@ -80,6 +80,21 @@
    "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/pedro-hato-latest-chelsea-injury-suspension-list-vs-liverpool_610329.html",
    "date": "2026-12-03",
    "tag": "rumour"
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso, asked on Friday whether he could return against Liverpool: 'No.' He remains out with the thigh/quad injury.",
+   "source_name": "Fantasy Football Scout, GW14 Friday team news",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/04/fpl-gameweek-14-team-news-fridays-live-injury-updates-2",
+   "date": "2026-12-04",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     14
+    ]
+   }
   }
  ]
 }

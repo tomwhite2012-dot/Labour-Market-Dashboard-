@@ -246,11 +246,12 @@ def main():
     if moves:
         rival_lists = {e: r["targets"] for e, r in rivals.items()}
         claim_ev, moves, probs = best_claim_order(moves, rival_lists, cfg["entry_id"], waiver_order, habits)
+        post_waivers = data["game"].get("waivers_processed", False)   # free agency: first come, first served
         for m in moves:
-            m["p_land"] = round(probs[(m["in"], m["out"])], 2)
+            m["p_land"] = None if post_waivers else round(probs[(m["in"], m["out"])], 2)
             m["threats"] = survival.get(m["in"], {}).get("threats", [])
             for b in m["backups"]:
-                b["p_land"] = round(probs[(b["id"], m["out"])], 2)
+                b["p_land"] = None if post_waivers else round(probs[(b["id"], m["out"])], 2)
         claim_ev = round(claim_ev, 1)
     final = None
     if cfg.get("final_claims_gw") == next_gw:
@@ -262,7 +263,7 @@ def main():
         for i, o in fc:
             bar, why = swap_bar(P[o], dec, demand, locked)
             mv = make_move(P[i], P[o], dec, bar, why, locked)
-            mv["p_land"] = round(pr[(i, o)], 2)
+            mv["p_land"] = None if data["game"].get("waivers_processed", False) else round(pr[(i, o)], 2)
             final.append(mv)
     trades = suggest_trades(P, owners, entries, cfg["entry_id"], locked, dec["bar_high_demand"] / dec["gain_shrink"])
     exclude = {m["in"] for m in moves} | {b["id"] for m in moves for b in m["backups"]}
