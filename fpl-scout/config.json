@@ -2,14 +2,8 @@
   "entry_id": 60001,
   "league_id": 2083,
   "team_name": "Herring Berg",
-  "locks": [
-    "Calafiori",
-    "Matheus N.",
-    "Gakpo",
-    "Rice",
-    "Szoboszlai",
-    "João Pedro"
-  ],
+  "locks": [],
+  "locks_note": "Locks removed on 6 Dec 2026 (GW15) at the manager's order: far off the pace, no player is safe. Every squad player can be dropped when a swap clears its bar. Previously locked: Calafiori, Matheus N., Gakpo, Rice, Szoboszlai, João Pedro.",
   "lock_release_if_out_gameweeks": 4,
   "horizon_gameweeks": 3,
   "dgw_lookahead_gameweeks": 10,
@@ -106,7 +100,7 @@
     "bar_low_demand": 1.5,
     "bar_high_demand": 2.5,
     "demand_cutoff": 0.3,
-    "hard_locks": true
+    "hard_locks": false
   },
   "view_gameweeks": 5,
   "view_weights": [

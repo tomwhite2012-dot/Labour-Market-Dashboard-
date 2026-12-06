@@ -19,7 +19,7 @@ environment variable is set (sign up at https://the-odds-api.com/#get-access). E
 
 | Path | What it does |
 | --- | --- |
-| `config.json` | Team and league IDs, soft-locked players, decision rules (`decision`), horizons, model settings |
+| `config.json` | Team and league IDs, locked players (none at present), decision rules (`decision`), horizons, model settings |
 | `pipeline/fetch.py` | Downloads FPL Draft and classic FPL API data, plus football-data.co.uk match odds when published |
 | `pipeline/model.py` | Expected-points baseline: minutes, team goal expectancy, goals, assists, clean sheets, saves, bonus, defensive contributions |
 | `pipeline/report.py` | Chief verdict (HOLD/SWAP), waiver claims with backups, short-term and medium-term picks, junior scout reports, track record |
@@ -44,8 +44,10 @@ These rules were set after replaying GW4–10 (see `pipeline/backtest.py`):
   - **+2.5 xP** when one would: he'd be a top-3 free agent in his position, or he's a proven scorer worth
     stashing while injured.
   - Otherwise the verdict is **HOLD**.
-- **Hard locks.** Locked players (Calafiori, Matheus Nunes, Gakpo, Rice, Szoboszlai, João Pedro) are never dropped,
-  even when injured. In Draft, a dropped star is claimed by a rival and lost for the season.
+- **No locks (since 6 Dec 2026, GW15).** The manager ordered every lock removed: no player is safe. Any squad
+  player can be dropped when a swap clears its bar. The +2.5 bar for players a rival would claim is now the only
+  protection for stars. Names in `config.json` `locks` are never dropped, even when injured; leave the list empty
+  unless the manager asks for a lock again.
 - **Horizon.** Decisions use the next 3 gameweeks. Replays found almost no difference between 1, 3 and 5. A
   weighted 5-gameweek view (weights 1, .85, .7, .6, .5) breaks near-ties and helps with stashes.
 - **Second opinion.** FPL's own expected points are shown beside ours, and each claim says whether FPL's model

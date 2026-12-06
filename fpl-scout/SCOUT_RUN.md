@@ -14,6 +14,11 @@ Call `add_repo` with owner `tomwhite2012-dot`, repo `Labour-Market-Dashboard-` a
 if a copy of the code is already on disk: without it, pushes are refused. Then clone, or fetch and check out, the
 branch above and pull.
 
+## Standing order: no locks
+
+Since 6 Dec 2026 the manager wants no player locked. Keep `locks` in `config.json` empty, and consider dropping
+anyone in the squad when the data supports it. Only add a lock again if the manager asks.
+
 ## 1. Decide what to do
 
 In `fpl-scout/`, run `python3 pipeline/should_run.py`.

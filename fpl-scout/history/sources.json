@@ -3,11 +3,35 @@
   "hits": 3,
   "total": 4
  },
+ "beinsports.com": {
+  "hits": 1,
+  "total": 1
+ },
  "britbrief.co.uk": {
   "hits": 2,
   "total": 2
  },
+ "chelseafc.com": {
+  "hits": 1,
+  "total": 1
+ },
+ "cpfc.co.uk": {
+  "hits": 1,
+  "total": 2
+ },
+ "goal.com": {
+  "hits": 1,
+  "total": 1
+ },
+ "k47.co.ke": {
+  "hits": 1,
+  "total": 1
+ },
  "liverpool.com": {
+  "hits": 1,
+  "total": 1
+ },
+ "livescore.com": {
   "hits": 1,
   "total": 1
  },
@@ -23,9 +47,21 @@
   "hits": 2,
   "total": 2
  },
+ "rotowire.com": {
+  "hits": 3,
+  "total": 3
+ },
  "sportsmole.co.uk": {
-  "hits": 6,
-  "total": 8
+  "hits": 10,
+  "total": 12
+ },
+ "squawka.com": {
+  "hits": 1,
+  "total": 1
+ },
+ "statz.ai": {
+  "hits": 1,
+  "total": 1
  },
  "thechelseachronicle.com": {
   "hits": 1,
