@@ -78,7 +78,7 @@ def simulate_waivers(rival_lists, my_entry, my_claims, waiver_order, habits, n=3
             lists[e] = [i for i, _ in noisy[:3]]
         taken, dropped = set(), set()
         mine = list(my_claims)
-        for _round in range(4):
+        for _round in range(max(4, len(mine))):   # rounds run until every claim has had its turn
             for e in order:
                 if e == my_entry:
                     while mine:
@@ -99,19 +99,41 @@ def simulate_waivers(rival_lists, my_entry, my_claims, waiver_order, habits, n=3
 
 
 def best_claim_order(moves, rival_lists, my_entry, waiver_order, habits):
-    """Try every order of the main claims (backups after) and keep the best expected gain."""
+    """The order of main claims (backups after) with the best expected gain: every order for up to
+    five claims, otherwise a local search that moves one claim at a time while it helps."""
     from itertools import permutations
-    best = None
-    for perm in permutations(moves):
+
+    def evaluate(perm, n=3000):
         claims = [(m["in"], m["out"]) for m in perm]
         claims += [(b["id"], m["out"]) for m in perm for b in m["backups"]]
         gains = {(m["in"], m["out"]): m["gain"] for m in perm}
         gains.update({(b["id"], m["out"]): b["gain"] for m in perm for b in m["backups"]})
-        probs = simulate_waivers(rival_lists, my_entry, claims, waiver_order, habits)
-        ev = sum(probs[k] * gains[k] for k in claims)
-        if best is None or ev > best[0]:
-            best = (ev, list(perm), probs)
-    return best
+        probs = simulate_waivers(rival_lists, my_entry, claims, waiver_order, habits, n=n)
+        return sum(probs[k] * gains[k] for k in claims), probs
+
+    if len(moves) <= 5:
+        best = None
+        for perm in permutations(moves):
+            ev, probs = evaluate(perm)
+            if best is None or ev > best[0]:
+                best = (ev, list(perm), probs)
+        return best
+    cur = list(moves)
+    cur_ev, _ = evaluate(cur, 1500)
+    improved = True
+    while improved:
+        improved = False
+        for i in range(len(cur)):
+            for j in range(len(cur)):
+                if i == j:
+                    continue
+                cand = cur[:]
+                cand.insert(j, cand.pop(i))
+                ev, _ = evaluate(cand, 1500)
+                if ev > cur_ev + 1e-9:
+                    cur, cur_ev, improved = cand, ev, True
+    ev, probs = evaluate(cur)
+    return ev, cur, probs
 
 
 def rival_claims(P, owners, pool_ids, entries, habits, my_entry, waiver_order):

@@ -15,10 +15,11 @@ import sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from draft_intel import best_claim_order, best_xi, drop_demand, rival_claims, rival_habits, suggest_trades, watchlist  # noqa: E402
+from draft_intel import best_claim_order, best_xi, drop_demand, rival_claims, rival_habits, simulate_waivers, watchlist  # noqa: E402
 from fetch import ROOT, fetch_all  # noqa: E402
 from intel import load_intel, score_sources  # noqa: E402
 from model import Model  # noqa: E402
+from season import League, Season, bar_for, plan, season_trades  # noqa: E402
 
 CLUB_LABEL = {"Man City": "Man City", "Man Utd": "Man Utd", "Spurs": "Spurs", "Nott'm Forest": "Forest"}
 FPL_URL = "https://fantasy.premierleague.com/"
@@ -39,74 +40,44 @@ def fpl_verdict(i, o):
     return "agrees" if a > b + 0.3 else ("disagrees" if a < b - 0.3 else "neutral")
 
 
-def swap_bar(o, dec, demand, locked):
-    """The adjusted xP gain needed to drop player `o`, and why."""
-    if o["id"] in locked:
-        return None, "locked: never dropped"   # hard lock: in Draft a dropped star is lost for the season
-    dm = demand.get(o["id"], {"p": 0, "why": ""})
-    if dm["p"] >= dec["demand_cutoff"]:
-        return dec["bar_high_demand"], f"rivals would likely claim {o['name']} ({dm['why']})"
-    return dec["bar_low_demand"], f"no rival is likely to want {o['name']} ({dm['why']})"
+ROLE_REASON = {
+    "core": "{name} is core: losing him for a free agent would cost real points, so a swap must add +{bar:g} over the season",
+    "stash": "{name} is a stash: out now but worth holding, so a swap must add +{bar:g} over the season",
+    "stream": "{name} is a stream slot, close to free-agent level: any swap adding +{bar:g} over the season is worth making",
+    "drop": "{name} is worth less than a free agent from now on: any swap adding +{bar:g} over the season is worth making",
+}
 
 
-def make_move(i, o, dec, bar, why, locked):
-    shrink = dec["gain_shrink"]
-    return {"in": i["id"], "out": o["id"],
-            "gain": round((i["xp_total"] - o["xp_total"]) * shrink, 2),
-            "gain_raw": round(i["xp_total"] - o["xp_total"], 2),
-            "gain_view": round((i["xp_view"] - o["xp_view"]) * shrink, 2),
-            "gain_next": round((i["xp_next"] - o["xp_next"]) * shrink, 2),
-            "bar": bar, "bar_reason": why, "soft_lock": o["id"] in locked,
-            "fpl": fpl_verdict(i, o)}
+def season_move(m, P, roles, shrink):
+    """Display fields for a move chosen by the season engine."""
+    i, o = P[m["in"]], P[m["out"]]
+    role = roles.get(o["id"], {}).get("role", "stream")
+    return dict(m, gain=m["season_gain"], fpl=fpl_verdict(i, o), soft_lock=False,
+                bar_reason=ROLE_REASON[role].format(name=o["name"], bar=m["bar"]),
+                gain_3gw_players=round((i["xp_total"] - o["xp_total"]) * shrink, 2),
+                backups=[{"id": b["id"], "gain": b["season_gain"]} for b in m["backups"]])
 
 
-def plan_moves(squad, pool, locked, dec, demand, max_moves=5):
-    """Greedy best swaps. Gains are shrunk to match how the model's gaps play out in reality;
-    each swap must clear a bar that depends on what you'd lose; the weighted 5-gameweek view
-    breaks near-ties (within 0.5 xP)."""
-    shrink = dec["gain_shrink"]
-    pool = [p for p in pool if p["status"] != "u"]
-    moves, used_in, used_out = [], set(), set()
-    while len(moves) < max_moves:
-        best = None
-        for o in squad:
-            if o["id"] in used_out:
-                continue
-            bar, why = swap_bar(o, dec, demand, locked)
-            if bar is None:
-                continue
-            for i in pool:
-                if i["pos"] != o["pos"] or i["id"] in used_in:
-                    continue
-                adj = (i["xp_total"] - o["xp_total"]) * shrink
-                if adj < bar:
-                    continue
-                key = (round(adj * 2), (i["xp_view"] - o["xp_view"]) * shrink)
-                if best is None or key > best[0]:
-                    best = (key, i, o, bar, why)
-        if not best:
-            break
-        _, i, o, bar, why = best
-        mv = make_move(i, o, dec, bar, why, locked)
-        backups = sorted((b for b in pool if b["pos"] == o["pos"] and b["id"] not in used_in and b["id"] != i["id"]
-                          and (b["xp_total"] - o["xp_total"]) * shrink >= bar),
-                         key=lambda b: -b["xp_total"])[:2]
-        mv["backups"] = [{"id": b["id"], "gain": round((b["xp_total"] - o["xp_total"]) * shrink, 2)} for b in backups]
-        moves.append(mv)
-        used_in.add(i["id"])
-        used_out.add(o["id"])
-    return moves
-
-
-def pick_vs_squad(cand, squad, locked, dec, demand):
-    same = [p for p in squad if p["pos"] == cand["pos"] and p["id"] not in locked]
-    if not same:
+def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
+    """The best place in your squad for free agent `cand` on season points, or the swap for `out`."""
+    best = None
+    for o in squad_ids:
+        if (out is not None and o != out) or (out is None and o in locked) or se.pos[o] != cand["pos"]:
+            continue
+        g = se.swap_gain(squad_ids, o, cand["id"]) * se.shrink
+        if best is None or g > best[0]:
+            best = (g, o)
+    if not best:
         return None
-    worst = min(same, key=lambda x: x["xp_total"])
-    bar, why = swap_bar(worst, dec, demand, locked)
-    mv = make_move(cand, worst, dec, bar, why, locked)
-    mv["meets_threshold"] = bar is not None and mv["gain"] >= bar
-    return mv
+    g, o = best
+    role = roles[o]["role"]
+    bar = bar_for(se, role)
+    by = se.by_gw(squad_ids, o, cand["id"]) * se.shrink
+    return {"in": cand["id"], "out": o, "gain": round(g, 1), "season_gain": round(g, 1),
+            "gain_next": round(float(by[0]), 2), "gain_3gw": round(float(by[:3].sum()), 2),
+            "bar": bar, "out_role": role, "bar_reason": ROLE_REASON[role].format(name=P[o]["name"], bar=bar),
+            "fpl": fpl_verdict(cand, P[o]), "meets_threshold": g >= bar, "soft_lock": False,
+            "gain_3gw_players": round((cand["xp_total"] - P[o]["xp_total"]) * se.shrink, 2)}
 
 
 # ---------------------------------------------------------------- track record
@@ -116,9 +87,17 @@ def write_history(cfg, gw, chief, decisions, waivers_processed=False):
     os.makedirs(os.path.join(ROOT, "history"), exist_ok=True)
     if waivers_processed and os.path.exists(os.path.join(ROOT, "history", f"gw{gw}.json")):
         return
+    def graded(m):   # the track record grades the 3-gameweek player-v-player gain, as before
+        if not m:
+            return m
+        return dict(m, gain=m.get("gain_3gw_players", m["gain"]), season_gain=m.get("season_gain"))
+
+    season = chief.get("season") or {}
     rec = {"gw": gw, "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
-           "horizon": chief["horizon"], "verdict": chief["verdict"], "moves": chief["moves"],
-           "short_term": chief["short_term"], "medium_term": chief["medium_term"],
+           "horizon": chief["horizon"], "verdict": chief["verdict"], "logic": "season",
+           "moves": [graded(m) for m in chief["moves"]],
+           "short_term": graded(chief["short_term"]), "medium_term": graded(chief["medium_term"]),
+           "p_win_now": season.get("p_win_now"), "p_win_after": season.get("p_win_after"),
            "intel_effects": decisions}
     with open(os.path.join(ROOT, "history", f"gw{gw}.json"), "w") as f:
         json.dump(rec, f, indent=1)
@@ -158,35 +137,41 @@ def score_history(model, cfg, names, owners):
 
 
 # ---------------------------------------------------------------- narrative
-def chief_speech(verdict, moves, short, medium, P, dec, horizon_n):
+def pct1(p):
+    return f"{p * 100:.1f}%" if p < 0.1 else f"{round(p * 100)}%"
+
+
+def chief_speech(verdict, moves, short, medium, P, season):
     lines = []
+    table = season["table"]
+    me = next(r for r in table if r["me"])
+    top = table[0]
     if verdict == "HOLD":
-        lines.append(f"Hold your nerve this week. No free agent clears the bar for any of your players "
-                     f"(+{dec['bar_low_demand']:g} xP, or +{dec['bar_high_demand']:g} where rivals would grab who you drop) over the next {horizon_n} gameweeks.")
+        lines.append("Hold this week. No free agent adds enough over the rest of the season to clear the bar "
+                     "for any of your players.")
     else:
         n = len(moves)
-        lines.append(f"Make {'a move' if n == 1 else f'{n} moves'} this week.")
+        lines.append(f"Make {'a move' if n == 1 else f'{n} moves'} this week. If they all land, your chance of winning "
+                     f"the league goes from {pct1(season['p_win_now'])} to {pct1(season['p_win_after'])}.")
         for m in moves:
             land = f", about {int(round(m['p_land'] * 100))}% chance he reaches you" if m.get("p_land") is not None else ""
-            fpl = {"agrees": " FPL's own model agrees.", "disagrees": " FPL's own model disagrees.", "neutral": ""}.get(m.get("fpl"), "")
-            lock = ""
-            lines.append(f"Bring in {P[m['in']]['name']} for {P[m['out']]['name']}{lock}: +{m['gain']:.1f} xP over {horizon_n} gameweeks{land}.{fpl}")
+            fpl = {"agrees": " FPL's own model agrees for next week.", "disagrees": " FPL's own model disagrees for next week.",
+                   "neutral": ""}.get(m.get("fpl"), "")
+            lines.append(f"Bring in {P[m['in']]['name']} for {P[m['out']]['name']}: +{m['gain']:.1f} points over the rest "
+                         f"of the season ({m['gain_next']:+.1f} next week){land}.{fpl}")
+    if not me is top:
+        lines.append(f"On current squads you finish on about {me['projected']} points, {top['projected'] - me['projected']} "
+                     f"behind {top['team']}: {pct1(me['p_win'])} to win, {pct1(me['p_top3'])} to finish top 3.")
     in_moves = {m["in"] for m in moves}
-    if short:
-        s = P[short["in"]]
-        if short["in"] in in_moves:
-            lines.append(f"{s['name']} is also my short-term pick: the highest ceiling on waivers next week, "
-                         f"{int(s['p_return_next'] * 100)}% chance of a goal or assist.")
-        else:
-            lines.append(f"Short-term punt: {s['name']} ({s['team']}) has the highest ceiling on waivers next week, "
-                     f"{int(s['p_return_next'] * 100)}% chance of a goal or assist.")
-    if medium and medium["in"] in in_moves:
-        m = P[medium["in"]]
-        lines.append(f"{m['name']} doubles as my steady medium-term pick, starting {int(m['security'] * 100)}% of the time.")
-    elif medium:
-        m = P[medium["in"]]
-        lines.append(f"Steady option: {m['name']} ({m['team']}) projects {m['xp_total']:.1f} xP over {horizon_n} gameweeks "
-                     f"with a {int(m['security'] * 100)}% start rate.")
+    if short and short["in"] not in in_moves:
+        s_ = P[short["in"]]
+        lines.append(f"Short-term punt: {s_['name']} ({s_['team']}) has the highest ceiling on waivers next week, "
+                     f"{int(s_['p_return_next'] * 100)}% chance of a goal or assist, but over the season he is worth "
+                     f"{short['gain']:+.1f} in place of {P[short['out']]['name']}.")
+    if medium and medium["in"] not in in_moves:
+        m_ = P[medium["in"]]
+        lines.append(f"Best season-long free agent: {m_['name']} ({m_['team']}), worth {medium['gain']:+.1f} in place of "
+                     f"{P[medium['out']]['name']}.")
     return lines
 
 
@@ -233,7 +218,16 @@ def main():
     demand = drop_demand(P, owners, entries, habits, cfg["entry_id"], model.last_done)
     for p in squad:
         p["drop_demand"] = demand.get(p["id"])
-    moves = plan_moves(squad, pool, locked, dec, demand)
+
+    # the decision: every remaining gameweek to GW38, and the chance of winning the league
+    se = Season(model, P, owners, cfg)
+    lg = League(se, data, entries, owners, habits, cfg["entry_id"])
+    squad_ids = [p["id"] for p in squad]
+    roles = se.roles(squad_ids, P)
+    for pid, r in roles.items():
+        P[pid]["season_role"] = r
+    raw_moves, _, p_win_now, p_win_after = plan(se, lg, squad_ids, P, roles, locked)
+    moves = [season_move(m, P, roles, dec["gain_shrink"]) for m in raw_moves]
     verdict = "SWAP" if moves else "HOLD"
 
     # draft intelligence: rivals' likely claims, survival to your pick, trades, watchlist
@@ -255,30 +249,33 @@ def main():
         claim_ev = round(claim_ev, 1)
     final = None
     if cfg.get("final_claims_gw") == next_gw:
-        from draft_intel import simulate_waivers
         fc = [(c["in"], c["out"]) for c in cfg["final_claims"] if c["in"] in P and c["out"] in P]
         rl = {e: r["targets"] for e, r in rivals.items()}
         pr = simulate_waivers(rl, cfg["entry_id"], fc, waiver_order, habits)
         final = []
         for i, o in fc:
-            bar, why = swap_bar(P[o], dec, demand, locked)
-            mv = make_move(P[i], P[o], dec, bar, why, locked)
+            mv = season_pick(se, P[i], squad_ids, roles, P, locked, out=o) if o in roles else None
+            if mv is None:
+                continue
             mv["p_land"] = None if data["game"].get("waivers_processed", False) else round(pr[(i, o)], 2)
             final.append(mv)
-    trades = suggest_trades(P, owners, entries, cfg["entry_id"], locked, dec["bar_high_demand"] / dec["gain_shrink"])
+    trades = season_trades(se, lg, squad_ids, roles, locked)
     exclude = {m["in"] for m in moves} | {b["id"] for m in moves for b in m["backups"]}
     watch = watchlist(model, P, [p["id"] for p in pool], data["transactions"], entries, model.last_done,
                       cfg["entry_id"], exclude)
 
     attackers = [p for p in pool if p["pos"] in ("MID", "FWD") and p["p_start_next"] >= 0.5]
     short_c = max(attackers, key=lambda x: x["ceiling"], default=None)
-    steady = [p for p in pool if p["security"] >= 0.75]
-    medium_c = max(steady, key=lambda x: x["xp_total"], default=None)
-    if medium_c and short_c and medium_c["id"] == short_c["id"]:
-        steady = [p for p in steady if p["id"] != short_c["id"]]
-        medium_c = max(steady, key=lambda x: x["xp_total"], default=None)
-    short = pick_vs_squad(short_c, squad, locked, dec, demand) if short_c else None
-    medium = pick_vs_squad(medium_c, squad, locked, dec, demand) if medium_c else None
+    short = season_pick(se, short_c, squad_ids, roles, P, locked) if short_c else None
+    # best season-long free agent: the one who would add most to your squad by GW38
+    medium = None
+    for pos in ("GKP", "DEF", "MID", "FWD"):
+        top = sorted((p for p in pool if p["pos"] == pos and p["id"] in se.eff and p["status"] != "u"
+                      and (not short_c or p["id"] != short_c["id"])), key=lambda x: -se.free_value(x["id"]))[:8]
+        for c in top:
+            pick = season_pick(se, c, squad_ids, roles, P, locked)
+            if pick and (medium is None or pick["gain"] > medium["gain"]):
+                medium = pick
     for pick in (short, medium):
         if pick:
             pick["threats"] = survival.get(pick["in"], {}).get("threats", [])
@@ -289,10 +286,20 @@ def main():
     xi_after = best_xi(after, 0) if after and after[0]["gws"] else None
 
     horizon = model.horizon
+    season = {
+        "gws": se.gws, "settings": se.S, "gain_shrink": dec["gain_shrink"],
+        "p_win_now": round(p_win_now, 4), "p_win_after": round(p_win_after, 4),
+        "table": lg.table(), "weekly_sd": round(lg.weekly_sd, 1), "calibration": round(lg.scale, 2),
+        "replacement": {pos: {"players": [P[i]["name"] for i in se.repl_players[pos]],
+                              "per_gw": round(float(se.repl[pos].mean()), 2),
+                              "season": round(float(se.repl[pos].sum()), 1)} for pos in se.repl},
+        "xi_season_now": round(se.total(squad_ids), 1),
+    }
     chief = {
         "verdict": verdict, "horizon": horizon, "rules": dec, "view": model.view, "view_weights": model.view_weights,
+        "season": season,
         "moves": moves, "short_term": short, "medium_term": medium,
-        "speech": chief_speech(verdict, moves, short, medium, P, dec, len(horizon)),
+        "speech": chief_speech(verdict, moves, short, medium, P, season),
         "xi_now": xi_now, "xi_after": xi_after,
         "flags": model.gw_flags(),
         "trades": trades, "watchlist": watch, "claims_expected_gain": claim_ev, "final_claims": final, "final_note": cfg.get("final_claims_note"),
@@ -351,6 +358,8 @@ def main():
             keep |= {pick["in"], pick["out"]}
     for t in trades:
         keep |= {t["give"], t["get"]}
+    for pos_players in se.repl_players.values():
+        keep |= set(pos_players)
     for fcl in final or []:
         keep |= {fcl["in"], fcl["out"]}
     keep |= {w["id"] for w in watch}
@@ -359,6 +368,7 @@ def main():
     keep = {k for k in keep if k in P}
     for pid in keep:   # Monte Carlo range for every player shown
         P[pid]["range"] = model.simulate(pid, model.fixture_components(pid), n=2000)
+        P[pid]["season_xp"] = round(float(se.raw[pid].sum()), 1) if pid in se.raw else None
         P[pid]["survival"] = survival.get(pid, {}).get("p")
     try:
         accuracy = json.load(open(os.path.join(ROOT, "history", "backtest.json")))

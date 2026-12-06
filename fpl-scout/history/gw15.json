@@ -1,173 +1,430 @@
 {
  "gw": 15,
- "generated": "2026-12-06T18:35+00:00",
+ "generated": "2026-12-06T18:56+00:00",
  "horizon": [
   15,
   16,
   17
  ],
  "verdict": "SWAP",
+ "logic": "season",
  "moves": [
   {
-   "in": 553,
-   "out": 165,
-   "gain": 8.34,
-   "gain_raw": 10.43,
-   "gain_view": 10.18,
-   "gain_next": 2.42,
+   "in": 533,
+   "out": 8,
+   "season_gain": 7.0,
    "bar": 1.5,
-   "bar_reason": "no rival is likely to want Jo\u00e3o Pedro (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "agrees",
-   "backups": [
+   "out_role": "drop",
+   "p_win_before": 0.0139,
+   "p_win_after": 0.0168,
+   "gain_next": 0.7,
+   "gain_3gw": 1.61,
+   "gain_by_gw": [
+    0.7,
+    0.91,
+    -0.01,
+    0.05,
+    0.74,
+    0.05,
+    -0.01,
+    0.57,
+    0.26,
+    0.25,
+    0.19,
+    0.54,
+    0.25,
+    0.54,
+    0.27,
+    0.0,
+    0.65,
+    0.1,
+    0.2,
+    0.42,
+    0.0,
+    0.25,
+    0.0,
+    0.1
+   ],
+   "rivals": [
     {
-     "id": 136,
-     "gain": 4.12,
-     "p_land": 0.0
+     "team": "Nicky Halibutt",
+     "points": -5.2
     },
     {
-     "id": 646,
-     "gain": 4.02,
-     "p_land": 0.0
+     "team": "Djibril Seasnail",
+     "points": -2.5
+    },
+    {
+     "team": "Blue-Tang Agyemang",
+     "points": -1.6
     }
    ],
-   "p_land": 1.0,
-   "threats": []
-  },
-  {
-   "in": 98,
-   "out": 367,
-   "gain": 7.14,
-   "gain_raw": 8.92,
-   "gain_view": 8.74,
-   "gain_next": 2.28,
-   "bar": 1.5,
-   "bar_reason": "no rival is likely to want Gakpo (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "agrees",
    "backups": [
     {
-     "id": 481,
-     "gain": 6.7,
-     "p_land": 0.19
+     "id": 640,
+     "gain": 3.5,
+     "p_land": 0.09
     }
    ],
-   "p_land": 0.49,
+   "gain": 2.29,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Calafiori is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 2.29,
+   "p_land": 0.91,
    "threats": [
-    "Owlfish-Inge InLand"
+    "Eddie McGoldfish"
    ]
   },
   {
    "in": 86,
    "out": 335,
-   "gain": 6.1,
-   "gain_raw": 7.62,
-   "gain_view": 7.7,
-   "gain_next": 1.86,
+   "season_gain": 3.6,
    "bar": 1.5,
-   "bar_reason": "no rival is likely to want Stach (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "agrees",
-   "backups": [
+   "out_role": "drop",
+   "p_win_before": 0.0225,
+   "p_win_after": 0.0247,
+   "gain_next": 0.86,
+   "gain_3gw": 1.27,
+   "gain_by_gw": [
+    0.86,
+    0.21,
+    0.19,
+    0.16,
+    0.68,
+    -0.16,
+    -0.0,
+    0.0,
+    0.6,
+    -0.05,
+    0.33,
+    0.32,
+    0.03,
+    0.41,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rivals": [
     {
-     "id": 481,
-     "gain": 5.75,
-     "p_land": 0.11
+     "team": "Djibril Seasnail",
+     "points": -1.4
     },
     {
-     "id": 338,
-     "gain": 5.72,
-     "p_land": 0.16
+     "team": "Blue-Tang Agyemang",
+     "points": -1.1
+    },
+    {
+     "team": "Eel Shipperley",
+     "points": -0.7
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -0.6
     }
    ],
-   "p_land": 0.43,
+   "backups": [
+    {
+     "id": 338,
+     "gain": 2.3,
+     "p_land": 0.14
+    }
+   ],
+   "gain": 6.1,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Stach is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 6.1,
+   "p_land": 0.57,
    "threats": [
     "Owlfish-Inge InLand"
    ]
   },
   {
    "in": 586,
-   "out": 8,
-   "gain": 2.74,
-   "gain_raw": 3.43,
-   "gain_view": 3.61,
-   "gain_next": 1.39,
+   "out": 389,
+   "season_gain": 4.8,
    "bar": 1.5,
-   "bar_reason": "no rival is likely to want Calafiori (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "agrees",
-   "backups": [
+   "out_role": "drop",
+   "p_win_before": 0.0199,
+   "p_win_after": 0.0225,
+   "gain_next": 1.26,
+   "gain_3gw": 1.68,
+   "gain_by_gw": [
+    1.26,
+    0.21,
+    0.2,
+    0.41,
+    0.67,
+    0.11,
+    0.27,
+    0.23,
+    0.47,
+    -0.21,
+    0.5,
+    0.0,
+    0.02,
+    0.0,
+    0.0,
+    0.12,
+    0.0,
+    0.24,
+    0.0,
+    0.04,
+    -0.1,
+    0.32,
+    0.0,
+    0.0
+   ],
+   "rivals": [
     {
-     "id": 539,
-     "gain": 2.14,
-     "p_land": 0.21
+     "team": "Nicky Halibutt",
+     "points": -3.2
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -2.3
+    },
+    {
+     "team": "Blue-Tang Agyemang",
+     "points": -1.5
     }
    ],
-   "p_land": 0.23,
+   "backups": [
+    {
+     "id": 640,
+     "gain": 3.1,
+     "p_land": 0.64
+    }
+   ],
+   "gain": 2.53,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Matheus N. is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 2.53,
+   "p_land": 0.31,
    "threats": [
     "Eddie McGoldfish"
    ]
   },
   {
-   "in": 533,
-   "out": 389,
-   "gain": 2.07,
-   "gain_raw": 2.59,
-   "gain_view": 2.55,
-   "gain_next": 0.57,
+   "in": 98,
+   "out": 13,
+   "season_gain": 2.1,
    "bar": 1.5,
-   "bar_reason": "no rival is likely to want Matheus N. (plenty of better free agents)",
-   "soft_lock": false,
-   "fpl": "agrees",
-   "backups": [
+   "out_role": "drop",
+   "p_win_before": 0.0247,
+   "p_win_after": 0.026,
+   "gain_next": 0.7,
+   "gain_3gw": 1.02,
+   "gain_by_gw": [
+    0.7,
+    0.19,
+    0.13,
+    0.12,
+    0.41,
+    -0.14,
+    -0.02,
+    -0.01,
+    0.33,
+    -0.08,
+    0.16,
+    0.15,
+    -0.02,
+    0.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rivals": [
     {
-     "id": 539,
-     "gain": 1.92,
-     "p_land": 0.02
+     "team": "Djibril Seasnail",
+     "points": -0.8
     },
     {
-     "id": 85,
-     "gain": 1.62,
-     "p_land": 0.19
+     "team": "Blue-Tang Agyemang",
+     "points": -0.6
     }
    ],
-   "p_land": 0.29,
+   "backups": [
+    {
+     "id": 338,
+     "gain": 2.0,
+     "p_land": 0.14
+    }
+   ],
+   "gain": 1.76,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Rice is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 1.76,
+   "p_land": 0.35,
    "threats": [
-    "Eddie McGoldfish"
+    "Owlfish-Inge InLand"
    ]
+  },
+  {
+   "in": 553,
+   "out": 222,
+   "season_gain": 2.2,
+   "bar": 1.5,
+   "out_role": "stream",
+   "p_win_before": 0.026,
+   "p_win_after": 0.0273,
+   "gain_next": 0.46,
+   "gain_3gw": 1.43,
+   "gain_by_gw": [
+    0.46,
+    0.84,
+    0.14,
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.45,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rivals": [
+    {
+     "team": "Nicky Halibutt",
+     "points": -1.0
+    }
+   ],
+   "backups": [],
+   "gain": 3.13,
+   "fpl": "neutral",
+   "soft_lock": false,
+   "bar_reason": "Strand Larsen is a stream slot, close to free-agent level: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 3.13,
+   "p_land": 0.34,
+   "threats": []
+  },
+  {
+   "in": 542,
+   "out": 367,
+   "season_gain": 6.7,
+   "bar": 1.5,
+   "out_role": "drop",
+   "p_win_before": 0.0168,
+   "p_win_after": 0.0199,
+   "gain_next": 0.0,
+   "gain_3gw": -0.63,
+   "gain_by_gw": [
+    0.0,
+    -0.4,
+    -0.23,
+    0.71,
+    0.37,
+    0.4,
+    0.3,
+    0.75,
+    -0.05,
+    0.59,
+    0.17,
+    0.47,
+    0.65,
+    0.86,
+    0.32,
+    -0.05,
+    0.75,
+    0.16,
+    0.19,
+    0.39,
+    -0.01,
+    0.22,
+    -0.07,
+    0.19
+   ],
+   "rivals": [
+    {
+     "team": "Nicky Halibutt",
+     "points": -3.1
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -2.8
+    },
+    {
+     "team": "Blue-Tang Agyemang",
+     "points": -2.0
+    }
+   ],
+   "backups": [],
+   "gain": 2.28,
+   "fpl": "neutral",
+   "soft_lock": false,
+   "bar_reason": "Gakpo is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
+   "gain_3gw_players": 2.28,
+   "p_land": 1.0,
+   "threats": []
   }
  ],
  "short_term": {
   "in": 481,
-  "out": 367,
-  "gain": 6.7,
-  "gain_raw": 8.37,
-  "gain_view": 7.91,
-  "gain_next": 2.38,
+  "out": 335,
+  "gain": 5.75,
+  "season_gain": 1.1,
+  "gain_next": 1.06,
+  "gain_3gw": 1.07,
   "bar": 1.5,
-  "bar_reason": "no rival is likely to want Gakpo (plenty of better free agents)",
-  "soft_lock": false,
+  "out_role": "drop",
+  "bar_reason": "Stach is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
   "fpl": "agrees",
-  "meets_threshold": true,
+  "meets_threshold": false,
+  "soft_lock": false,
+  "gain_3gw_players": 5.75,
   "threats": [
    "Owlfish-Inge InLand"
   ]
  },
  "medium_term": {
-  "in": 586,
+  "in": 533,
   "out": 8,
-  "gain": 2.74,
-  "gain_raw": 3.43,
-  "gain_view": 3.61,
-  "gain_next": 1.39,
+  "gain": 2.29,
+  "season_gain": 7.0,
+  "gain_next": 0.7,
+  "gain_3gw": 1.61,
   "bar": 1.5,
-  "bar_reason": "no rival is likely to want Calafiori (plenty of better free agents)",
-  "soft_lock": false,
+  "out_role": "drop",
+  "bar_reason": "Calafiori is worth less than a free agent from now on: any swap adding +1.5 over the season is worth making",
   "fpl": "agrees",
   "meets_threshold": true,
+  "soft_lock": false,
+  "gain_3gw_players": 2.29,
   "threats": [
    "Eddie McGoldfish"
   ]
  },
+ "p_win_now": 0.0139,
+ "p_win_after": 0.0273,
  "intel_effects": []
 }

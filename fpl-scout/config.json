@@ -88,11 +88,17 @@
   ],
   "final_claims_gw": 14,
   "decision": {
-    "gain_shrink": 0.8,
-    "bar_low_demand": 1.5,
-    "bar_high_demand": 2.5,
-    "demand_cutoff": 0.3,
-    "hard_locks": false
+    "gain_shrink": 0.8
+  },
+  "season": {
+    "_about": "Season-long decisions (pipeline/season.py): every swap is judged on the best XI in every gameweek to GW38 and on the chance of winning the league.",
+    "fade_per_gw": 0.03,
+    "replacement_rank": 3,
+    "min_gain": 4.0,
+    "stream_gain": 1.5,
+    "core_min": 4.0,
+    "projection_error": 0.1,
+    "want_gain": 2.0
   },
   "view_gameweeks": 5,
   "view_weights": [

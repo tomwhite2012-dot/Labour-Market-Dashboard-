@@ -19,10 +19,11 @@ environment variable is set (sign up at https://the-odds-api.com/#get-access). E
 
 | Path | What it does |
 | --- | --- |
-| `config.json` | Team and league IDs, locked players (none at present), decision rules (`decision`), horizons, model settings |
-| `pipeline/fetch.py` | Downloads FPL Draft and classic FPL API data, plus football-data.co.uk match odds when published |
+| `config.json` | Team and league IDs, locked players (none at present), season decision settings (`season`), gain shrink (`decision`), model settings |
+| `pipeline/fetch.py` | Downloads FPL Draft and classic FPL API data (including every team's week-by-week scores), plus football-data.co.uk match odds when published |
 | `pipeline/model.py` | Expected-points baseline: minutes, team goal expectancy, goals, assists, clean sheets, saves, bonus, defensive contributions |
-| `pipeline/report.py` | Chief verdict (HOLD/SWAP), waiver claims with backups, short-term and medium-term picks, junior scout reports, track record |
+| `pipeline/report.py` | Chief verdict (HOLD/SWAP), waiver claims with backups, short-term and season-long picks, junior scout reports, track record |
+| `pipeline/season.py` | Season-long decisions: projections to GW38, free-agent replacement level, squad roles, swap gains, title odds, rival effects, trades |
 | `pipeline/intel.py` | Turns scout claims into numbers: conflict rules, two-source rule, source reliability scoring |
 | `pipeline/draft_intel.py` | Draft edge: rivals' likely claims, waiver-round simulation and best claim order, trade ideas, buy-low watchlist |
 | `pipeline/backtest.py` | Replays past gameweeks to measure accuracy; `--tune` grid-searches the model settings into `config.json` |
@@ -32,29 +33,51 @@ environment variable is set (sign up at https://the-odds-api.com/#get-access). E
 | `intel/gw<N>/<CLUB>.json` | Junior scout field intel (see below) |
 | `history/gw<N>.json` | Each week's advice, scored later for the track record |
 
-## Rules the chief follows
+## Rules the chief follows: win the league at GW38
 
-These rules were set after replaying GW4–10 (see `pipeline/backtest.py`):
+Since 6 Dec 2026 (GW15) the scout plays to win the league, not to win the next three gameweeks. The logic lives
+in `pipeline/season.py`; its settings are the `season` block in `config.json`.
 
-- **Gains are adjusted.** The model's predicted gaps run about 20% large: a predicted 6.4 xP gap came out at
-  4.9 in reality. So gains are shrunk by 20% (`decision.gain_shrink`).
-- **The bar depends on what you'd lose.** Claiming doesn't cost waiver priority, which is set by league position.
-  The real cost is a rival picking up the player you drop.
-  - **+1.5 xP** (adjusted, over 3 GWs) when no rival is likely to claim the dropped player.
-  - **+2.5 xP** when one would: he'd be a top-3 free agent in his position, or he's a proven scorer worth
-    stashing while injured.
-  - Otherwise the verdict is **HOLD**.
-- **No locks (since 6 Dec 2026, GW15).** The manager ordered every lock removed: no player is safe. Any squad
-  player can be dropped when a swap clears its bar. The +2.5 bar for players a rival would claim is now the only
-  protection for stars. Names in `config.json` `locks` are never dropped, even when injured; leave the list empty
-  unless the manager asks for a lock again.
-- **Horizon.** Decisions use the next 3 gameweeks. Replays found almost no difference between 1, 3 and 5. A
-  weighted 5-gameweek view (weights 1, .85, .7, .6, .5) breaks near-ties and helps with stashes.
+1. **Every remaining gameweek counts.** Each player is projected fixture by fixture to GW38. A player who is out
+   now is valued on the role he had when fit, eased back in (half a start chance in his first week back, 85% in
+   his second). A recent change of role fades towards his usual role the further ahead the gameweek
+   (`model_params.role_memory`).
+2. **Free agents set the floor.** In Draft any slot can be refilled from waivers at no cost. So a player is only
+   worth what he adds over a free agent you could realistically get: the average of the free agents ranked
+   3rd to 7th on season points at his position (`season.replacement_rank`).
+3. **The future is less certain.** Each gameweek ahead, 3% more of every projection is replaced by free-agent
+   level (`season.fade_per_gw`): injuries, transfers and lost places happen, and the slot would then be
+   refilled.
+4. **Hold as long as holding pays.** A player's season is his projection until the week letting him go would
+   pay, then free-agent level. An injured player is held through the injury when what he adds afterwards
+   outweighs the blank weeks. Moves happen once a week, so whoever holds a slot this week plays this week.
+5. **Only the XI scores** (no captain in Draft). Every comparison is the best legal XI (1 GK, 3-5 DEF, 2-5 MID,
+   1-3 FWD) in every gameweek to GW38.
+6. **Roles.** Each squad player is *core* (worth at least `season.core_min` over a free agent), *stash* (the same,
+   but out now), *stream* (close to free-agent level) or *below free agent*. Dropping is permanent, so core and
+   stash players only go for a swap worth **+4** season points (`season.min_gain`). Stream and
+   below-free-agent slots rotate for any real gain, **+1.5** (`season.stream_gain`). That is the flexible part:
+   short-term pickups only ever take stream slots.
+7. **Gains are shrunk 20%** (`decision.gain_shrink`): replays showed a predicted 6.4-point gap came out at 4.9.
+8. **Play the table.** Every team's GW38 total is projected the same way (points so far plus best-XI points to
+   come, calibrated to what teams have actually scored per week). The spread uses how much teams' weekly scores
+   have swung this season, plus `season.projection_error`. That gives each team's chance of winning and of
+   finishing top 3.
+9. **Rivals count.** A player you drop goes on waivers, where the bottom of the table picks first. A player you
+   claim is one a rival behind you doesn't get. Both shift rival totals (`season.want_gain` is how much a player
+   must add before a rival would claim him). Moves are ranked by how much they raise your chance of winning, and
+   each must also clear its bar.
+10. **Claims are ordered** by simulating the waiver rounds (rounds continue until every claim has had its turn),
+    with backups. Trades are 1-for-1 in the same position, must clear the same bar for you, must not cost the
+    other side by the scout's numbers, and must raise your chance of winning.
+- **No locks** (since 6 Dec 2026). Names in `config.json` `locks` are never dropped; leave it empty unless the
+  manager asks for a lock again.
 - **Second opinion.** FPL's own expected points are shown beside ours, and each claim says whether FPL's model
-  agrees.
-- Claims are listed in the order a simulation of the waiver rounds says gives the most expected gain, with
-  backups.
-- Double and blank gameweeks are flagged for the next 10 gameweeks.
+  agrees for next week.
+- **Not yet tested by replay.** The season settings are judgement calls. The track record still grades each
+  swap's first three gameweeks, so it stays comparable with earlier weeks.
+- **Known gap.** Two players competing for one place (for example João Pedro and Emegha at Chelsea) are each
+  projected on their own role. Use dated intel to tell the model who starts when both are fit.
 
 ## Junior scout intel format
 

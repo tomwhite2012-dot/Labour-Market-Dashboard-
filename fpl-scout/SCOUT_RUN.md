@@ -14,6 +14,12 @@ Call `add_repo` with owner `tomwhite2012-dot`, repo `Labour-Market-Dashboard-` a
 if a copy of the code is already on disk: without it, pushes are refused. Then clone, or fetch and check out, the
 branch above and pull.
 
+## Standing order: play to win the league
+
+Since 6 Dec 2026 every decision looks to GW38 and to the chance of winning the league, not to the next three
+gameweeks (see "Rules the chief follows" in `README.md`). In the summary, give the chance of winning before and
+after the claims, each claim's season gain and next-week gain, and the role of each player dropped.
+
 ## Standing order: no locks
 
 Since 6 Dec 2026 the manager wants no player locked. Keep `locks` in `config.json` empty, and consider dropping
@@ -71,7 +77,9 @@ Write `intel/gw<N>/<CLUB>.json` using the schema in `README.md`.
   - `start_prob`: chance of starting
   - `xp_multiplier`: scales expected points
   - `penalty_taker`: true or false
-  - `gameweeks`: optional, limits the effect to those gameweeks
+  - `gameweeks`: optional, limits the effect to those gameweeks. Decisions now look to GW38, so for a
+    long absence or a lasting change of role list every gameweek it covers (for example "out until the New
+    Year" means listing each gameweek until then). A claim without `gameweeks` only counts for the next three.
 
   You don't need to weigh claims yourself. The code does it:
   - The newest confirmed claim wins.
@@ -92,7 +100,7 @@ Run `python3 pipeline/report.py`, then `python3 pipeline/build.py`, then `python
    If the publish is refused because a newer version exists, merge that version's intel into yours before
    publishing again.
 4. End with a short summary:
-   - the HOLD/SWAP verdict
+   - the HOLD/SWAP verdict, and your chance of winning the league now and if the claims land
    - the claims in order, with each one's chance of landing and its backups
    - any trade idea
    - clubs where research found nothing

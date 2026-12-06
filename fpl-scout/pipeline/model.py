@@ -37,6 +37,9 @@ DEFAULT_PARAMS = {
     "euro_rotation": 0.88,      # start-probability factor near a European match
     "new_manager_blend": 0.25,  # pull start probability towards 55% after a manager change
     "cs_scale": 1.0,            # <1 = more clean sheets than a plain Poisson model implies
+    "role_memory": 0.85,        # per gameweek ahead, how much of the last-6-match role carries over
+                                # (the rest is the player's season role in games he was fit for)
+    "return_ease_in": [0.5, 0.85],  # start chance in the 1st and 2nd gameweek back from a dated injury
 }
 
 FD_ALIASES = {
@@ -234,7 +237,7 @@ class Model:
                     odds_idx[(h, a)] = o
         self.fix = {}
         self.team_fix = defaultdict(list)   # (gw, team) -> [fixture dicts]
-        last_gw = self.next_gw + (0 if self.backtest else self.cfg.get("dgw_lookahead_gameweeks", 10))
+        last_gw = self.next_gw if self.backtest else 38   # every remaining fixture: decisions look to GW38
         for f in self.fixtures:
             gw = f.get("event")
             if not gw or gw < self.next_gw or gw > last_gw:
@@ -368,6 +371,31 @@ class Model:
                 "p60_start": (n60 + 0.85) / (nst + 1),
                 "mins_sub": sum(sub_mins) / len(sub_mins) if sub_mins else 20.0}
 
+    def fit_profile(self, pid, team):
+        """Start and sub-appearance rates in the team's matches since the player's first appearance,
+        leaving out the absence he is in now if he is flagged injured, doubtful or suspended."""
+        gws = sorted(self.team_gws[team])
+        played = [g for g in gws if self.pstats[pid].get(g, {}).get("minutes", 0) > 0]
+        if not played:
+            return None
+        gws = [g for g in gws if g >= played[0]]
+        if self.elements[pid].get("status") in ("i", "d", "s", "n"):
+            gws = [g for g in gws if g <= played[-1]]
+        st = [self.pstats[pid].get(g, {}) for g in gws]
+        # recent matches count more (half-life about 8 matches), so a real change of role carries forward
+        w = [0.92 ** (len(st) - 1 - i) for i in range(len(st))]
+        starts = sum(wi for wi, s in zip(w, st) if s.get("starts", 0) >= 1)
+        subs = sum(wi for wi, s in zip(w, st) if s.get("starts", 0) == 0 and s.get("minutes", 0) > 0)
+        n = sum(w)
+        return {"p_start": (starts + 0.5) / (n + 1), "p_sub": (subs + 0.25) / (n + 1), "games": len(gws)}
+
+    def season_path(self, pid):
+        """Expected points in every remaining gameweek (next gameweek to GW38), season view."""
+        el = self.elements[pid]
+        gws = list(range(self.next_gw, 39))
+        comps = self.fixture_components(pid, gws=gws, season=True)
+        return [sum(self.expected(el["element_type"], c)[0] for c in g["fixtures"]) for g in comps]
+
     def rates(self, pid, el):
         pos = el["element_type"]
         t, rc = self.tot[pid], self.recent[pid]
@@ -397,23 +425,45 @@ class Model:
         r["p_dc"] = (hits + DC_PRIOR[pos] * 3) / (games + 3) if thr else 0
         return r
 
-    def fixture_components(self, pid, force_avail=False, gws=None):
-        """Per gameweek, per fixture inputs to the points model (shared by xP and simulation)."""
+    def fixture_components(self, pid, force_avail=False, gws=None, season=False):
+        """Per gameweek, per fixture inputs to the points model (shared by xP and simulation).
+
+        season=True is the rest-of-season view: a player who is out now is valued on the role he had
+        when fit (eased in for two weeks after a dated return), and for everyone else the last-6-match
+        role fades towards the season role the further ahead the gameweek is."""
         el = self.elements[pid]
         pos, team = el["element_type"], el["team"]
         prof = self.minutes_profile(pid, team)
+        fit = self.fit_profile(pid, team) if season else None
+        out_now = el.get("status") in ("i", "d", "s", "n")
+        ret = self.return_date(el) if season and out_now else None
         r = self.rates(pid, el)
         ce = self.classic_by_code.get(el["code"], {})
         is_taker = ce.get("penalties_order") == 1
         eff = self.intel.get(pid, [])
         out = []
+        back_k = None
         for k, gw in enumerate(gws or self.horizon):
             avail = 1.0 if force_avail else self.availability(el, k, gw)
-            p_start_raw = prof["p_start"]
+            p_start_raw, p_sub_raw = prof["p_start"], prof["p_sub"]
+            if fit:
+                if out_now:     # recent matches were missed through injury or suspension: use his fit role
+                    p_start_raw, p_sub_raw = fit["p_start"], fit["p_sub"]
+                    if ret is not None and avail >= 0.99:
+                        back_k = k if back_k is None else back_k
+                        ease = self.P["return_ease_in"]
+                        if k - back_k < len(ease):
+                            p_start_raw *= ease[k - back_k]
+                else:
+                    w = self.P["role_memory"] ** k
+                    p_start_raw = w * prof["p_start"] + (1 - w) * fit["p_start"]
+                    p_sub_raw = w * prof["p_sub"] + (1 - w) * fit["p_sub"]
             mult, pen = 1.0, 0.0
             for e in eff:
                 if e.get("gameweeks") and gw not in e["gameweeks"]:
                     continue
+                if season and not e.get("gameweeks") and k >= 3:
+                    continue   # news without named gameweeks is near-term: don't project it to GW38
                 w = e["weight"]
                 if "avail" in e and not force_avail:
                     avail = avail + w * (e["avail"] - avail)
@@ -435,7 +485,7 @@ class Model:
                 lf, la = (fx["lh"], fx["la"]) if home else (fx["la"], fx["lh"])
                 ps = p_start_raw * (self.P["euro_rotation"] if self.euro_clash(team, fx["kickoff"]) else 1.0)
                 p_start = avail * ps
-                p_subp = avail * min(prof["p_sub"], 1 - ps)
+                p_subp = avail * min(p_sub_raw, 1 - ps)
                 att_ratio = lf / (self.avg * self.att[team])
                 fxs.append({
                     "opp": self.teams[fx["a"] if home else fx["h"]]["short_name"], "home": home,

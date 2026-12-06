@@ -70,6 +70,14 @@ def fetch_all(entry_id, league_id, use_cache=False):
         # finished gameweeks never change, so always allow cache for them
         d["live"][gw] = get_json(f"{DRAFT}/event/{gw}/live", f"live_{gw}.json", use_cache=(gw < last_done) or use_cache)
     d["last_finished_gw"] = last_done
+    # each team's week-by-week scores: how much a team's total swings from week to week (title odds)
+    d["histories"] = {}
+    for le in d["league"]["league_entries"]:
+        eid = le["entry_id"]
+        try:
+            d["histories"][eid] = get_json(f"{DRAFT}/entry/{eid}/history", f"history_{eid}.json", use_cache).get("history", [])
+        except RuntimeError:
+            d["histories"][eid] = []
     fd = fetch_odds(use_cache)
     api, d["odds_api_status"] = fetch_odds_api(use_cache)
     d["odds"] = fd + api      # later rows win, so The Odds API overrides football-data.co.uk

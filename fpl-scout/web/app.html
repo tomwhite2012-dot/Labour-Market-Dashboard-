@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Herring Berg Scouting Room</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -442,6 +443,13 @@ function statusPill(p) {
   const m = map[p.status] || ["plain", p.status];
   return ` <span class="pill ${m[0]}">${esc(m[1])}</span>`;
 }
+const pct1 = n => (n == null ? "–" : n < 0.1 ? (n * 100).toFixed(1) + "%" : Math.round(n * 100) + "%");
+const ROLE_PILL = { core: ["good", "Core"], stash: ["info", "Stash"], stream: ["plain", "Stream"], drop: ["bad", "Below free agent"] };
+function rolePill(p) {
+  const r = p.season_role; if (!r) return "";
+  const [cls, label] = ROLE_PILL[r.role] || ["plain", r.role];
+  return ` <span class="pill ${cls}" title="${esc(r.why)}. Worth ${r.value >= 0 ? "+" : ""}${f1(r.value)} season points above a free agent.">${label}</span>`;
+}
 function anyLocked() { return Object.values(R.players).some(p => p.locked); }
 function fixtureLabel(f) { return `${f.opp}${f.home ? " (H)" : " (A)"}`; }
 function playerTable(ids, opts = {}) {
@@ -452,11 +460,11 @@ function playerTable(ids, opts = {}) {
     const lock = p.locked ? ' <span class="pill info" title="Locked: never dropped. In Draft a dropped star is lost to a rival for the season.">Locked</span>' : "";
     const fx = p.gws.map(g => `<td class="r" title="${esc(g.fixtures.map(fixtureLabel).join(" + ") || "No fixture")}">${f1(g.xp)}</td>`).join("");
     return `<tr${p.owner === ME && opts.markMine ? ' class="me"' : ""}>
-      <td class="name"><b>${esc(p.name)}</b>${statusPill(p)}${lock}<div class="muted" style="font-size:12px">${esc(p.team)} · ${p.pos}</div></td>
+      <td class="name"><b>${esc(p.name)}</b>${statusPill(p)}${lock}${p.owner === ME ? rolePill(p) : ""}<div class="muted" style="font-size:12px">${esc(p.team)} · ${p.pos}</div></td>
       ${opts.owner !== false ? `<td>${ownerPill(p)}</td>` : ""}
       ${fx}
       <td class="r"><b>${f1(p.xp_total)}</b><span class="xpbar" style="width:${Math.round(40 * p.xp_total / maxXp)}px"></span>${p.range ? `<div class="range" title="80% of simulated outcomes fall in this range">${p.range[0]}–${p.range[2]}</div>` : ""}</td>
-      <td class="r" title="Weighted ${R.chief.view.length}-gameweek view: nearer gameweeks count more">${f1(p.xp_view)}</td>
+      <td class="r" title="Expected points in every remaining gameweek to GW38: the basis for every decision">${p.season_xp == null ? "–" : `<b>${f1(p.season_xp)}</b>`}</td>
       <td class="r" title="FPL's own expected points for next gameweek: an independent second opinion">${p.fpl_ep == null ? "–" : f1(p.fpl_ep)}</td>
       <td class="r">${pct(p.p_start_next)}</td>
       <td class="r">${Math.round(p.gws[0] ? p.gws[0].e_mins : 0)}</td>
@@ -470,7 +478,7 @@ function playerTable(ids, opts = {}) {
   return `<div class="tbl-wrap"><table>
     <thead><tr><th>Player</th>${opts.owner !== false ? "<th>Owner</th>" : ""}
       ${gws.map(g => `<th class="r">GW${g} xP</th>`).join("")}<th class="r" title="Expected points, with the 10th–90th percentile range of 2,000 simulations underneath">${gws.length}-GW xP</th>
-      <th class="r" title="Weighted ${R.chief.view.length}-gameweek view (GW${R.chief.view[0]}–${R.chief.view[R.chief.view.length - 1]}, weights ${R.chief.view_weights.join(", ")})">${R.chief.view.length}-GW view</th>
+      <th class="r" title="Expected points from GW${R.meta.next_gw} to GW38, the basis for every decision">To GW38</th>
       <th class="r" title="FPL's own expected points for GW${R.meta.next_gw}">FPL GW${R.meta.next_gw}</th>
       <th class="r" title="Chance of starting next gameweek">Start</th><th class="r" title="Expected minutes next gameweek">Mins</th>
       <th class="r" title="Chance of a goal or assist next gameweek">G/A</th><th>Set pieces</th><th class="r">Pts</th><th class="r">xG / xA</th>
@@ -613,10 +621,11 @@ function moveCard(m, title, note) {
       <div class="arrow">→</div>
       <div class="side in"><small>Claim</small><div class="pname">${esc(i.name)}</div><div class="muted" style="font-size:13px">${i.team} · ${f1(i.xp_total)} xP</div></div>
     </div>
-    <div class="kv"><span title="Adjusted: model gaps shrunk by ${Math.round((1 - R.chief.rules.gain_shrink) * 100)}% to match how they play out">Gain over ${R.meta.horizon.length} GWs <span class="gain${neg}">${m.gain > 0 ? "+" : ""}${f1(m.gain)}</span></span>${m.gain_view != null ? `<span>${R.chief.view.length}-GW view <b>${m.gain_view > 0 ? "+" : ""}${f1(m.gain_view)}</b></span>` : ""}<span>Next GW <b>${m.gain_next > 0 ? "+" : ""}${f1(m.gain_next)}</b></span>
+    <div class="kv"><span title="Extra points from your best XI in every gameweek to GW38, shrunk ${Math.round((1 - R.chief.rules.gain_shrink) * 100)}% because the model's gaps run large">Season gain to GW38 <span class="gain${neg}">${m.gain > 0 ? "+" : ""}${f1(m.gain)}</span></span><span>Next GW <b>${m.gain_next > 0 ? "+" : ""}${f1(m.gain_next)}</b></span>${m.gain_3gw != null ? `<span>Next 3 GWs <b>${m.gain_3gw > 0 ? "+" : ""}${f1(m.gain_3gw)}</b></span>` : ""}
       <span>Start <b>${pct(i.p_start_next)}</b></span><span>G/A chance <b>${pct(i.p_return_next)}</b></span><span>Set pieces ${setPieceChips(i)}</span></div>
-    <div class="kv">${fplBadge(m.fpl)}${m.soft_lock ? '<span class="pill warn">Overrides your soft lock</span>' : ""}${m.bar != null ? `<span>Bar +${m.bar}: ${esc(m.bar_reason || "")}</span>` : ""}</div>
-    ${m.meets_threshold === false ? `<div class="kv"><span class="pill plain">Below its +${m.bar} xP bar: watch, don't claim</span></div>` : ""}
+    ${m.p_win_after != null ? `<div class="kv"><span>Your chance of winning the league <b>${pct1(m.p_win_before)} → ${pct1(m.p_win_after)}</b></span>${m.rivals && m.rivals.length ? `<span title="Expected change in rivals' points to GW38: who picks up the player you drop, and who misses out on the player you claim">Rivals: ${m.rivals.map(r => `${esc(r.team)} <b>${r.points > 0 ? "+" : ""}${f1(r.points)}</b>`).join(", ")}</span>` : ""}</div>` : ""}
+    <div class="kv">${fplBadge(m.fpl)}${m.bar_reason ? `<span>${esc(m.bar_reason)}.</span>` : ""}</div>
+    ${m.meets_threshold === false ? `<div class="kv"><span class="pill plain">Below its +${m.bar} season bar: watch, don't claim</span></div>` : ""}
     ${m.p_land != null ? `<div class="kv"><span class="pill ${m.p_land >= 0.6 ? "good" : m.p_land >= 0.35 ? "warn" : "bad"}">${pct(m.p_land)} chance he reaches you</span>${m.threats && m.threats.length ? `<span>Likely rivals: <b>${m.threats.map(esc).join(", ")}</b></span>` : ""}</div>` : (m.threats && m.threats.length ? `<div class="kv"><span>Rivals ahead who may want him: <b>${m.threats.map(esc).join(", ")}</b></span></div>` : "")}
     ${m.backups && m.backups.length ? `<div class="kv"><span>If taken first: ${m.backups.map(b => `<b>${esc(pl(b.id).name)}</b> (+${f1(b.gain)}${b.p_land != null ? `, ${pct(b.p_land)} as backup` : ""})`).join(", ")}</span></div>` : ""}
     ${note ? `<p class="muted" style="margin:8px 0 0;font-size:13px">${note}</p>` : ""}</div>`;
@@ -636,20 +645,21 @@ function chiefReport(inDrawer) {
     : `<li>No double or blank gameweeks in the published fixtures for the next ${10} gameweeks.</li>`;
   return `
     <div class="card verdict-card"><div class="vbadge ${v}">${c.verdict}</div>
-      <div><b>${esc(c.speech[0])}</b><div class="muted" style="font-size:13px">Rules: gains are expected points over GW${R.meta.horizon[0]}–${R.meta.horizon[H - 1]}, shrunk ${Math.round((1 - c.rules.gain_shrink) * 100)}% because the model's gaps run large. A swap must clear <b>+${c.rules.bar_low_demand}</b> when no rival would want the player you drop, <b>+${c.rules.bar_high_demand}</b> when one would. ${anyLocked() ? "Locked players are never dropped: in Draft, a rival would claim them for the season." : "No player is locked: anyone in your squad can be dropped when a swap clears its bar."} Near-ties are settled by the weighted ${c.view.length}-gameweek view.</div></div></div>
+      <div><b>${esc(c.speech[0])}</b><div class="muted" style="font-size:13px">Rules: every swap is judged on your best XI in every gameweek to GW38, not the next few weeks, and on what it does to your chance of winning the league. A player you drop is gone for good, so a core player only goes for a clearly better season-long player (+${c.season.settings.min_gain} season points); stream slots rotate for any real gain (+${c.season.settings.stream_gain}). ${anyLocked() ? "Locked players are never dropped." : "No player is locked."} See Method for the full logic.</div></div></div></div>
     ${c.speech.length > 1 ? `<ul class="plain">${c.speech.slice(1).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+    <div class="sub">The title race</div>${titleRace()}
     ${c.final_claims && !c.final_claims.length && c.final_note ? `<div class="sub">Your decision this week</div><div class="card"><div class="kv" style="margin-top:0"><span class="pill info">Hold: no waiver claims</span></div><p style="margin:8px 0 0">${esc(c.final_note)}</p></div>` : ""}
     ${c.final_claims && c.final_claims.length ? `<div class="sub">Your final waiver list, in this order</div><div class="card">
       ${c.final_claims.map((f, k) => `<div class="claim"><div class="meta"><b style="color:var(--ink)">${k + 1}. Claim ${esc(pl(f.in).name)}</b><span>drop ${esc(pl(f.out).name)}</span>
-        ${f.p_land != null ? `<span class="pill ${f.p_land >= 0.6 ? "good" : f.p_land >= 0.35 ? "warn" : "bad"}">${pct(f.p_land)} chance</span>` : `<span class="pill info">Free agent: first come, first served</span>`}<span>${f.gain >= 0 ? "+" : ""}${f1(f.gain)} xP over ${H} GWs</span>${fplBadge(f.fpl)}</div></div>`).join("")}
+        ${f.p_land != null ? `<span class="pill ${f.p_land >= 0.6 ? "good" : f.p_land >= 0.35 ? "warn" : "bad"}">${pct(f.p_land)} chance</span>` : `<span class="pill info">Free agent: first come, first served</span>`}<span>${f.gain >= 0 ? "+" : ""}${f1(f.gain)} season points</span>${fplBadge(f.fpl)}</div></div>`).join("")}
       ${c.final_note ? `<p class="muted" style="font-size:13px;margin:6px 0 0">${esc(c.final_note)}</p>` : ""}</div>` : ""}
     ${c.moves.length ? `<div class="sub">Waiver claims, in priority order</div><div class="grid2">${c.moves.map((m, k) => moveCard(m, `Claim ${k + 1}`)).join("")}</div>
       <p class="muted" style="font-size:13px">You pick ${ordinal(myWaiver.waiver)} on waivers. ${ahead.length ? `${ahead.map(a => esc(a.team)).join(" and ")} pick${ahead.length === 1 ? "s" : ""} before you.` : "Nobody picks before you."}
-      This order was chosen by simulating 3,000 waiver runs: each round, teams pick in waiver order, using what each rival needs and how often they claim. Expected gain from these claims: <b>+${f1(c.claims_expected_gain)} xP</b>. List the backups too.</p>` : ""}
+      This order was chosen by simulating 3,000 waiver runs: each round, teams pick in waiver order, using what each rival needs and how often they claim. Expected gain from these claims, allowing for the chance each one lands: <b>+${f1(c.claims_expected_gain)} season points</b>. List the backups too.</p>` : ""}
     <div class="sub">Two lenses on the waiver pile</div>
     <div class="grid2">
-      ${c.short_term ? moveCard(c.short_term, "Short term · high ceiling", "Best attacking upside on waivers for next gameweek: expected points plus extra weight on goal and assist chances.") : '<div class="empty">No short-term option on waivers.</div>'}
-      ${c.medium_term ? moveCard(c.medium_term, "Medium term · steady", `Most expected points over ${H} gameweeks among free agents who start at least 75% of games.`) : '<div class="empty">No steady option on waivers.</div>'}
+      ${c.short_term ? moveCard(c.short_term, "Short term · high ceiling", "Best attacking upside on waivers for next gameweek. The season gain says whether he is worth the slot beyond that.") : '<div class="empty">No short-term option on waivers.</div>'}
+      ${c.medium_term ? moveCard(c.medium_term, "Season-long · best free agent", "The free agent who would add the most to your best XI by GW38, in place of the squad player he beats by most.") : '<div class="empty">No free agent improves your squad over the season.</div>'}
     </div>
     <div class="sub">Trade ideas</div>${tradesBlock(c.trades)}
     <div class="sub">Buy-low watchlist</div>${watchBlock(c.watchlist)}
@@ -670,17 +680,28 @@ function fplBadge(v) {
   return "";
 }
 function tradesBlock(trades) {
-  if (!trades || !trades.length) return `<div class="empty">No 1-for-1 trade gains you +${R.chief.rules.bar_high_demand} xP (adjusted) without leaving the other manager worse off.</div>`;
+  if (!trades || !trades.length) return `<div class="empty">No 1-for-1 trade adds enough season points to your XI, without costing the other manager, to raise your chance of winning the league.</div>`;
   return `<div class="grid2">${trades.map(t => { const g = pl(t.give), r = pl(t.get); return `<div class="card">
     <div class="move"><div class="side out"><small>Offer</small><div class="pname">${esc(g.name)}</div><div class="muted" style="font-size:13px">${g.team} · ${f1(g.xp_total)} xP</div></div>
     <div class="arrow">⇄</div><div class="side in"><small>Ask for</small><div class="pname">${esc(r.name)}</div><div class="muted" style="font-size:13px">${r.team} · ${f1(r.xp_total)} xP</div></div></div>
-    <div class="kv"><span>With <b>${esc(t.with)}</b></span><span>Your best XI <span class="gain">+${f1(t.gain_me)}</span></span><span>Their best XI <b>${t.gain_them >= 0 ? "+" : ""}${f1(t.gain_them)}</b></span></div></div>`; }).join("")}</div>
-    <p class="muted" style="font-size:13px">Gains are best-XI expected points over the next ${R.meta.horizon.length} gameweeks. A trade they don't lose on is easier to pitch.</p>`;
+    <div class="kv"><span>With <b>${esc(t.with)}</b></span><span>Your season XI <span class="gain">+${f1(t.gain_me)}</span></span><span>Their season XI <b>${t.gain_them >= 0 ? "+" : ""}${f1(t.gain_them)}</b></span>${t.p_win_change != null ? `<span>Your title chance <b>${t.p_win_change >= 0 ? "+" : ""}${(t.p_win_change * 100).toFixed(1)} pts</b></span>` : ""}</div></div>`; }).join("")}</div>
+    <p class="muted" style="font-size:13px">Gains are best-XI points to GW38. A trade they don't lose on is easier to pitch, and a trade that helps a title rival counts against you.</p>`;
 }
 function watchBlock(w) {
   if (!w || !w.length) return '<div class="empty">Nobody worth stashing right now.</div>';
   return `<div class="card">${w.map(x => { const p = pl(x.id); return `<div class="claim"><div class="meta"><span class="pill ${x.reason === "injured" ? "bad" : "info"}">${x.reason === "injured" ? "Injured, quality when fit" : "Recently dropped"}</span><b style="color:var(--ink)">${esc(p.name)}</b><span>${p.team} · ${p.pos}</span></div>
     <p>${x.reason === "injured" ? `About ${f1(x.fit_xp)} xP a game once fit.` : `${f1(p.xp_total)} xP over ${R.meta.horizon.length} gameweeks.`} ${esc(x.note || "")}</p></div>`; }).join("")}</div>`;
+}
+function titleRace() {
+  const se = R.chief.season;
+  const rows = se.table.map(r => `<tr${r.me ? ' class="me"' : ""}><td><b>${esc(r.team)}</b></td><td class="r">${r.now}</td><td class="r">+${r.remaining}</td>
+    <td class="r"><b>${r.projected}</b><div class="range" title="80% of outcomes fall in this range">${r.low}–${r.high}</div></td>
+    <td class="r"><b>${pct1(r.p_win)}</b></td><td class="r">${pct1(r.p_top3)}</td><td class="r">${f1(r.exp_rank)}</td></tr>`).join("");
+  const me = se.table.find(r => r.me), top = se.table[0];
+  return `<div class="tbl-wrap"><table><thead><tr><th>Team</th><th class="r">Points now</th><th class="r" title="Best-XI points to GW38 on the current squad">Still to come</th><th class="r">Projected GW38</th><th class="r">Win</th><th class="r">Top 3</th><th class="r" title="Average finishing position">Avg finish</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted" style="font-size:13px">${me === top ? "You are projected to win." : `To catch ${esc(top.team)} you need about ${Math.max(0, Math.round((top.projected - me.projected) / se.gws.length * 10) / 10)} points a week more than them from here.`}
+    Projections assume each squad as it is now, with each player's edge fading towards free-agent level the further ahead the gameweek is. The spread comes from how much teams' weekly scores have swung this season (${se.weekly_sd} points a week), plus room for the projections themselves being wrong.
+    Your moves change your chance only by the points they add and what they give to or take from rivals.</p>`;
 }
 function ordinal(n) { return n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th"); }
 
@@ -689,10 +710,15 @@ const TABS = [
   ["report", "Chief's report", () => chiefReport(false)],
   ["squad", "My squad", () => {
     const ids = R.squad.slice().sort((a, b) => ["GKP", "DEF", "MID", "FWD"].indexOf(pl(a).pos) - ["GKP", "DEF", "MID", "FWD"].indexOf(pl(b).pos) || pl(b).xp_total - pl(a).xp_total);
-    return `<p class="muted" style="margin-top:0">Projected ${f1(R.chief.squad_xp)} xP across your 15 over the next ${R.meta.horizon.length} gameweeks.</p>` + playerTable(ids, { owner: false });
+    const se = R.chief.season;
+    return `<p class="muted" style="margin-top:0">Your best XI projects ${Math.round(se.xi_season_now * se.calibration)} more points by GW38 on this squad. Each player's role comes from what he is worth over the season above a free agent you could realistically get:
+      <span class="pill good">Core</span> clearly above it, kept unless someone clearly better comes along;
+      <span class="pill info">Stash</span> out now but worth holding;
+      <span class="pill plain">Stream</span> close to it, so the slot rotates week to week;
+      <span class="pill bad">Below free agent</span> worth less than one from now on.</p>` + playerTable(ids, { owner: false });
   }],
   ["waivers", "Waiver pool", () => `<div class="filters" id="posf">${["All", "GKP", "DEF", "MID", "FWD"].map((p, i) => `<button type="button" data-pos="${p}" aria-pressed="${i === 0}">${p}</button>`).join("")}</div><div id="pool"></div>`],
-  ["league", "League", () => `<div class="tbl-wrap"><table><thead><tr><th class="r">Rank</th><th>Team</th><th>Manager</th><th class="r">GW${R.meta.last_finished_gw}</th><th class="r">Total</th><th class="r">Waiver pick</th></tr></thead><tbody>
+  ["league", "League", () => `<div class="sub" style="margin-top:0">The title race</div>${titleRace()}<div class="sub">The table now</div><div class="tbl-wrap"><table><thead><tr><th class="r">Rank</th><th>Team</th><th>Manager</th><th class="r">GW${R.meta.last_finished_gw}</th><th class="r">Total</th><th class="r">Waiver pick</th></tr></thead><tbody>
     ${R.league.map(r => `<tr${r.me ? ' class="me"' : ""}><td class="r">${r.rank}</td><td><b>${esc(r.team)}</b></td><td>${esc(r.manager)}</td><td class="r">${r.gw}</td><td class="r">${r.total}</td><td class="r">${r.waiver}</td></tr>`).join("")}</tbody></table></div>
     <p class="muted" style="font-size:13px">Waiver pick 1 claims first. Priority runs from the bottom of the table.</p>
     <div class="sub">Rival habits and likely claims</div>
@@ -727,15 +753,26 @@ function trackRecord() {
   const src = Object.entries(R.sources_reliability || {});
   const rel = `<div class="sub">Scout source reliability</div>${src.length ? `<div class="tbl-wrap"><table><thead><tr><th>Website</th><th class="r">Claims graded</th><th class="r">Right</th></tr></thead><tbody>${src.sort((x, y) => y[1].total - x[1].total).map(([d, v]) => `<tr><td>${esc(d)}</td><td class="r">${v.total}</td><td class="r">${pct(v.hits / v.total)}</td></tr>`).join("")}</tbody></table></div>`
     : '<div class="empty">Starts after GW11: each website\'s start and availability claims get checked against what happened, and reliable sites then count for more.</div>'}`;
-  return acc + `<div class="sub">Recommendations</div>` + stats + `<p class="muted" style="font-size:13px">Each week's advice is saved before the deadline. Once its ${R.meta.horizon.length} gameweeks finish, every recommended swap is scored on real points: did the player claimed outscore the player dropped?</p>` + rows + rel;
+  return acc + `<div class="sub">Recommendations</div>` + stats + `<p class="muted" style="font-size:13px">Each week's advice is saved before the deadline. Once its ${R.meta.horizon.length} gameweeks finish, every recommended swap is scored on real points: did the player claimed outscore the player dropped? From GW15, swaps are chosen on the whole season to GW38. The record still grades their first ${R.meta.horizon.length} gameweeks, so it stays comparable with earlier weeks.</p>` + rows + rel;
 }
 function method() {
-  return `<div class="grid2"><div class="card"><h3>Expected points</h3><ul class="plain">
+  const se = R.chief.season, st = se.settings;
+  const decide = `<div class="card" style="margin-bottom:14px"><h3>How the scout decides: win the league at GW38</h3><ol class="plain">
+      <li><b>Every remaining gameweek counts.</b> Each player is projected fixture by fixture to GW38 (${se.gws.length} gameweeks). A player who is out now is valued on the role he had when fit, eased back in (half a start chance in his first week back). A recent change of role fades towards his usual role the further ahead you look.</li>
+      <li><b>Free agents set the floor.</b> In Draft any slot can be refilled from waivers at no cost, so a player is only worth what he adds over a free agent you could realistically get: the average of the free agents ranked ${st.replacement_rank}th to ${st.replacement_rank + 4}th on season points at his position (now: GK ${se.replacement.GKP.per_gw}, DEF ${se.replacement.DEF.per_gw}, MID ${se.replacement.MID.per_gw}, FWD ${se.replacement.FWD.per_gw} points a week).</li>
+      <li><b>The future is less certain.</b> Each gameweek ahead, ${Math.round(st.fade_per_gw * 100)}% more of every projection is replaced by free-agent level: injuries, transfers and lost places happen, and you would then refill the slot. An edge in GW30 counts for less than an edge now.</li>
+      <li><b>Hold as long as holding pays.</b> A player's season is his projection until the week letting him go would pay, then free-agent level. So an injured player is held through the injury when what he adds afterwards outweighs the blank weeks. Moves happen once a week, so whoever holds a slot this week plays this week.</li>
+      <li><b>Only your XI scores.</b> There is no captain in Draft. Every comparison is your best legal XI (1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD) in every gameweek to GW38, so a player only adds what he adds to that XI.</li>
+      <li><b>Dropping is permanent; streaming is free.</b> Each player gets a role. Core and stash players only go for a swap worth <b>+${st.min_gain}</b> season points, because once dropped they are gone for good. Stream and below-free-agent slots rotate for any real gain (<b>+${st.stream_gain}</b>). Gains are shrunk ${Math.round((1 - se.gain_shrink) * 100)}% because the model's gaps run large.</li>
+      <li><b>Play the table.</b> Every team's GW38 total is projected the same way. Your chance of winning comes from the gap and how much scores swing. A player you drop goes on waivers, where the bottom of the table picks first. A player you claim is one a rival doesn't get. Both shift rivals' totals, so both count. Moves are ranked by how much they raise your chance of winning.</li>
+      <li><b>Flexible where it's cheap, fixed where it's costly.</b> This is not a fixed horizon. Short-term pickups go only into stream slots. Core players and stashes are judged on the whole season.</li>
+    </ol><p class="muted" style="font-size:13px">The settings above (fade ${Math.round(st.fade_per_gw * 100)}% a week, bars +${st.min_gain} and +${st.stream_gain}, core above +${st.core_min}) are judgement calls in config.json, not yet tested by replaying past seasons.</p></div>`;
+  return decide + `<div class="grid2"><div class="card"><h3>Expected points</h3><ul class="plain">
       <li>Minutes: chance of starting and expected minutes from the last six matches, weighted to recent games, then cut by injury news, suspensions and loan rules. Start chances drop ${Math.round((1 - R.model_params.euro_rotation) * 100)}% when a European match is within 3 days, and become less certain for 3 gameweeks after a manager change.</li>
       <li>Team goals: from published match odds when available (70%), otherwise from season xG and goals for and against, with home advantage.</li>
       <li>Player goals and assists: xG and xA per 90, blending the season with the last six matches (${Math.round(R.model_params.recent_weight * 100)}% recent), scaled by the fixture.</li>
       <li>Clean sheets, goals conceded, saves, bonus, defensive contributions and cards use your league's own scoring settings.</li>
-      <li>Decisions: 3-gameweek gains, shrunk ${Math.round((1 - R.chief.rules.gain_shrink) * 100)}% to match reality (replays showed a predicted 6.4 gap came out at 4.9). The bar to swap depends on what you'd lose: +${R.chief.rules.bar_low_demand} if no rival would claim the player you drop, +${R.chief.rules.bar_high_demand} if one would. ${anyLocked() ? "Locked players are never dropped." : "No player is locked: anyone can be dropped."} A weighted ${R.chief.view.length}-gameweek view breaks near-ties. Replays found little difference between 1-, 3- and 5-gameweek horizons.</li>
+      <li>The ${Math.round((1 - R.chief.rules.gain_shrink) * 100)}% shrink on gains comes from replays: a predicted 6.4-point gap came out at 4.9. ${anyLocked() ? "Locked players are never dropped." : "No player is locked: anyone can be dropped."}</li>
       <li>Second opinion: FPL's own expected points are shown beside ours, and each claim says whether FPL's model agrees.</li>
       <li>Scout intel then adjusts availability, start chances, penalty duty or output. The newest confirmed claim wins outright. Rumours count 25% from one website and 75% when two or more independent websites agree. Fan speculation is shown but never counted. Each website's past accuracy scales its weight.</li>
       <li>Ranges come from 2,000 simulated runs of each match: 80% of outcomes fall inside.</li>
