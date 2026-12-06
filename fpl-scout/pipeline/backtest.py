@@ -8,6 +8,10 @@ of the last five matches.
     python3 pipeline/backtest.py           # score current settings
     python3 pipeline/backtest.py --tune    # grid-search settings, save the best to config.json
 
+It also measures how far a projection misses over several weeks, split into week-to-week luck
+(which evens out) and a lasting misjudgement of the player (which does not). The season engine uses
+the lasting part as the bar a swap must clear (season.py, step 6).
+
 Writes history/backtest.json for the interface.
 """
 import itertools
@@ -94,6 +98,47 @@ def evaluate(data, cfg, params, detail=False):
     return res
 
 
+def lasting_error(data, cfg, params, weeks=(1, 2, 3, 4, 6, 8), first=5):
+    """Replay: from each cutoff c, project every regular starter over the next L weeks (season view)
+    and compare with what he scored. If the miss were all luck, the error of the weekly average would
+    shrink like 1/sqrt(L); the part that doesn't shrink is lasting. Fit var(L) = lasting^2 + luck^2 / L."""
+    last = data["last_finished_gw"]
+    errs = {L: [] for L in weeks}
+    pair = {L: [] for L in weeks}
+    for c in range(first, last + 1):
+        m = Model(data, cfg, cutoff=c, params=params, fixtures_to=last)
+        rows = []
+        for pid, el in m.elements.items():
+            if sum(1 for st in m.pstats[pid].values() if st.get("starts", 0) >= 1) < 3:
+                continue
+            comps = m.fixture_components(pid, gws=list(range(c, last + 1)), season=True)
+            proj = np.array([sum(m.expected(el["element_type"], f)[0] for f in g["fixtures"]) for g in comps])
+            act = np.array([m.actual[pid].get(g, {}).get("total_points", 0) for g in range(c, last + 1)])
+            rows.append((el["element_type"], act - proj))
+        rng = np.random.default_rng(c)
+        for L in weeks:
+            if c + L - 1 > last:
+                continue
+            by = {}
+            for pos, r in rows:
+                errs[L].append(r[:L].mean())
+                by.setdefault(pos, []).append(r[:L].mean())
+            for v in by.values():      # a swap: the difference of two same-position players' errors
+                v = np.array(v)
+                if len(v) > 1:
+                    i, j = rng.integers(0, len(v), 200), rng.integers(0, len(v), 200)
+                    k = i != j
+                    pair[L] += list(v[i[k]] - v[j[k]])
+    use = [L for L in weeks if len(errs[L]) > 50]
+    var = np.array([np.var(errs[L]) for L in use])
+    A = np.vstack([np.ones(len(use)), 1 / np.array(use)]).T
+    (lasting2, luck2), *_ = np.linalg.lstsq(A, var, rcond=None)
+    return {"lasting_per_gw": round(float(np.sqrt(max(lasting2, 0))), 2), "luck_per_gw": round(float(np.sqrt(max(luck2, 0))), 2),
+            "cutoffs": [first, last],
+            "by_weeks": [{"weeks": L, "n": len(errs[L]), "player": round(float(np.std(errs[L])), 2),
+                          "swap": round(float(np.std(pair[L])), 2)} for L in use]}
+
+
 def main():
     cfg = json.load(open(os.path.join(ROOT, "config.json")))
     data = fetch_all(cfg["entry_id"], cfg["league_id"], use_cache=True)
@@ -119,6 +164,8 @@ def main():
         print("tuned params:", cfg["model_params"])
     res = evaluate(data, cfg, base, detail=True)
     res["params"] = {k: base[k] for k in DEFAULT_PARAMS}
+    res["season_error"] = lasting_error(data, cfg, base)
+    print("season error:", res["season_error"])
     os.makedirs(os.path.join(ROOT, "history"), exist_ok=True)
     json.dump(res, open(os.path.join(ROOT, "history", "backtest.json"), "w"), indent=1)
     print({k: v for k, v in res.items() if k not in ("per_gw", "calibration", "params")})

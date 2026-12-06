@@ -26,7 +26,7 @@ environment variable is set (sign up at https://the-odds-api.com/#get-access). E
 | `pipeline/season.py` | Season-long decisions: projections to GW38, free-agent replacement level, squad roles, swap gains, title odds, rival effects, trades |
 | `pipeline/intel.py` | Turns scout claims into numbers: conflict rules, two-source rule, source reliability scoring |
 | `pipeline/draft_intel.py` | Draft edge: rivals' likely claims, waiver-round simulation and best claim order, trade ideas, buy-low watchlist |
-| `pipeline/backtest.py` | Replays past gameweeks to measure accuracy; `--tune` grid-searches the model settings into `config.json` |
+| `pipeline/backtest.py` | Replays past gameweeks to measure accuracy and the model's lasting error (the swap bar); `--tune` grid-searches the model settings into `config.json` |
 | `pipeline/should_run.py` | Tells the scheduled run whether to do a FULL run, a LATE news check, or nothing |
 | `pipeline/build.py` | Inlines the data into `web/index.html` and `dist/scout.html` |
 | `web/app.html` | The interface: pitch, animated painted-portrait scouts (they blink, glance and talk), report tabs |
@@ -48,17 +48,25 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
 3. **The future is less certain.** Each gameweek ahead, 3% more of every projection is replaced by free-agent
    level (`season.fade_per_gw`): injuries, transfers and lost places happen, and the slot would then be
    refilled.
-4. **Hold as long as holding pays.** A player's season is his projection until the week letting him go would
-   pay, then free-agent level. An injured player is held through the injury when what he adds afterwards
-   outweighs the blank weeks. Moves happen once a week, so whoever holds a slot this week plays this week.
+4. **A swap is weighed against keeping the player.** Both players' seasons are counted to GW38. An injured
+   player is held through the injury when what he adds afterwards outweighs the blank weeks, and a short-term
+   pickup has to pay for the weeks after it too.
 5. **Only the XI scores** (no captain in Draft). Every comparison is the best legal XI (1 GK, 3-5 DEF, 2-5 MID,
    1-3 FWD) in every gameweek to GW38.
-6. **Roles.** Each squad player is *core* (worth at least `season.core_min` over a free agent), *stash* (the same,
-   but out now), *stream* (close to free-agent level) or *below free agent*. Dropping is permanent, so core and
-   stash players only go for a swap worth **+4** season points (`season.min_gain`). Stream and
-   below-free-agent slots rotate for any real gain, **+1.5** (`season.stream_gain`). That is the flexible part:
-   short-term pickups only ever take stream slots.
-7. **Gains are shrunk 20%** (`decision.gain_shrink`): replays showed a predicted 6.4-point gap came out at 4.9.
+6. **Gains are shrunk 20%** (`decision.gain_shrink`): replays showed a predicted 6.4-point gap came out at 4.9.
+7. **Only swap when the scout is confident.** A swap must add more than the model's own error over the weeks it
+   changes your XI. `backtest.py` replays this season and splits how far projections miss into week-to-week luck
+   (2.7 points a week, which evens out) and a lasting misjudgement of the player (1.15 points a week, which
+   does not: `season_error` in `history/backtest.json`, fallback `season.lasting_error`). A swap involves two
+   players, so its error is about 1.6 points (sqrt 2 x 1.15) for every week it changes the XI, times
+   `season.confidence_z` (1). The bar is about **+1.6** for a one-week pickup and **+28** for a whole-season
+   swap of one regular starter for another. A small edge over 24 weeks is inside the model's error, so it is
+   not a reason to drop an established starter.
+   Roles compare each player's season points above a free agent with the model's error on him: *core* (clearly
+   above), *stash* (the same, but out now), *hold* (level within the error) or *below free agent* (clearly
+   below). Letting a below-free-agent player go costs nothing, so a swap for him only has to clear one week.
+   Until 6 Dec 2026 the bars were fixed at +1.5 and +4, sized for three weeks. Over a season they let
+   coin-flip swaps through (Rice, Gakpo, Calafiori and Matheus N. for free agents worth +2 to +7 over 24 weeks).
 8. **Play the table.** Every team's GW38 total is projected the same way (points so far plus best-XI points to
    come, calibrated to what teams have actually scored per week). The spread uses how much teams' weekly scores
    have swung this season, plus `season.projection_error`. That gives each team's chance of winning and of
@@ -74,8 +82,9 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
   manager asks for a lock again.
 - **Second opinion.** FPL's own expected points are shown beside ours, and each claim says whether FPL's model
   agrees for next week.
-- **Not yet tested by replay.** The season settings are judgement calls. The track record still grades each
-  swap's first three gameweeks, so it stays comparable with earlier weeks.
+- **Partly tested by replay.** The error behind the bar is measured. The fade, the replacement band and the
+  confidence level are judgement calls. The track record still grades each swap's first three gameweeks, so it
+  stays comparable with earlier weeks.
 - **Known gap.** Two players competing for one place (for example João Pedro and Emegha at Chelsea) are each
   projected on their own role. Use dated intel to tell the model who starts when both are fit.
 

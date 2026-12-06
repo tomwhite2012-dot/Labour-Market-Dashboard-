@@ -94,11 +94,11 @@
     "_about": "Season-long decisions (pipeline/season.py): every swap is judged on the best XI in every gameweek to GW38 and on the chance of winning the league.",
     "fade_per_gw": 0.03,
     "replacement_rank": 3,
-    "min_gain": 4.0,
-    "stream_gain": 1.5,
-    "core_min": 4.0,
+    "lasting_error": 1.15,
+    "confidence_z": 1.0,
     "projection_error": 0.1,
-    "want_gain": 2.0
+    "want_gain": 2.0,
+    "_bar_note": "A swap must add more than the model's own lasting error over the weeks it changes your XI: sqrt(2) x lasting_error a week, times confidence_z. lasting_error is measured by backtest.py (history/backtest.json, season_error) and that measurement is used when present; the value here is the fallback. Replaced the fixed +1.5/+4 bars on 6 Dec 2026, which were sized for three weeks and let season-long coin-flip swaps through."
   },
   "view_gameweeks": 5,
   "view_weights": [

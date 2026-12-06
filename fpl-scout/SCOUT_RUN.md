@@ -18,7 +18,12 @@ branch above and pull.
 
 Since 6 Dec 2026 every decision looks to GW38 and to the chance of winning the league, not to the next three
 gameweeks (see "Rules the chief follows" in `README.md`). In the summary, give the chance of winning before and
-after the claims, each claim's season gain and next-week gain, and the role of each player dropped.
+after the claims, each claim's season gain against its bar, its next-week gain, and the role of each player
+dropped.
+
+A swap is only made when its gain beats the model's own measured error over the weeks it changes the XI. Never
+lower `season.confidence_z` or `season.lasting_error` to produce moves: a week with no swap that clears the bar
+is a HOLD. The manager rejected season-long swaps of established starters for small modelled edges.
 
 ## Standing order: no locks
 
@@ -90,7 +95,9 @@ Write `intel/gw<N>/<CLUB>.json` using the schema in `README.md`.
 
 ## 5. Rebuild (FULL)
 
-Run `python3 pipeline/report.py`, then `python3 pipeline/build.py`, then `python3 pipeline/should_run.py --record FULL`.
+Run `python3 pipeline/backtest.py` (replays the season and refreshes the model's measured error, which sets the
+swap bar), then `python3 pipeline/report.py`, then `python3 pipeline/build.py`, then
+`python3 pipeline/should_run.py --record FULL`.
 
 ## 6. Save and publish (FULL and LATE)
 

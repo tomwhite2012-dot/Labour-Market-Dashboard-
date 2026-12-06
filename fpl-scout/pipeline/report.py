@@ -14,12 +14,14 @@ import os
 import sys
 from datetime import datetime, timezone
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_intel import best_claim_order, best_xi, drop_demand, rival_claims, rival_habits, simulate_waivers, watchlist  # noqa: E402
 from fetch import ROOT, fetch_all  # noqa: E402
 from intel import load_intel, score_sources  # noqa: E402
 from model import Model  # noqa: E402
-from season import League, Season, bar_for, plan, season_trades  # noqa: E402
+from season import League, Season, plan, season_trades  # noqa: E402
 
 CLUB_LABEL = {"Man City": "Man City", "Man Utd": "Man Utd", "Spurs": "Spurs", "Nott'm Forest": "Forest"}
 FPL_URL = "https://fantasy.premierleague.com/"
@@ -41,42 +43,52 @@ def fpl_verdict(i, o):
 
 
 ROLE_REASON = {
-    "core": "{name} is core: losing him for a free agent would cost real points, so a swap must add +{bar:g} over the season",
-    "stash": "{name} is a stash: out now but worth holding, so a swap must add +{bar:g} over the season",
-    "stream": "{name} is a stream slot, close to free-agent level: any swap adding +{bar:g} over the season is worth making",
-    "drop": "{name} is worth less than a free agent from now on: any swap adding +{bar:g} over the season is worth making",
+    "core": "{name} is core, clearly better than a free agent over the season",
+    "stash": "{name} is a stash: out now, but clearly better than a free agent when fit",
+    "hold": "{name} is level with the best free agents within the model's error",
+    "drop": "{name} is clearly below free-agent level from now on, so letting him go costs nothing",
 }
+
+
+def bar_reason(name, role, bar, weeks):
+    why = ROLE_REASON.get(role, ROLE_REASON["hold"]).format(name=name)
+    if role == "drop":
+        return f"{why}: the swap only has to beat one week of the model's error (+{bar:g})"
+    return (f"{why}. The swap changes your XI in about {weeks:g} gameweeks, so it must add more than the "
+            f"model's own error over those weeks: +{bar:g}")
 
 
 def season_move(m, P, roles, shrink):
     """Display fields for a move chosen by the season engine."""
     i, o = P[m["in"]], P[m["out"]]
-    role = roles.get(o["id"], {}).get("role", "stream")
+    role = roles.get(o["id"], {}).get("role", "hold")
     return dict(m, gain=m["season_gain"], fpl=fpl_verdict(i, o), soft_lock=False,
-                bar_reason=ROLE_REASON[role].format(name=o["name"], bar=m["bar"]),
+                bar_reason=bar_reason(o["name"], role, m["bar"], m["weeks"]),
                 gain_3gw_players=round((i["xp_total"] - o["xp_total"]) * shrink, 2),
                 backups=[{"id": b["id"], "gain": b["season_gain"]} for b in m["backups"]])
 
 
 def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
-    """The best place in your squad for free agent `cand` on season points, or the swap for `out`."""
+    """The best place in your squad for free agent `cand` on season points, or the swap for `out`.
+    "Best" is the biggest margin over the bar, so a pick is shown against the slot it suits most."""
+    base = se.xi(squad_ids)
     best = None
     for o in squad_ids:
         if (out is not None and o != out) or (out is None and o in locked) or se.pos[o] != cand["pos"]:
             continue
-        g = se.swap_gain(squad_ids, o, cand["id"]) * se.shrink
-        if best is None or g > best[0]:
-            best = (g, o)
+        t = se.test(squad_ids, o, cand["id"], roles[o]["role"], base)
+        if best is None or t["gain"] - t["bar"] > best[0]["gain"] - best[0]["bar"]:
+            best = (t, o)
     if not best:
         return None
-    g, o = best
+    t, o = best
     role = roles[o]["role"]
-    bar = bar_for(se, role)
-    by = se.by_gw(squad_ids, o, cand["id"]) * se.shrink
+    g, by = t["gain"], t["by_gw"]
     return {"in": cand["id"], "out": o, "gain": round(g, 1), "season_gain": round(g, 1),
             "gain_next": round(float(by[0]), 2), "gain_3gw": round(float(by[:3].sum()), 2),
-            "bar": bar, "out_role": role, "bar_reason": ROLE_REASON[role].format(name=P[o]["name"], bar=bar),
-            "fpl": fpl_verdict(cand, P[o]), "meets_threshold": g >= bar, "soft_lock": False,
+            "bar": t["bar"], "weeks": t["weeks"], "out_role": role,
+            "bar_reason": bar_reason(P[o]["name"], role, t["bar"], t["weeks"]),
+            "fpl": fpl_verdict(cand, P[o]), "meets_threshold": g >= t["bar"], "soft_lock": False,
             "gain_3gw_players": round((cand["xp_total"] - P[o]["xp_total"]) * se.shrink, 2)}
 
 
@@ -147,8 +159,8 @@ def chief_speech(verdict, moves, short, medium, P, season):
     me = next(r for r in table if r["me"])
     top = table[0]
     if verdict == "HOLD":
-        lines.append("Hold this week. No free agent adds enough over the rest of the season to clear the bar "
-                     "for any of your players.")
+        lines.append("Hold this week. No swap adds more points than the model's own error over the weeks it would "
+                     "change your XI, so none is a move the scout can be confident in.")
     else:
         n = len(moves)
         lines.append(f"Make {'a move' if n == 1 else f'{n} moves'} this week. If they all land, your chance of winning "
@@ -167,11 +179,12 @@ def chief_speech(verdict, moves, short, medium, P, season):
         s_ = P[short["in"]]
         lines.append(f"Short-term punt: {s_['name']} ({s_['team']}) has the highest ceiling on waivers next week, "
                      f"{int(s_['p_return_next'] * 100)}% chance of a goal or assist, but over the season he is worth "
-                     f"{short['gain']:+.1f} in place of {P[short['out']]['name']}.")
+                     f"{short['gain']:+.1f} in place of {P[short['out']]['name']}, against a bar of +{short['bar']:g}.")
     if medium and medium["in"] not in in_moves:
         m_ = P[medium["in"]]
-        lines.append(f"Best season-long free agent: {m_['name']} ({m_['team']}), worth {medium['gain']:+.1f} in place of "
-                     f"{P[medium['out']]['name']}.")
+        verdict_m = "clears" if medium["meets_threshold"] else "short of"
+        lines.append(f"Closest season-long free agent: {m_['name']} ({m_['team']}), worth {medium['gain']:+.1f} in place of "
+                     f"{P[medium['out']]['name']}, {verdict_m} the +{medium['bar']:g} the model needs to be confident.")
     return lines
 
 
@@ -220,7 +233,12 @@ def main():
         p["drop_demand"] = demand.get(p["id"])
 
     # the decision: every remaining gameweek to GW38, and the chance of winning the league
-    se = Season(model, P, owners, cfg)
+    try:
+        accuracy = json.load(open(os.path.join(ROOT, "history", "backtest.json")))
+    except (OSError, ValueError):
+        accuracy = None
+    measured = ((accuracy or {}).get("season_error") or {}).get("lasting_per_gw")
+    se = Season(model, P, owners, cfg, lasting_error=measured)
     lg = League(se, data, entries, owners, habits, cfg["entry_id"])
     squad_ids = [p["id"] for p in squad]
     roles = se.roles(squad_ids, P)
@@ -267,14 +285,14 @@ def main():
     attackers = [p for p in pool if p["pos"] in ("MID", "FWD") and p["p_start_next"] >= 0.5]
     short_c = max(attackers, key=lambda x: x["ceiling"], default=None)
     short = season_pick(se, short_c, squad_ids, roles, P, locked) if short_c else None
-    # best season-long free agent: the one who would add most to your squad by GW38
+    # best season-long free agent: the one closest to clearing the bar for a place in your squad
     medium = None
     for pos in ("GKP", "DEF", "MID", "FWD"):
         top = sorted((p for p in pool if p["pos"] == pos and p["id"] in se.eff and p["status"] != "u"
                       and (not short_c or p["id"] != short_c["id"])), key=lambda x: -se.free_value(x["id"]))[:8]
         for c in top:
             pick = season_pick(se, c, squad_ids, roles, P, locked)
-            if pick and (medium is None or pick["gain"] > medium["gain"]):
+            if pick and (medium is None or pick["gain"] - pick["bar"] > medium["gain"] - medium["bar"]):
                 medium = pick
     for pick in (short, medium):
         if pick:
@@ -288,6 +306,8 @@ def main():
     horizon = model.horizon
     season = {
         "gws": se.gws, "settings": se.S, "gain_shrink": dec["gain_shrink"],
+        "error": (accuracy or {}).get("season_error"),
+        "bar_full_season": se.bar(np.ones(se.K), "hold"), "bar_one_week": se.bar(np.ones(se.K), "drop"),
         "p_win_now": round(p_win_now, 4), "p_win_after": round(p_win_after, 4),
         "table": lg.table(), "weekly_sd": round(lg.weekly_sd, 1), "calibration": round(lg.scale, 2),
         "replacement": {pos: {"players": [P[i]["name"] for i in se.repl_players[pos]],
@@ -370,10 +390,6 @@ def main():
         P[pid]["range"] = model.simulate(pid, model.fixture_components(pid), n=2000)
         P[pid]["season_xp"] = round(float(se.raw[pid].sum()), 1) if pid in se.raw else None
         P[pid]["survival"] = survival.get(pid, {}).get("p")
-    try:
-        accuracy = json.load(open(os.path.join(ROOT, "history", "backtest.json")))
-    except (OSError, ValueError):
-        accuracy = None
 
     ev = model.events.get(next_gw, {})
     report = {

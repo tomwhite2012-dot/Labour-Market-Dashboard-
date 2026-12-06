@@ -5,32 +5,35 @@ How the scout decides, in order:
 1. Project every player to GW38 (model.season_path): every remaining fixture, with the role he has
    when fit, eased back in after injury, and a recent change of role fading towards his usual one.
 2. Replacement level. In Draft any squad slot can be refilled from free agents at no cost. So the
-   floor for any position is what a free agent you could realistically pick up and hold would score:
-   the average, week by week, of the free agents ranked N to N+4 on season points at that position
+   floor for any position is what a free agent you could realistically pick up would score: the
+   average, week by week, of the free agents ranked N to N+4 on season points at that position
    (N = season.replacement_rank, 3 by default, because rivals ahead of you take the best ones).
 3. Projections fade. Every gameweek further ahead, a share of each projection (season.fade_per_gw)
    is swapped for replacement level: injuries, transfers and dropped places happen, and you would
    then fill the slot from free agents. A player's edge in GW30 counts for less than his edge now.
-4. A player is kept for as long as keeping him pays. His season path is his (faded) projection up to
-   the best week to let him go, then replacement level. So an injured star is held through the
-   injury when what he adds after it outweighs the weeks he scores nothing. Moves happen once a
-   week, so whoever is in a slot this week plays this week: the earliest anyone can be let go is
-   next week. That makes the comparison fair: a swap now is weighed against waiting a week.
-5. Only XI points count, and Draft has no captain. Every comparison is the best legal XI
+4. Only XI points count, and Draft has no captain. Every comparison is the best legal XI
    (1 GK, 3-5 DEF, 2-5 MID, 1-3 FWD) in every gameweek to GW38, summed.
-6. Swap gain = season XI points with the swap minus without, shrunk by decision.gain_shrink because
-   the model's gaps run large.
-7. The league. Each team's expected final total = points so far + its season XI points. Week-to-week
+5. Swap gain = season XI points with the swap minus without it, shrunk by decision.gain_shrink
+   because the model's gaps run large.
+6. The model's own error. Replaying this season shows how far a projection misses a player's real
+   output. Most of the miss is week-to-week luck, which evens out. Part of it lasts: the model
+   misjudges the player himself, by about season.lasting_error points a week (measured by
+   backtest.py and refreshed when it runs). That part does not even out over a long swap: it adds up
+   week after week. For a swap, two players are misjudged, so the error is sqrt(2) times that,
+   for every week the swap changes your XI.
+7. The bar. A swap is only recommended when its gain beats that error over the weeks it changes
+   your XI, times season.confidence_z (1 = the model is about five times in six sure the swap gains
+   points). A one-week pickup needs a small edge. A season-long swap of one regular starter for
+   another needs a big one, because a small edge over 24 weeks is inside the model's error.
+8. Each squad player gets a role from his season points above replacement against the model's
+   error on him: core (clearly above free-agent level), stash (the same, but out now), hold (level
+   with the best free agents, within the error) or drop (clearly below free-agent level from now on).
+   Letting a drop player go costs nothing, so a swap for him only has to beat one week of error.
+9. The league. Each team's expected final total = points so far + its season XI points. Week-to-week
    spread is measured from this season's scores. P(win) = the chance of finishing top.
-8. Rivals. A player you drop goes on waivers, where the bottom of the table picks first; a player you
-   claim is one a rival doesn't get. Both shift rivals' expected totals, so both move P(win).
-9. Each squad player gets a role from his season value above replacement: core (well above it),
-   stash (well above it, but out now), stream (near it: the slot rotates week to week) or drop (below
-   it from now on). The bar a swap must clear depends on who goes: season.min_gain for core and
-   stash players, whose loss is permanent and costly, and season.stream_gain for stream and drop
-   players, which cost nothing to let go.
-10. Recommend a move when its season gain clears that bar and it raises P(win). Rank by the rise
-    in P(win).
+10. Rivals. A player you drop goes on waivers, where the bottom of the table picks first; a player
+    you claim is one a rival doesn't get. Both shift rivals' expected totals, so both move P(win).
+11. Recommend a move when it clears its bar and raises P(win). Rank by the rise in P(win).
 """
 import math
 
@@ -43,10 +46,9 @@ FORMATIONS = [(d, m, f) for d in range(3, 6) for m in range(2, 6) for f in range
 DEFAULTS = {
     "fade_per_gw": 0.03,       # share of a projection replaced by replacement level per gameweek ahead
     "replacement_rank": 3,     # replacement = free agents ranked N to N+4 on season points, averaged
-    "min_gain": 4.0,           # season points (after the shrink) to drop a core or stash player
-    "stream_gain": 1.5,        # season points (after the shrink) to drop a stream or drop player
-    "core_min": 4.0,           # season points above replacement that make a player core: losing
-                               # him for a free agent would cost more than the noise bar
+    "lasting_error": 1.15,     # points a week by which the model misjudges a player and which does
+                               # not even out (measured by backtest.py; this is the fallback)
+    "confidence_z": 1.0,       # how many of those errors a swap's gain must clear
     "projection_error": 0.10,  # share of a team's remaining projection it could be wrong by (1 sd)
     "want_gain": 2.0,          # season points a player must add before a rival would claim him
 }
@@ -60,10 +62,15 @@ def settings(cfg):
 
 # ---------------------------------------------------------------- paths
 class Season:
-    def __init__(self, model, P, owners, cfg):
-        """P: player dicts (id, pos, status, ...). owners: player id -> entry id or None."""
+    def __init__(self, model, P, owners, cfg, lasting_error=None):
+        """P: player dicts (id, pos, status, ...). owners: player id -> entry id or None.
+        lasting_error: the measured lasting part of the model's error (points a week per player)."""
         self.cfg = cfg
         self.S = settings(cfg)
+        if lasting_error:
+            self.S["lasting_error"] = round(float(lasting_error), 2)
+        self.err = self.S["lasting_error"]
+        self.z = self.S["confidence_z"]
         self.shrink = cfg["decision"]["gain_shrink"]
         self.gws = list(range(model.next_gw, 39))
         self.K = len(self.gws)
@@ -80,15 +87,8 @@ class Season:
             self.repl_players[pos] = band
             self.repl[pos] = np.mean([self.raw[i] for i in band], axis=0) if band else np.zeros(self.K)
         self.survive = (1 - self.S["fade_per_gw"]) ** np.arange(self.K)
-        self.eff, self.keep_until = {}, {}
-        for pid in P:
-            r = self.repl[self.pos[pid]]
-            faded = self.survive * self.raw[pid] + (1 - self.survive) * r
-            edge = np.concatenate([[0.0], np.cumsum(faded - r)])
-            t = int(np.argmax(edge))          # best week to let him go (0 = now, K = never)
-            self.keep_until[pid] = t
-            t = max(1, t)                     # whoever holds the slot this week plays this week
-            self.eff[pid] = np.concatenate([faded[:t], r[t:]])
+        # every player is valued on his own (faded) path all season: a swap is judged against keeping him
+        self.eff = {pid: self.survive * self.raw[pid] + (1 - self.survive) * self.repl[self.pos[pid]] for pid in P}
         self.free = free
 
     # ------------------------------------------------------------ line-ups
@@ -124,27 +124,44 @@ class Season:
         after = [p for p in squad if p != out] + [inn]
         return self.xi(after) - self.xi(squad)
 
+    def weeks_changed(self, d):
+        """Gameweeks in which a swap changes your XI, each weighted by how much of the projection is
+        still the player's own (the fade): the weeks over which the model's error on the swap adds up."""
+        return float((self.survive * (np.abs(d) > 0.01)).sum())
+
+    def bar(self, d, role):
+        """Season points (after the shrink) a swap must add: the model's lasting error on two players
+        (sqrt(2) x lasting_error a week) over the weeks the swap changes your XI, times confidence_z.
+        Letting a drop player go costs nothing, so then the swap only has to beat one week of it."""
+        weeks = 1.0 if role == "drop" else self.weeks_changed(d)
+        return round(self.z * math.sqrt(2) * self.err * weeks, 1)
+
+    def test(self, squad, out, inn, role, base=None):
+        """Gain, bar and weekly gains for swapping `out` for `inn`. base: self.xi(squad), if known."""
+        base = self.xi(squad) if base is None else base
+        d = (self.xi([p for p in squad if p != out] + [inn]) - base) * self.shrink
+        return {"gain": float(d.sum()), "bar": self.bar(d, role), "weeks": round(self.weeks_changed(d), 1), "by_gw": d}
+
     # ------------------------------------------------------------ roles
     def roles(self, squad, P):
-        """Core, stash, stream or drop, from each player's season value above replacement."""
-        base = self.total(squad)
+        """Core, stash, hold or drop: each player's season points above replacement (if he played in
+        your XI every week, after the shrink) against the model's lasting error on him over the season."""
         out = {}
+        sigma = self.z * self.err * float(self.survive.sum())
         for pid in squad:
             pos = self.pos[pid]
-            without = self.total([p for p in squad if p != pid], {pos: [self.repl[pos]]})
-            value = base - without
+            value = float((self.eff[pid] - self.repl[pos]).sum()) * self.shrink
             p = P[pid]
             out_now = p["status"] in ("i", "d", "s", "n") and (p.get("chance") or 0) < 75
-            if self.keep_until[pid] == 0:
-                role, why = "drop", "worth less than a free agent from now on"
-            elif value >= self.S["core_min"] and out_now:
-                role, why = "stash", "out now, but worth holding for what he adds when back"
-            elif value >= self.S["core_min"]:
-                role, why = "core", "worth well above a free agent over the season"
+            if value <= -sigma:
+                role, why = "drop", "clearly below free-agent level from now on"
+            elif value >= sigma and out_now:
+                role, why = "stash", "out now, but clearly better than a free agent when fit"
+            elif value >= sigma:
+                role, why = "core", "clearly better than a free agent over the season"
             else:
-                role, why = "stream", "close to free-agent level: this slot can rotate week to week"
-            until = self.gws[self.keep_until[pid]] if self.keep_until[pid] < self.K else None
-            out[pid] = {"role": role, "why": why, "value": round(value, 1), "keep_until": until,
+                role, why = "hold", "level with the best free agents, within the model's error"
+            out[pid] = {"role": role, "why": why, "value": round(value, 1), "error": round(sigma, 1),
                         "season_xp": round(float(self.raw[pid].sum()), 1)}
         return out
 
@@ -291,13 +308,8 @@ class League:
 
 
 # ---------------------------------------------------------------- decisions
-def bar_for(se, role):
-    return se.S["min_gain"] if role in ("core", "stash") else se.S["stream_gain"]
-
-
 def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos=30):
     """Greedy best swaps by rise in P(win), each clearing its bar, with backups."""
-    shrink = se.shrink
     cands = {}
     for pos in POS_ORDER:
         fa = [pid for pid in se.free if se.pos[pid] == pos]
@@ -307,22 +319,23 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
     base_pw = league.p_win()[league.me]
     moves, used_in, locked_out = [], set(), set(locked)
     while len(moves) < max_moves:
-        base_total = se.total(current)
+        base_xi = se.xi(current)
         options = []
         for o in current:
             if o in locked_out:
                 continue
+            role = roles[o]["role"] if o in roles else "hold"
             for i in cands[se.pos[o]]:
                 if i in used_in:
                     continue
-                g = (se.total([p for p in current if p != o] + [i]) - base_total) * shrink
-                if g < bar_for(se, roles[o]["role"]):
+                t = se.test(current, o, i, role, base_xi)
+                if t["gain"] < t["bar"]:
                     continue
-                options.append((g, o, i))
+                options.append((t["gain"], o, i, t))
         if not options:
             break
         best = None
-        for g, o, i in sorted(options, reverse=True)[:60]:
+        for g, o, i, t in sorted(options, key=lambda x: -x[0])[:60]:
             eff = league.move_effect(o, i)
             d = dict(delta_all)
             for e, v in eff.items():
@@ -330,15 +343,16 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
             d[league.me] = d.get(league.me, 0.0) + g
             pw = league.p_win(d)[league.me]
             if best is None or pw > best[0]:
-                best = (pw, g, o, i, eff, d)
-        pw, g, o, i, eff, d = best
+                best = (pw, g, o, i, t, eff, d)
+        pw, g, o, i, t, eff, d = best
         prev = league.p_win(delta_all)[league.me]
         if pw <= prev:
             break
-        by = se.by_gw(current, o, i) * shrink
-        backups = sorted([(g2, i2) for g2, o2, i2 in options if o2 == o and i2 != i], reverse=True)[:2]
+        by = t["by_gw"]
+        backups = sorted([(g2, i2) for g2, o2, i2, _ in options if o2 == o and i2 != i], reverse=True)[:2]
         moves.append({
-            "in": i, "out": o, "season_gain": round(g, 1), "bar": bar_for(se, roles[o]["role"]), "out_role": roles[o]["role"],
+            "in": i, "out": o, "season_gain": round(g, 1), "bar": t["bar"], "weeks": t["weeks"],
+            "out_role": roles[o]["role"] if o in roles else "hold",
             "p_win_before": round(prev, 4), "p_win_after": round(pw, 4),
             "gain_next": round(float(by[0]), 2), "gain_3gw": round(float(by[:3].sum()), 2),
             "gain_by_gw": [round(float(x), 2) for x in by],
@@ -354,9 +368,9 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
 
 
 def season_trades(se, league, squad, roles, locked=(), limit=5):
-    """One-for-one trades (same position) that add season points to you without costing the other
-    side by the scout's numbers, ranked by the rise in your P(win)."""
-    base_me = se.total(squad)
+    """One-for-one trades (same position) that clear your bar and don't cost the other side by the
+    scout's numbers, ranked by the rise in your P(win)."""
+    base_me = se.xi(squad)
     base_pw = league.p_win()[league.me]
     ideas = []
     for e in league.order:
@@ -370,15 +384,15 @@ def season_trades(se, league, squad, roles, locked=(), limit=5):
             for b in theirs:
                 if se.pos[a] != se.pos[b]:
                     continue
-                g_me = (se.total([p for p in squad if p != a] + [b]) - base_me) * se.shrink
-                if g_me < bar_for(se, roles[a]["role"]):
+                t = se.test(squad, a, b, roles[a]["role"], base_me)
+                if t["gain"] < t["bar"]:
                     continue
                 g_them = (se.total([p for p in theirs if p != b] + [a]) - base_them) * se.shrink
                 if g_them < 0:
                     continue
-                pw = league.p_win({league.me: g_me, e: g_them})[league.me]
-                ideas.append({"give": a, "get": b, "with": league.names[e], "gain_me": round(g_me, 1),
-                              "gain_them": round(g_them, 1), "p_win_change": round(pw - base_pw, 4)})
+                pw = league.p_win({league.me: t["gain"], e: g_them})[league.me]
+                ideas.append({"give": a, "get": b, "with": league.names[e], "gain_me": round(t["gain"], 1),
+                              "bar": t["bar"], "gain_them": round(g_them, 1), "p_win_change": round(pw - base_pw, 4)})
     ideas.sort(key=lambda t: -t["p_win_change"])
     seen, out = set(), []
     for t in ideas:

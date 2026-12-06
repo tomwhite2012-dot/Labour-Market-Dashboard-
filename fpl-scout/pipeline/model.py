@@ -40,6 +40,10 @@ DEFAULT_PARAMS = {
     "role_memory": 0.85,        # per gameweek ahead, how much of the last-6-match role carries over
                                 # (the rest is the player's season role in games he was fit for)
     "return_ease_in": [0.5, 0.85],  # start chance in the 1st and 2nd gameweek back from a dated injury
+    "points_blend_k": 0,        # 0 = off. Otherwise expected points per start are pulled towards the
+                                # player's real points per start, as if the model had this many starts.
+                                # Off because replaying GW5-14 showed it makes forecasts worse: players
+                                # who outscore the model tend to fall back towards it.
 }
 
 FD_ALIASES = {
@@ -98,7 +102,7 @@ def fit_lambdas(ph, pd, pa, po25=None):
 
 
 class Model:
-    def __init__(self, data, cfg, intel_effects=None, cutoff=None, params=None):
+    def __init__(self, data, cfg, intel_effects=None, cutoff=None, params=None, fixtures_to=None):
         """cutoff: replay as if gameweek `cutoff` were next (backtesting)."""
         self.d = data
         self.cfg = cfg
@@ -129,6 +133,7 @@ class Model:
             t = self.team_by_short.get(m["club"])
             if t:
                 self.euro[t].append(datetime.fromisoformat(m["date"]).replace(tzinfo=timezone.utc))
+        self.fixtures_to = fixtures_to   # backtests of multi-week projections build fixtures this far
         self.new_mgr = {self.team_by_short[m["club"]]: m["since_gw"] for m in cfg.get("new_managers", [])
                         if m["club"] in self.team_by_short}
         self._team_history()
@@ -237,7 +242,7 @@ class Model:
                     odds_idx[(h, a)] = o
         self.fix = {}
         self.team_fix = defaultdict(list)   # (gw, team) -> [fixture dicts]
-        last_gw = self.next_gw if self.backtest else 38   # every remaining fixture: decisions look to GW38
+        last_gw = self.fixtures_to or (self.next_gw if self.backtest else 38)   # decisions look to GW38
         for f in self.fixtures:
             gw = f.get("event")
             if not gw or gw < self.next_gw or gw > last_gw:
@@ -371,6 +376,39 @@ class Model:
                 "p60_start": (n60 + 0.85) / (nst + 1),
                 "mins_sub": sum(sub_mins) / len(sub_mins) if sub_mins else 20.0}
 
+    def neutral_start_xp(self, pid):
+        """The model's expected points if he starts against an average side at a neutral venue."""
+        el = self.elements[pid]
+        pos, team = el["element_type"], el["team"]
+        prof = self.minutes_profile(pid, team)
+        r = self.rates(pid, el)
+        c = {"p_start": 1.0, "p_subp": 0.0, "mins_start": prof["mins_start"], "mins_sub": 20.0,
+             "p60_start": prof["p60_start"], "g90": r["xg90"], "a90": r["xa90"],
+             "lf": self.avg * self.att[team], "la": self.avg * self.dfn[team],
+             "att_ratio": 1.0, "shots_ratio": 1.0, "r": r, "mult": 1.0}
+        return self.expected(pos, c)[0]
+
+    def points_multiplier(self, pid):
+        """Blend the model with what the player has actually scored. His expected points per start
+        are pulled towards his real points per start, weighted by how many starts he has had against
+        points_blend_k starts' worth of model."""
+        k = self.P.get("points_blend_k") or 0
+        if not k:
+            return 1.0
+        if not hasattr(self, "_pmult"):
+            self._pmult = {}
+        if pid not in self._pmult:
+            starts = [st for st in self.pstats[pid].values() if st.get("starts", 0) >= 1]
+            mult = 1.0
+            if starts:
+                model = self.neutral_start_xp(pid)
+                if model > 0.5:
+                    n = len(starts)
+                    actual = sum(st.get("total_points", 0) for st in starts) / n
+                    mult = max(0.6, min(1.6, (n * actual + k * model) / ((n + k) * model)))
+            self._pmult[pid] = mult
+        return self._pmult[pid]
+
     def fit_profile(self, pid, team):
         """Start and sub-appearance rates in the team's matches since the player's first appearance,
         leaving out the absence he is in now if he is flagged injured, doubtful or suspended."""
@@ -476,6 +514,7 @@ class Model:
                         pen += w * PEN_XG_PER_MATCH
                     elif not e["penalty_taker"] and is_taker:
                         pen -= w * PEN_XG_PER_MATCH
+            mult *= self.points_multiplier(pid)
             if team in self.new_mgr and self.new_mgr[team] <= gw < self.new_mgr[team] + 3:
                 b = self.P["new_manager_blend"]
                 p_start_raw = (1 - b) * p_start_raw + b * 0.55

@@ -147,6 +147,58 @@
   "recent_team_weight": 0.3,
   "euro_rotation": 0.88,
   "new_manager_blend": 0.25,
-  "cs_scale": 1.0
+  "cs_scale": 1.0,
+  "role_memory": 0.85,
+  "return_ease_in": [
+   0.5,
+   0.85
+  ],
+  "points_blend_k": 0
+ },
+ "season_error": {
+  "lasting_per_gw": 1.15,
+  "luck_per_gw": 2.7,
+  "cutoffs": [
+   5,
+   14
+  ],
+  "by_weeks": [
+   {
+    "weeks": 1,
+    "n": 2701,
+    "player": 2.93,
+    "swap": 4.28
+   },
+   {
+    "weeks": 2,
+    "n": 2379,
+    "player": 2.25,
+    "swap": 3.27
+   },
+   {
+    "weeks": 3,
+    "n": 2064,
+    "player": 1.94,
+    "swap": 2.86
+   },
+   {
+    "weeks": 4,
+    "n": 1763,
+    "player": 1.77,
+    "swap": 2.59
+   },
+   {
+    "weeks": 6,
+    "n": 1191,
+    "player": 1.6,
+    "swap": 2.38
+   },
+   {
+    "weeks": 8,
+    "n": 669,
+    "player": 1.48,
+    "swap": 2.16
+   }
+  ]
  }
 }

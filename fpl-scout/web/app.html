@@ -444,11 +444,12 @@ function statusPill(p) {
   return ` <span class="pill ${m[0]}">${esc(m[1])}</span>`;
 }
 const pct1 = n => (n == null ? "–" : n < 0.1 ? (n * 100).toFixed(1) + "%" : Math.round(n * 100) + "%");
-const ROLE_PILL = { core: ["good", "Core"], stash: ["info", "Stash"], stream: ["plain", "Stream"], drop: ["bad", "Below free agent"] };
+const ROLE_PILL = { core: ["good", "Core"], stash: ["info", "Stash"], hold: ["plain", "Hold"], stream: ["plain", "Hold"], drop: ["bad", "Below free agent"] };
 function rolePill(p) {
   const r = p.season_role; if (!r) return "";
   const [cls, label] = ROLE_PILL[r.role] || ["plain", r.role];
-  return ` <span class="pill ${cls}" title="${esc(r.why)}. Worth ${r.value >= 0 ? "+" : ""}${f1(r.value)} season points above a free agent.">${label}</span>`;
+  const err = r.error != null ? ` (the model's error on him over the season: ±${f1(r.error)})` : "";
+  return ` <span class="pill ${cls}" title="${esc(r.why)}. Worth ${r.value >= 0 ? "+" : ""}${f1(r.value)} season points above a free agent${err}.">${label}</span>`;
 }
 function anyLocked() { return Object.values(R.players).some(p => p.locked); }
 function fixtureLabel(f) { return `${f.opp}${f.home ? " (H)" : " (A)"}`; }
@@ -645,7 +646,7 @@ function chiefReport(inDrawer) {
     : `<li>No double or blank gameweeks in the published fixtures for the next ${10} gameweeks.</li>`;
   return `
     <div class="card verdict-card"><div class="vbadge ${v}">${c.verdict}</div>
-      <div><b>${esc(c.speech[0])}</b><div class="muted" style="font-size:13px">Rules: every swap is judged on your best XI in every gameweek to GW38, not the next few weeks, and on what it does to your chance of winning the league. A player you drop is gone for good, so a core player only goes for a clearly better season-long player (+${c.season.settings.min_gain} season points); stream slots rotate for any real gain (+${c.season.settings.stream_gain}). ${anyLocked() ? "Locked players are never dropped." : "No player is locked."} See Method for the full logic.</div></div></div></div>
+      <div><b>${esc(c.speech[0])}</b><div class="muted" style="font-size:13px">Rules: every swap is judged on your best XI in every gameweek to GW38 and on what it does to your chance of winning the league. A swap must add more than the model's own error over the weeks it changes your XI: about +${f1(c.season.bar_one_week)} for one week, +${f1(c.season.bar_full_season)} for a whole season. So a short-term pickup needs a small edge, and swapping one regular starter for another needs a big one. ${anyLocked() ? "Locked players are never dropped." : "No player is locked."} See Method for the full logic.</div></div></div></div>
     ${c.speech.length > 1 ? `<ul class="plain">${c.speech.slice(1).map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
     <div class="sub">The title race</div>${titleRace()}
     ${c.final_claims && !c.final_claims.length && c.final_note ? `<div class="sub">Your decision this week</div><div class="card"><div class="kv" style="margin-top:0"><span class="pill info">Hold: no waiver claims</span></div><p style="margin:8px 0 0">${esc(c.final_note)}</p></div>` : ""}
@@ -711,11 +712,11 @@ const TABS = [
   ["squad", "My squad", () => {
     const ids = R.squad.slice().sort((a, b) => ["GKP", "DEF", "MID", "FWD"].indexOf(pl(a).pos) - ["GKP", "DEF", "MID", "FWD"].indexOf(pl(b).pos) || pl(b).xp_total - pl(a).xp_total);
     const se = R.chief.season;
-    return `<p class="muted" style="margin-top:0">Your best XI projects ${Math.round(se.xi_season_now * se.calibration)} more points by GW38 on this squad. Each player's role comes from what he is worth over the season above a free agent you could realistically get:
-      <span class="pill good">Core</span> clearly above it, kept unless someone clearly better comes along;
-      <span class="pill info">Stash</span> out now but worth holding;
-      <span class="pill plain">Stream</span> close to it, so the slot rotates week to week;
-      <span class="pill bad">Below free agent</span> worth less than one from now on.</p>` + playerTable(ids, { owner: false });
+    return `<p class="muted" style="margin-top:0">Your best XI projects ${Math.round(se.xi_season_now * se.calibration)} more points by GW38 on this squad. Each player's role compares what he is worth over the season with a free agent you could realistically get, allowing for the model's own error (hover a role for the numbers):
+      <span class="pill good">Core</span> clearly better than a free agent;
+      <span class="pill info">Stash</span> out now, but clearly better when fit;
+      <span class="pill plain">Hold</span> level with the best free agents within the model's error: he stays unless a swap clears the bar;
+      <span class="pill bad">Below free agent</span> clearly worse from now on, so letting him go costs nothing.</p>` + playerTable(ids, { owner: false });
   }],
   ["waivers", "Waiver pool", () => `<div class="filters" id="posf">${["All", "GKP", "DEF", "MID", "FWD"].map((p, i) => `<button type="button" data-pos="${p}" aria-pressed="${i === 0}">${p}</button>`).join("")}</div><div id="pool"></div>`],
   ["league", "League", () => `<div class="sub" style="margin-top:0">The title race</div>${titleRace()}<div class="sub">The table now</div><div class="tbl-wrap"><table><thead><tr><th class="r">Rank</th><th>Team</th><th>Manager</th><th class="r">GW${R.meta.last_finished_gw}</th><th class="r">Total</th><th class="r">Waiver pick</th></tr></thead><tbody>
@@ -761,12 +762,12 @@ function method() {
       <li><b>Every remaining gameweek counts.</b> Each player is projected fixture by fixture to GW38 (${se.gws.length} gameweeks). A player who is out now is valued on the role he had when fit, eased back in (half a start chance in his first week back). A recent change of role fades towards his usual role the further ahead you look.</li>
       <li><b>Free agents set the floor.</b> In Draft any slot can be refilled from waivers at no cost, so a player is only worth what he adds over a free agent you could realistically get: the average of the free agents ranked ${st.replacement_rank}th to ${st.replacement_rank + 4}th on season points at his position (now: GK ${se.replacement.GKP.per_gw}, DEF ${se.replacement.DEF.per_gw}, MID ${se.replacement.MID.per_gw}, FWD ${se.replacement.FWD.per_gw} points a week).</li>
       <li><b>The future is less certain.</b> Each gameweek ahead, ${Math.round(st.fade_per_gw * 100)}% more of every projection is replaced by free-agent level: injuries, transfers and lost places happen, and you would then refill the slot. An edge in GW30 counts for less than an edge now.</li>
-      <li><b>Hold as long as holding pays.</b> A player's season is his projection until the week letting him go would pay, then free-agent level. So an injured player is held through the injury when what he adds afterwards outweighs the blank weeks. Moves happen once a week, so whoever holds a slot this week plays this week.</li>
+      <li><b>A swap is weighed against keeping the player.</b> Both players' seasons are counted to GW38. So an injured player is held through the injury when what he adds afterwards outweighs the blank weeks, and a short-term pickup has to pay for the weeks after it too.</li>
       <li><b>Only your XI scores.</b> There is no captain in Draft. Every comparison is your best legal XI (1 GK, 3–5 DEF, 2–5 MID, 1–3 FWD) in every gameweek to GW38, so a player only adds what he adds to that XI.</li>
-      <li><b>Dropping is permanent; streaming is free.</b> Each player gets a role. Core and stash players only go for a swap worth <b>+${st.min_gain}</b> season points, because once dropped they are gone for good. Stream and below-free-agent slots rotate for any real gain (<b>+${st.stream_gain}</b>). Gains are shrunk ${Math.round((1 - se.gain_shrink) * 100)}% because the model's gaps run large.</li>
+      <li><b>Only swap when the scout is confident.</b> Gains are shrunk ${Math.round((1 - se.gain_shrink) * 100)}% because the model's gaps run large. Then a swap must add more than the model's own error over the weeks it changes your XI. Replaying this season${se.error ? ` (GW${se.error.cutoffs[0]}–${se.error.cutoffs[1]})` : ""}: a projection misses a player by ${se.error ? f1(se.error.luck_per_gw) : "about 2.7"} points a week of luck, which evens out, and ${Number(st.lasting_error).toFixed(2)} points a week of lasting misjudgement, which does not. A swap involves two players, so its error is about ${f1(st.lasting_error * Math.SQRT2)} points for every week it changes your XI. That makes the bar about <b>+${f1(se.bar_one_week)}</b> for a one-week pickup and <b>+${f1(se.bar_full_season)}</b> for a whole-season swap of one regular starter for another. A player clearly below free-agent level costs nothing to let go, so a swap for him only has to clear one week (+${f1(se.bar_one_week)}).</li>
       <li><b>Play the table.</b> Every team's GW38 total is projected the same way. Your chance of winning comes from the gap and how much scores swing. A player you drop goes on waivers, where the bottom of the table picks first. A player you claim is one a rival doesn't get. Both shift rivals' totals, so both count. Moves are ranked by how much they raise your chance of winning.</li>
-      <li><b>Flexible where it's cheap, fixed where it's costly.</b> This is not a fixed horizon. Short-term pickups go only into stream slots. Core players and stashes are judged on the whole season.</li>
-    </ol><p class="muted" style="font-size:13px">The settings above (fade ${Math.round(st.fade_per_gw * 100)}% a week, bars +${st.min_gain} and +${st.stream_gain}, core above +${st.core_min}) are judgement calls in config.json, not yet tested by replaying past seasons.</p></div>`;
+      <li><b>Flexible where it's cheap, fixed where it's costly.</b> This is not a fixed horizon. The bar grows with the number of weeks a swap touches. A small edge over many weeks is inside the model's error, so it is not a reason to drop an established starter.</li>
+    </ol><p class="muted" style="font-size:13px">The error behind the bar is measured by replaying this season and is refreshed when the backtest runs. The fade (${Math.round(st.fade_per_gw * 100)}% a week), the replacement band and the confidence level (${f1(st.confidence_z)} × the error) are judgement calls in config.json.</p></div>`;
   return decide + `<div class="grid2"><div class="card"><h3>Expected points</h3><ul class="plain">
       <li>Minutes: chance of starting and expected minutes from the last six matches, weighted to recent games, then cut by injury news, suspensions and loan rules. Start chances drop ${Math.round((1 - R.model_params.euro_rotation) * 100)}% when a European match is within 3 days, and become less certain for 3 gameweeks after a manager change.</li>
       <li>Team goals: from published match odds when available (70%), otherwise from season xG and goals for and against, with home advantage.</li>
