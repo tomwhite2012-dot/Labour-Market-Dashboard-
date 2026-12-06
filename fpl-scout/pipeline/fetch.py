@@ -2,7 +2,8 @@
 
 Sources (all free, no keys, no scraping of bookmaker sites):
   - FPL Draft API (draft.premierleague.com/api): players, league, ownership, live GW stats
-  - FPL classic API (fantasy.premierleague.com/api): set-piece order, scout risks, fixtures
+  - FPL classic API (fantasy.premierleague.com/api): set-piece order, scout risks, fixtures, and each
+    player's totals for the last two Premier League seasons (element-summary history_past)
   - football-data.co.uk fixtures.csv: published average match odds (1X2, over/under 2.5)
   - Understat: optional, used only if the site is up
 """
@@ -12,6 +13,7 @@ import json
 import os
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
@@ -46,6 +48,49 @@ def get_json(url, name, use_cache=False):
     return data
 
 
+PAST_SEASONS = ("2024/25", "2025/26")
+PAST_FILE = os.path.join(ROOT, "data", "past_seasons.json")
+PAST_FIELDS = ("total_points", "minutes", "starts", "goals_scored", "assists", "clean_sheets", "goals_conceded",
+               "bonus", "saves", "yellow_cards", "defensive_contribution", "expected_goals", "expected_assists",
+               "expected_goals_conceded")
+
+
+def fetch_past_seasons(classic_boot, refresh=False):
+    """Each player's Premier League totals for PAST_SEASONS, keyed by player code (stable across seasons).
+    Past seasons never change, so they are kept in data/past_seasons.json (committed) and only players
+    missing from it are fetched: new signings and players promoted from the academy."""
+    try:
+        with open(PAST_FILE) as f:
+            store = json.load(f)
+    except (OSError, ValueError):
+        store = {}
+    if store.get("seasons") != list(PAST_SEASONS):
+        store = {"seasons": list(PAST_SEASONS), "players": {}}
+    have = store["players"]
+    todo = [e for e in classic_boot["elements"] if refresh or str(e["code"]) not in have]
+
+    def one(e):
+        try:
+            d = json.loads(_get(f"{CLASSIC}/element-summary/{e['id']}/"))
+        except RuntimeError:
+            return e, None
+        rows = []
+        for h in d.get("history_past", []):
+            if h.get("season_name") in PAST_SEASONS:
+                rows.append({"season": h["season_name"], **{k: float(h.get(k) or 0) for k in PAST_FIELDS}})
+        return e, rows
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for e, rows in pool.map(one, todo):
+                if rows is not None:      # a failed fetch is retried next run
+                    have[str(e["code"])] = rows
+        os.makedirs(os.path.dirname(PAST_FILE), exist_ok=True)
+        with open(PAST_FILE, "w") as f:
+            json.dump(store, f, separators=(",", ":"), sort_keys=True)
+    return {int(k): v for k, v in have.items()}
+
+
 def fetch_all(entry_id, league_id, use_cache=False):
     d = {}
     d["game"] = get_json(f"{DRAFT}/game", "game.json", use_cache)
@@ -57,6 +102,7 @@ def fetch_all(entry_id, league_id, use_cache=False):
     d["trades"] = get_json(f"{DRAFT}/draft/league/{league_id}/trades", "trades.json", use_cache)
     d["classic_boot"] = get_json(f"{CLASSIC}/bootstrap-static/", "classic_boot.json", use_cache)
     d["fixtures"] = get_json(f"{CLASSIC}/fixtures/", "fixtures.json", use_cache)
+    d["past"] = fetch_past_seasons(d["classic_boot"])
 
     current = d["game"]["current_event"] or 0
     finished = d["game"]["current_event_finished"]

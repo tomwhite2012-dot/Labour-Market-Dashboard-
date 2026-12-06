@@ -42,6 +42,14 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
    now is valued on the role he had when fit, eased back in (half a start chance in his first week back, 85% in
    his second). A recent change of role fades towards his usual role the further ahead the gameweek
    (`model_params.role_memory`).
+   **Track record.** Each player's last two Premier League seasons (2024/25 and 2025/26, from the official FPL
+   site, kept in `data/past_seasons.json`) count alongside this season. In his per-90 rates (xG, xA, bonus,
+   cards, saves) a minute of last season counts as 0.3 of a minute of this season, and the season before half
+   that (`model_params.history_weight`, `history_decay`). Defensive contributions per 90 are turned into a
+   chance of reaching the threshold with a fit on this season's games. His past start share counts as 4 games
+   in his role when fit (`history_role_games`). Chosen by replaying GW3-14: projections of each player's total
+   from cutoffs GW3, 5, 8 and 11 improved 1.5-2%, and heavier weights did worse, because players change clubs
+   and roles. Each claim on the page shows both players' track records.
 2. **Free agents set the floor.** In Draft any slot can be refilled from waivers at no cost. So a player is only
    worth what he adds over a free agent you could realistically get: the average of the free agents ranked
    3rd to 7th on season points at his position (`season.replacement_rank`).
@@ -56,7 +64,7 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
 6. **Gains are shrunk 20%** (`decision.gain_shrink`): replays showed a predicted 6.4-point gap came out at 4.9.
 7. **Only swap when the scout is confident.** A swap must add more than the model's own error over the weeks it
    changes your XI. `backtest.py` replays this season and splits how far projections miss into week-to-week luck
-   (2.7 points a week, which evens out) and a lasting misjudgement of the player (1.15 points a week, which
+   (2.7 points a week, which evens out) and a lasting misjudgement of the player (about 1.15 points a week, which
    does not: `season_error` in `history/backtest.json`, fallback `season.lasting_error`). A swap involves two
    players, so its error is about 1.6 points (sqrt 2 x 1.15) for every week it changes the XI, times
    `season.confidence_z` (1). The bar is about **+1.6** for a one-week pickup and **+28** for a whole-season

@@ -4,137 +4,137 @@
   4,
   14
  ],
- "mae": 1.684,
- "bias": -0.107,
- "corr": 0.421,
+ "mae": 1.689,
+ "bias": -0.088,
+ "corr": 0.424,
  "mae_ppg": 1.815,
  "mae_last5": 1.777,
  "corr_ppg": 0.366,
  "mins_mae": 20.0,
- "top30_actual": 4.48,
+ "top30_actual": 4.51,
  "top30_naive": 3.86,
  "per_gw": [
   {
    "gw": 4,
-   "mae": 1.954,
-   "top30_actual": 5.63,
+   "mae": 1.965,
+   "top30_actual": 5.07,
    "top30_naive": 5.03
   },
   {
    "gw": 5,
-   "mae": 1.801,
-   "top30_actual": 4.43,
+   "mae": 1.806,
+   "top30_actual": 4.53,
    "top30_naive": 3.83
   },
   {
    "gw": 6,
-   "mae": 1.772,
-   "top30_actual": 3.3,
+   "mae": 1.773,
+   "top30_actual": 3.5,
    "top30_naive": 4.2
   },
   {
    "gw": 7,
-   "mae": 1.691,
-   "top30_actual": 4.33,
+   "mae": 1.694,
+   "top30_actual": 4.3,
    "top30_naive": 3.67
   },
   {
    "gw": 8,
-   "mae": 1.757,
-   "top30_actual": 4.0,
+   "mae": 1.767,
+   "top30_actual": 3.83,
    "top30_naive": 2.63
   },
   {
    "gw": 9,
-   "mae": 1.523,
-   "top30_actual": 5.03,
+   "mae": 1.526,
+   "top30_actual": 5.43,
    "top30_naive": 4.03
   },
   {
    "gw": 10,
-   "mae": 1.583,
-   "top30_actual": 6.37,
+   "mae": 1.596,
+   "top30_actual": 6.47,
    "top30_naive": 5.27
   },
   {
    "gw": 11,
-   "mae": 1.725,
-   "top30_actual": 4.17,
+   "mae": 1.729,
+   "top30_actual": 4.27,
    "top30_naive": 2.97
   },
   {
    "gw": 12,
-   "mae": 1.614,
-   "top30_actual": 4.5,
+   "mae": 1.618,
+   "top30_actual": 4.53,
    "top30_naive": 3.5
   },
   {
    "gw": 13,
-   "mae": 1.524,
-   "top30_actual": 3.83,
+   "mae": 1.526,
+   "top30_actual": 3.87,
    "top30_naive": 3.43
   },
   {
    "gw": 14,
-   "mae": 1.649,
-   "top30_actual": 3.67,
+   "mae": 1.645,
+   "top30_actual": 3.8,
    "top30_naive": 3.87
   }
  ],
  "by_pos": {
   "GKP": {
    "mae": 1.979,
-   "bias": -0.235
+   "bias": -0.255
   },
   "DEF": {
-   "mae": 1.826,
+   "mae": 1.829,
    "bias": -0.017
   },
   "MID": {
-   "mae": 1.541,
-   "bias": -0.113
+   "mae": 1.546,
+   "bias": -0.085
   },
   "FWD": {
-   "mae": 1.701,
-   "bias": -0.289
+   "mae": 1.714,
+   "bias": -0.235
   }
  },
  "calibration": [
   {
    "band": "0-1",
-   "n": 1547,
-   "pred": 0.43,
-   "actual": 0.68
+   "n": 1526,
+   "pred": 0.42,
+   "actual": 0.67
   },
   {
    "band": "1-2",
-   "n": 1016,
-   "pred": 1.46,
+   "n": 1024,
+   "pred": 1.47,
    "actual": 1.74
   },
   {
    "band": "2-3",
-   "n": 997,
+   "n": 983,
    "pred": 2.51,
-   "actual": 2.46
+   "actual": 2.44
   },
   {
    "band": "3-4",
-   "n": 966,
-   "pred": 3.43,
-   "actual": 3.35
+   "n": 982,
+   "pred": 3.44,
+   "actual": 3.28
   },
   {
    "band": "4-5",
-   "n": 285,
-   "pred": 4.36,
-   "actual": 4.34
+   "n": 292,
+   "pred": 4.37,
+   "actual": 4.48
   },
   {
    "band": "5-+",
-   "n": 39,
-   "pred": 5.23,
-   "actual": 4.85
+   "n": 43,
+   "pred": 5.33,
+   "actual": 4.6
   }
  ],
  "params": {
@@ -153,11 +153,14 @@
    0.5,
    0.85
   ],
+  "history_weight": 0.3,
+  "history_decay": 0.5,
+  "history_role_games": 4.0,
   "points_blend_k": 0
  },
  "season_error": {
-  "lasting_per_gw": 1.15,
-  "luck_per_gw": 2.7,
+  "lasting_per_gw": 1.14,
+  "luck_per_gw": 2.69,
   "cutoffs": [
    5,
    14
@@ -166,37 +169,37 @@
    {
     "weeks": 1,
     "n": 2701,
-    "player": 2.93,
+    "player": 2.92,
     "swap": 4.28
    },
    {
     "weeks": 2,
     "n": 2379,
-    "player": 2.25,
-    "swap": 3.27
+    "player": 2.23,
+    "swap": 3.25
    },
    {
     "weeks": 3,
     "n": 2064,
-    "player": 1.94,
-    "swap": 2.86
+    "player": 1.93,
+    "swap": 2.84
    },
    {
     "weeks": 4,
     "n": 1763,
-    "player": 1.77,
-    "swap": 2.59
+    "player": 1.76,
+    "swap": 2.58
    },
    {
     "weeks": 6,
     "n": 1191,
-    "player": 1.6,
+    "player": 1.59,
     "swap": 2.38
    },
    {
     "weeks": 8,
     "n": 669,
-    "player": 1.48,
+    "player": 1.47,
     "swap": 2.16
    }
   ]

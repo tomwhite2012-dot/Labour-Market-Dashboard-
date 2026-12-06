@@ -85,6 +85,12 @@ Write `intel/gw<N>/<CLUB>.json` using the schema in `README.md`.
   - `gameweeks`: optional, limits the effect to those gameweeks. Decisions now look to GW38, so for a
     long absence or a lasting change of role list every gameweek it covers (for example "out until the New
     Year" means listing each gameweek until then). A claim without `gameweeks` only counts for the next three.
+  - **Return dates matter most for injured players in the squad.** When FPL's news says "Unknown return date",
+    the model eases the player back over about eight weeks, which can understate a player who is nearly fit
+    by 10 to 15 season points. If reliable reports give a return (back in training, a manager's timeline), add
+    `avail` 0 for the gameweeks he will miss and an `avail` 1 claim listing every gameweek from his expected
+    return to GW38. Example: João Pedro on 6 Dec 2026: back by GW16 puts him about 24 season points ahead of
+    Isidor; the eight-week ease-in puts him about 10 ahead.
 
   You don't need to weigh claims yourself. The code does it:
   - The newest confirmed claim wins.

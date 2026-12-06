@@ -70,14 +70,14 @@ def season_move(m, P, roles, shrink):
 
 def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
     """The best place in your squad for free agent `cand` on season points, or the swap for `out`.
-    "Best" is the biggest margin over the bar, so a pick is shown against the slot it suits most."""
+    "Best" is the gain as the biggest share of its bar, so a pick is shown against the slot it suits most."""
     base = se.xi(squad_ids)
     best = None
     for o in squad_ids:
         if (out is not None and o != out) or (out is None and o in locked) or se.pos[o] != cand["pos"]:
             continue
         t = se.test(squad_ids, o, cand["id"], roles[o]["role"], base)
-        if best is None or t["gain"] - t["bar"] > best[0]["gain"] - best[0]["bar"]:
+        if best is None or t["gain"] / max(t["bar"], 0.1) > best[0]["gain"] / max(best[0]["bar"], 0.1):
             best = (t, o)
     if not best:
         return None
@@ -285,14 +285,14 @@ def main():
     attackers = [p for p in pool if p["pos"] in ("MID", "FWD") and p["p_start_next"] >= 0.5]
     short_c = max(attackers, key=lambda x: x["ceiling"], default=None)
     short = season_pick(se, short_c, squad_ids, roles, P, locked) if short_c else None
-    # best season-long free agent: the one closest to clearing the bar for a place in your squad
+    # best season-long free agent: the gain that comes closest to its bar (as a share of it)
     medium = None
     for pos in ("GKP", "DEF", "MID", "FWD"):
         top = sorted((p for p in pool if p["pos"] == pos and p["id"] in se.eff and p["status"] != "u"
                       and (not short_c or p["id"] != short_c["id"])), key=lambda x: -se.free_value(x["id"]))[:8]
         for c in top:
             pick = season_pick(se, c, squad_ids, roles, P, locked)
-            if pick and (medium is None or pick["gain"] - pick["bar"] > medium["gain"] - medium["bar"]):
+            if pick and pick["gain"] > 0 and (medium is None or pick["gain"] / max(pick["bar"], 0.1) > medium["gain"] / max(medium["bar"], 0.1)):
                 medium = pick
     for pick in (short, medium):
         if pick:
@@ -390,6 +390,9 @@ def main():
         P[pid]["range"] = model.simulate(pid, model.fixture_components(pid), n=2000)
         P[pid]["season_xp"] = round(float(se.raw[pid].sum()), 1) if pid in se.raw else None
         P[pid]["survival"] = survival.get(pid, {}).get("p")
+        P[pid]["past"] = [{"season": r["season"], "pts": int(r["total_points"]), "starts": int(r["starts"]),
+                           "mins": int(r["minutes"]), "g": int(r["goals_scored"]), "a": int(r["assists"])}
+                          for r in model.hist_seasons.get(pid, [])]
 
     ev = model.events.get(next_gw, {})
     report = {

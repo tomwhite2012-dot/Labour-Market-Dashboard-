@@ -465,7 +465,7 @@ function playerTable(ids, opts = {}) {
       ${opts.owner !== false ? `<td>${ownerPill(p)}</td>` : ""}
       ${fx}
       <td class="r"><b>${f1(p.xp_total)}</b><span class="xpbar" style="width:${Math.round(40 * p.xp_total / maxXp)}px"></span>${p.range ? `<div class="range" title="80% of simulated outcomes fall in this range">${p.range[0]}–${p.range[2]}</div>` : ""}</td>
-      <td class="r" title="Expected points in every remaining gameweek to GW38: the basis for every decision">${p.season_xp == null ? "–" : `<b>${f1(p.season_xp)}</b>`}</td>
+      <td class="r" title="Expected points in every remaining gameweek to GW38: the basis for every decision. Track record: ${esc(pastText(p))}">${p.season_xp == null ? "–" : `<b>${f1(p.season_xp)}</b>`}</td>
       <td class="r" title="FPL's own expected points for next gameweek: an independent second opinion">${p.fpl_ep == null ? "–" : f1(p.fpl_ep)}</td>
       <td class="r">${pct(p.p_start_next)}</td>
       <td class="r">${Math.round(p.gws[0] ? p.gws[0].e_mins : 0)}</td>
@@ -613,6 +613,14 @@ function openChief() {
 }
 
 /* ---------- chief report ---------- */
+function pastText(p) {
+  if (!p.past || !p.past.length) return "no Premier League minutes in the last two seasons";
+  return p.past.slice().reverse().map(r => `${r.season} ${r.pts} pts, ${r.starts} starts, ${r.g} G ${r.a} A`).join("; ");
+}
+function pastLine(o, i) {
+  if (!o.past && !i.past) return "";
+  return `<div class="kv"><span title="Season totals from the official FPL site. They count towards each player's per-90 rates and his role when fit, alongside this season.">Track record: <b>${esc(o.name)}</b> ${esc(pastText(o))} · <b>${esc(i.name)}</b> ${esc(pastText(i))}</span></div>`;
+}
 function moveCard(m, title, note) {
   const i = pl(m.in), o = pl(m.out); if (!i || !o) return "";
   const neg = m.gain < 0 ? " neg" : "";
@@ -626,6 +634,7 @@ function moveCard(m, title, note) {
       <span>Start <b>${pct(i.p_start_next)}</b></span><span>G/A chance <b>${pct(i.p_return_next)}</b></span><span>Set pieces ${setPieceChips(i)}</span></div>
     ${m.p_win_after != null ? `<div class="kv"><span>Your chance of winning the league <b>${pct1(m.p_win_before)} → ${pct1(m.p_win_after)}</b></span>${m.rivals && m.rivals.length ? `<span title="Expected change in rivals' points to GW38: who picks up the player you drop, and who misses out on the player you claim">Rivals: ${m.rivals.map(r => `${esc(r.team)} <b>${r.points > 0 ? "+" : ""}${f1(r.points)}</b>`).join(", ")}</span>` : ""}</div>` : ""}
     <div class="kv">${fplBadge(m.fpl)}${m.bar_reason ? `<span>${esc(m.bar_reason)}.</span>` : ""}</div>
+    ${pastLine(o, i)}
     ${m.meets_threshold === false ? `<div class="kv"><span class="pill plain">Below its +${m.bar} season bar: watch, don't claim</span></div>` : ""}
     ${m.p_land != null ? `<div class="kv"><span class="pill ${m.p_land >= 0.6 ? "good" : m.p_land >= 0.35 ? "warn" : "bad"}">${pct(m.p_land)} chance he reaches you</span>${m.threats && m.threats.length ? `<span>Likely rivals: <b>${m.threats.map(esc).join(", ")}</b></span>` : ""}</div>` : (m.threats && m.threats.length ? `<div class="kv"><span>Rivals ahead who may want him: <b>${m.threats.map(esc).join(", ")}</b></span></div>` : "")}
     ${m.backups && m.backups.length ? `<div class="kv"><span>If taken first: ${m.backups.map(b => `<b>${esc(pl(b.id).name)}</b> (+${f1(b.gain)}${b.p_land != null ? `, ${pct(b.p_land)} as backup` : ""})`).join(", ")}</span></div>` : ""}
@@ -759,7 +768,7 @@ function trackRecord() {
 function method() {
   const se = R.chief.season, st = se.settings;
   const decide = `<div class="card" style="margin-bottom:14px"><h3>How the scout decides: win the league at GW38</h3><ol class="plain">
-      <li><b>Every remaining gameweek counts.</b> Each player is projected fixture by fixture to GW38 (${se.gws.length} gameweeks). A player who is out now is valued on the role he had when fit, eased back in (half a start chance in his first week back). A recent change of role fades towards his usual role the further ahead you look.</li>
+      <li><b>Every remaining gameweek counts.</b> Each player is projected fixture by fixture to GW38 (${se.gws.length} gameweeks). His per-90 rates (xG, xA, bonus, defensive contributions) and his role when fit use this season and his last two Premier League seasons. A minute of last season counts as ${f1(R.model_params.history_weight)} of a minute this season, and the season before half that. His past start share counts as ${R.model_params.history_role_games} games of this season, so this season takes over as it builds up. Heavier weights were tested on the replay and did worse, because players change clubs and roles. A player who is out now is valued on the role he had when fit, eased back in (half a start chance in his first week back). A recent change of role fades towards his usual role the further ahead you look.</li>
       <li><b>Free agents set the floor.</b> In Draft any slot can be refilled from waivers at no cost, so a player is only worth what he adds over a free agent you could realistically get: the average of the free agents ranked ${st.replacement_rank}th to ${st.replacement_rank + 4}th on season points at his position (now: GK ${se.replacement.GKP.per_gw}, DEF ${se.replacement.DEF.per_gw}, MID ${se.replacement.MID.per_gw}, FWD ${se.replacement.FWD.per_gw} points a week).</li>
       <li><b>The future is less certain.</b> Each gameweek ahead, ${Math.round(st.fade_per_gw * 100)}% more of every projection is replaced by free-agent level: injuries, transfers and lost places happen, and you would then refill the slot. An edge in GW30 counts for less than an edge now.</li>
       <li><b>A swap is weighed against keeping the player.</b> Both players' seasons are counted to GW38. So an injured player is held through the injury when what he adds afterwards outweighs the blank weeks, and a short-term pickup has to pay for the weeks after it too.</li>

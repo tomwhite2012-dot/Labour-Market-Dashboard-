@@ -24,7 +24,10 @@
     "recent_team_weight": 0.3,
     "euro_rotation": 0.88,
     "new_manager_blend": 0.25,
-    "cs_scale": 1.0
+    "cs_scale": 1.0,
+    "history_weight": 0.3,
+    "history_decay": 0.5,
+    "history_role_games": 4.0
   },
   "european_matches": [
     {
@@ -108,5 +111,6 @@
     0.6,
     0.5
   ],
-  "final_claims_note": "GW14 after waivers (4 Dec, 19:40): Stach landed for Willock. Free agency is first come, first served until Saturday's 11:00 deadline. The only free-agent move that clears the bar is Ampadu for Stach, and it depends on whether Stach is back in the Leeds XI: previews are split (Sports Mole and MOT Leeds News have him starting, Last Word On Sports doesn't) and Farke hasn't said. Stach needs to start about 90% of games from here to match Ampadu. If Ampadu goes, Mainoo or Anderson are the fallbacks. Nothing else clears its bar: Isidor (the only decent free forward) is +1.4 to +1.8 against a 2.5 bar, and Burn (NEW) only beats your locked defenders. Thomas-Asante was taken as a free agent after waivers."
+  "final_claims_note": "GW14 after waivers (4 Dec, 19:40): Stach landed for Willock. Free agency is first come, first served until Saturday's 11:00 deadline. The only free-agent move that clears the bar is Ampadu for Stach, and it depends on whether Stach is back in the Leeds XI: previews are split (Sports Mole and MOT Leeds News have him starting, Last Word On Sports doesn't) and Farke hasn't said. Stach needs to start about 90% of games from here to match Ampadu. If Ampadu goes, Mainoo or Anderson are the fallbacks. Nothing else clears its bar: Isidor (the only decent free forward) is +1.4 to +1.8 against a 2.5 bar, and Burn (NEW) only beats your locked defenders. Thomas-Asante was taken as a free agent after waivers.",
+  "model_params_note": "history_weight 0.3 / history_decay 0.5 / history_role_games 4 chosen 6 Dec 2026 by replaying GW3-14: projections of each player's total from cutoffs GW3, 5, 8 and 11 improved 1.5-2% (MAE) with these, and got slightly worse with heavier weights (0.8, 1.5, 3)."
 }

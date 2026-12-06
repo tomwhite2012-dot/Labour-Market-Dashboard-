@@ -25,6 +25,10 @@ POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
 # per-90 priors used to regress small samples (xG, xA)
 PRIOR90 = {1: (0.0, 0.01), 2: (0.04, 0.05), 3: (0.12, 0.12), 4: (0.30, 0.08)}
 DC_PRIOR = {1: 0.0, 2: 0.30, 3: 0.15, 4: 0.05}
+# chance of reaching the defensive-contribution threshold in a 60+ minute game, from a player's
+# defensive contributions per 90 relative to that threshold: logistic fit on this season's games
+# (DEF a=-5.61 b=5.71; MID a=-7.10 b=6.90; FWD too few cases, so MID's, as the threshold is the same)
+DC_HIT_LOGIT = {2: (-5.61, 5.71), 3: (-7.10, 6.90), 4: (-7.10, 6.90)}
 PEN_XG_PER_MATCH = 0.08   # league-average penalty xG per team per match
 
 DEFAULT_PARAMS = {
@@ -40,6 +44,11 @@ DEFAULT_PARAMS = {
     "role_memory": 0.85,        # per gameweek ahead, how much of the last-6-match role carries over
                                 # (the rest is the player's season role in games he was fit for)
     "return_ease_in": [0.5, 0.85],  # start chance in the 1st and 2nd gameweek back from a dated injury
+    "history_weight": 0.0,      # minutes of this season one minute of last season counts as, in each
+                                # player's per-90 rates and defensive contributions (0 = ignore history)
+    "history_decay": 0.5,       # the season before last counts this much of last season
+    "history_role_games": 0.0,  # games' worth of weight the past seasons' start share gets in the
+                                # player's role when fit (season view)
     "points_blend_k": 0,        # 0 = off. Otherwise expected points per start are pulled towards the
                                 # player's real points per start, as if the model had this many starts.
                                 # Off because replaying GW5-14 showed it makes forecasts worse: players
@@ -138,6 +147,7 @@ class Model:
                         if m["club"] in self.team_by_short}
         self._team_history()
         self._season_totals()
+        self._history()
         self._strengths()
         self._fixture_lambdas()
 
@@ -194,6 +204,32 @@ class Model:
                  "xg": sum(fnum(gws.get(g, {}).get("expected_goals")) for g in last),
                  "xa": sum(fnum(gws.get(g, {}).get("expected_assists")) for g in last)}
             self.recent[pid] = r
+
+    def _history(self):
+        """Each player's last two Premier League seasons (data["past"], from fetch.py) as evidence that
+        sits alongside this season's. In per-90 rates a minute of last season counts as history_weight
+        minutes of this season, and the season before as history_decay of that, so this season's own
+        numbers take over as they build up. The start share feeds the role he has when fit."""
+        past = self.d.get("past") or {}
+        lam, dec = self.P["history_weight"], self.P["history_decay"]
+        seasons = sorted({row["season"] for rows in past.values() for row in rows})
+        latest = seasons[-1] if seasons else None
+        self.hist, self.hist_role, self.hist_seasons = {}, {}, {}
+        for pid, el in self.elements.items():
+            rows = past.get(el["code"]) or []
+            h = defaultdict(float)
+            starts = subs = games = 0.0
+            for row in rows:
+                w = 1.0 if row["season"] == latest else dec
+                for k in ("minutes", "starts", "goals_scored", "assists", "bonus", "yellow_cards", "saves",
+                          "defensive_contribution", "expected_goals", "expected_assists"):
+                    h[k] += lam * w * row[k]
+                starts += w * row["starts"]
+                subs += w * max(0.0, row["minutes"] - 82 * row["starts"]) / 22   # rough count of sub appearances
+                games += w * 38
+            self.hist[pid] = h
+            self.hist_role[pid] = (starts / games, min(subs, games - starts) / games) if games else None
+            self.hist_seasons[pid] = rows
 
     def _strengths(self):
         P = self.P
@@ -425,6 +461,11 @@ class Model:
         starts = sum(wi for wi, s in zip(w, st) if s.get("starts", 0) >= 1)
         subs = sum(wi for wi, s in zip(w, st) if s.get("starts", 0) == 0 and s.get("minutes", 0) > 0)
         n = sum(w)
+        k, hr = self.P["history_role_games"], self.hist_role.get(pid)
+        if k and hr:      # past seasons' start share, as k more games of evidence
+            starts += k * hr[0]
+            subs += k * hr[1]
+            n += k
         return {"p_start": (starts + 0.5) / (n + 1), "p_sub": (subs + 0.25) / (n + 1), "games": len(gws)}
 
     def season_path(self, pid):
@@ -437,11 +478,12 @@ class Model:
     def rates(self, pid, el):
         pos = el["element_type"]
         t, rc = self.tot[pid], self.recent[pid]
+        h = self.hist[pid]
         pm = self.P["prior_mins"]
         pxg, pxa = PRIOR90[pos]
-        denom = (t["minutes"] + pm) / 90
-        xg_s = (0.8 * t["xg"] + 0.2 * t["goals_scored"] + pxg * pm / 90) / denom
-        xa_s = (0.8 * t["xa"] + 0.2 * t["assists"] + pxa * pm / 90) / denom
+        denom = (t["minutes"] + h["minutes"] + pm) / 90
+        xg_s = (0.8 * (t["xg"] + h["expected_goals"]) + 0.2 * (t["goals_scored"] + h["goals_scored"]) + pxg * pm / 90) / denom
+        xa_s = (0.8 * (t["xa"] + h["expected_assists"]) + 0.2 * (t["assists"] + h["assists"]) + pxa * pm / 90) / denom
         rw = self.P["recent_weight"] if rc["minutes"] >= 180 else 0
         rden = (rc["minutes"] + pm) / 90
         xg_r = (rc["xg"] + pxg * pm / 90) / rden
@@ -449,9 +491,9 @@ class Model:
         r = {
             "xg90": (1 - rw) * xg_s + rw * xg_r,
             "xa90": (1 - rw) * xa_s + rw * xa_r,
-            "bonus90": (t["bonus"] + (0.3 if pos == 1 else 0.15) * pm / 90) / denom,
-            "yc90": (t["yellow_cards"] + 0.1 * pm / 90) / denom,
-            "saves90": (t["saves"] + 2.8 * pm / 90) / denom if pos == 1 else 0,
+            "bonus90": (t["bonus"] + h["bonus"] + (0.3 if pos == 1 else 0.15) * pm / 90) / denom,
+            "yc90": (t["yellow_cards"] + h["yellow_cards"] + 0.1 * pm / 90) / denom,
+            "saves90": (t["saves"] + h["saves"] + 2.8 * pm / 90) / denom if pos == 1 else 0,
         }
         thr = self.scoring.get(f"defensive_contribution_limit_{POS[pos]}", 0)
         hits = games = 0
@@ -460,7 +502,13 @@ class Model:
                 if st.get("minutes", 0) >= 60:
                     games += 1
                     hits += st.get("defensive_contribution", 0) >= thr
-        r["p_dc"] = (hits + DC_PRIOR[pos] * 3) / (games + 3) if thr else 0
+        h_games = h["starts"] if thr and h["minutes"] > 0 else 0.0    # past 60+ minute games, roughly
+        h_hits = 0.0
+        if h_games:
+            a, b = DC_HIT_LOGIT[pos]
+            dc90 = h["defensive_contribution"] / h["minutes"] * 90
+            h_hits = h_games / (1 + math.exp(-(a + b * dc90 / thr)))
+        r["p_dc"] = (hits + h_hits + DC_PRIOR[pos] * 3) / (games + h_games + 3) if thr else 0
         return r
 
     def fixture_components(self, pid, force_avail=False, gws=None, season=False):
