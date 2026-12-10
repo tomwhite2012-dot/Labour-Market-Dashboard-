@@ -1,6 +1,6 @@
 {
  "gw": 15,
- "generated": "2026-12-06T20:09+00:00",
+ "generated": "2026-12-10T07:47+00:00",
  "horizon": [
   15,
   16,
@@ -13,9 +13,9 @@
   "in": 481,
   "out": 335,
   "gain": 6.93,
-  "season_gain": 19.2,
+  "season_gain": 18.4,
   "gain_next": 1.49,
-  "gain_3gw": 3.78,
+  "gain_3gw": 3.3,
   "bar": 27.9,
   "weeks": 17.3,
   "out_role": "hold",
@@ -32,20 +32,54 @@
   "in": 542,
   "out": 335,
   "gain": 1.27,
-  "season_gain": 18.5,
+  "season_gain": 17.8,
   "gain_next": 0.0,
-  "gain_3gw": 0.65,
-  "bar": 26.3,
-  "weeks": 16.3,
+  "gain_3gw": 0.43,
+  "bar": 24.7,
+  "weeks": 15.3,
   "out_role": "hold",
-  "bar_reason": "Stach is level with the best free agents within the model's error. The swap changes your XI in about 16.3 gameweeks, so it must add more than the model's own error over those weeks: +26.3",
+  "bar_reason": "Stach is level with the best free agents within the model's error. The swap changes your XI in about 15.3 gameweeks, so it must add more than the model's own error over those weeks: +24.7",
   "fpl": "disagrees",
   "meets_threshold": false,
   "soft_lock": false,
   "gain_3gw_players": 1.27,
   "threats": []
  },
- "p_win_now": 0.012,
- "p_win_after": 0.012,
- "intel_effects": []
+ "p_win_now": 0.0163,
+ "p_win_after": 0.0163,
+ "intel_effects": [
+  {
+   "player_id": 367,
+   "effect": "start_prob",
+   "value": 0.3,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "britbrief.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 367,
+   "effect": "avail",
+   "value": 0.6,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "theleedspress.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "avail",
+   "value": 1.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "livescore.com"
+   ],
+   "ignored": 1
+  }
+ ]
 }

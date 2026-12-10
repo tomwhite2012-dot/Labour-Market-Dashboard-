@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_intel import best_claim_order, best_xi, drop_demand, rival_claims, rival_habits, simulate_waivers, watchlist  # noqa: E402
-from fetch import ROOT, fetch_all  # noqa: E402
+from fetch import ROOT, fetch_all, record_flags  # noqa: E402
 from intel import load_intel, score_sources  # noqa: E402
 from model import Model  # noqa: E402
 from season import League, Season, plan, season_trades  # noqa: E402
@@ -194,6 +194,8 @@ def main():
     data = fetch_all(cfg["entry_id"], cfg["league_id"], use_cache=use_cache)
     next_gw = data["game"]["next_event"]
     elements = {e["id"]: e for e in data["boot"]["elements"]}
+    if not use_cache:   # this gameweek's flags, for judging later which missed matches were absences
+        record_flags(next_gw, data["boot"]["elements"], datetime.now(timezone.utc).isoformat(timespec="minutes"))
     sources = score_sources(ROOT, Model(data, cfg))          # grade past scout claims first
     intel_claims, intel_effects, decisions = load_intel(ROOT, next_gw, cfg)
     model = Model(data, cfg, intel_effects)

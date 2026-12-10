@@ -91,6 +91,35 @@ def fetch_past_seasons(classic_boot, refresh=False):
     return {int(k): v for k, v in have.items()}
 
 
+FLAGS_FILE = os.path.join(ROOT, "history", "flags.json")
+FLAGGED = ("i", "d", "s", "n", "u")
+
+
+def load_flags():
+    """gameweek -> {player id: FPL flag} for players flagged injured, doubtful, suspended or unavailable
+    at the scout's last run before that gameweek's deadline (history/flags.json)."""
+    try:
+        with open(FLAGS_FILE) as f:
+            store = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {int(gw): {int(pid): st for pid, st in v["flags"].items()} for gw, v in store.get("gameweeks", {}).items()}
+
+
+def record_flags(gw, elements, when):
+    """Save this run's FPL flags as gameweek `gw`'s (each run before the deadline overwrites the last)."""
+    try:
+        with open(FLAGS_FILE) as f:
+            store = json.load(f)
+    except (OSError, ValueError):
+        store = {"gameweeks": {}}
+    store.setdefault("gameweeks", {})[str(gw)] = {
+        "as_of": when, "players_checked": len(elements),
+        "flags": {str(e["id"]): e["status"] for e in elements if e.get("status") in FLAGGED}}
+    with open(FLAGS_FILE, "w") as f:
+        json.dump(store, f, indent=1, sort_keys=True)
+
+
 def fetch_all(entry_id, league_id, use_cache=False):
     d = {}
     d["game"] = get_json(f"{DRAFT}/game", "game.json", use_cache)
@@ -103,6 +132,7 @@ def fetch_all(entry_id, league_id, use_cache=False):
     d["classic_boot"] = get_json(f"{CLASSIC}/bootstrap-static/", "classic_boot.json", use_cache)
     d["fixtures"] = get_json(f"{CLASSIC}/fixtures/", "fixtures.json", use_cache)
     d["past"] = fetch_past_seasons(d["classic_boot"])
+    d["flags"] = load_flags()
 
     current = d["game"]["current_event"] or 0
     finished = d["game"]["current_event_finished"]

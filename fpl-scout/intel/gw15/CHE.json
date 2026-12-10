@@ -1,0 +1,59 @@
+{
+ "club": "CHE",
+ "generated": "2026-12-10T09:30Z",
+ "summary": "João Pedro (thigh, out since October) is training but Sports Mole (9 Dec) lists him as a major doubt with only a slight chance for the trip to Man City. Alonso's timeline is 'City [or] Villa': the Aston Villa home game on 21 December (GW16) at the latest.",
+ "claims": [
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Major doubt (thigh), possible return 12 December v Man City: 'Pedro will be assessed ahead of the clash on Saturday, and there is a slight chance that he could return to the field for the first time since October.'",
+   "source_name": "Sports Mole, Chelsea injury list vs Man City",
+   "source_url": "https://www.sportsmole.co.uk/football/chelsea/top-four-race/injuries-and-suspensions/pedro-lacroix-james-latest-chelsea-injury-suspension-list-vs-man-city_610823.html",
+   "date": "2026-12-09",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.2,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso on his return: 'Not many weeks. I tell you: City [or] Villa. That's precise, more or less.' If not fit for the Etihad, the visit of Aston Villa on Monday 21 December could stage his comeback. (Article undated; written the week before the City game.)",
+   "source_name": "The Independent via LiveScore, João Pedro in contention for Man City",
+   "source_url": "https://www.livescore.com/en/news/football/premier-league/joao-pedro-in-contention-to-return-from-injury-for-chelseas-trip-to-man-city-the-independent/",
+   "date": "2026-12-06",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 1.0,
+    "gameweeks": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   }
+  }
+ ]
+}

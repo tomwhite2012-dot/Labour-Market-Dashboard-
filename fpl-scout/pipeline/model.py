@@ -145,6 +145,7 @@ class Model:
         self.fixtures_to = fixtures_to   # backtests of multi-week projections build fixtures this far
         self.new_mgr = {self.team_by_short[m["club"]]: m["since_gw"] for m in cfg.get("new_managers", [])
                         if m["club"] in self.team_by_short}
+        self.flags = data.get("flags") or {}     # gw -> {pid: FPL flag} before that gameweek (fetch.load_flags)
         self._team_history()
         self._season_totals()
         self._history()
@@ -388,8 +389,17 @@ class Model:
             return ret > datetime.now(timezone.utc) + timedelta(weeks=self.cfg.get("lock_release_if_out_gameweeks", 4))
         return False
 
-    def minutes_profile(self, pid, team):
-        gws = sorted(self.team_gws[team])[-6:]
+    def absent(self, pid, gw):
+        """He didn't play in gameweek `gw` while FPL had him flagged injured, doubtful, suspended or
+        unavailable before it: that match says nothing about his place in the side."""
+        return (self.flags.get(gw, {}).get(pid) is not None
+                and self.pstats[pid].get(gw, {}).get("minutes", 0) == 0)
+
+    def minutes_profile(self, pid, team, skip_absences=False):
+        gws = sorted(self.team_gws[team])
+        if skip_absences:
+            gws = [g for g in gws if not self.absent(pid, g)]
+        gws = gws[-6:]
         weights = [1, 1, 1.5, 1.5, 2, 2][-len(gws):] if gws else []
         sw = sum(weights) or 1
         start = sub = 0.0
@@ -447,12 +457,13 @@ class Model:
 
     def fit_profile(self, pid, team):
         """Start and sub-appearance rates in the team's matches since the player's first appearance,
-        leaving out the absence he is in now if he is flagged injured, doubtful or suspended."""
+        leaving out matches he missed while flagged (history/flags.json) and the absence he is in now if
+        he is flagged injured, doubtful or suspended."""
         gws = sorted(self.team_gws[team])
         played = [g for g in gws if self.pstats[pid].get(g, {}).get("minutes", 0) > 0]
         if not played:
             return None
-        gws = [g for g in gws if g >= played[0]]
+        gws = [g for g in gws if g >= played[0] and not self.absent(pid, g)]
         if self.elements[pid].get("status") in ("i", "d", "s", "n"):
             gws = [g for g in gws if g <= played[-1]]
         st = [self.pstats[pid].get(g, {}) for g in gws]
@@ -519,9 +530,12 @@ class Model:
         role fades towards the season role the further ahead the gameweek is."""
         el = self.elements[pid]
         pos, team = el["element_type"], el["team"]
-        prof = self.minutes_profile(pid, team)
+        prof = self.minutes_profile(pid, team, skip_absences=season)
         fit = self.fit_profile(pid, team) if season else None
         out_now = el.get("status") in ("i", "d", "s", "n")
+        team_last = max(self.team_gws[team]) if self.team_gws[team] else None
+        # fit again after missing the last match while flagged: eased back in like a dated return
+        returning = bool(season and fit and not out_now and team_last and self.absent(pid, team_last))
         ret = self.return_date(el) if season and out_now else None
         r = self.rates(pid, el)
         ce = self.classic_by_code.get(el["code"], {})
@@ -544,6 +558,9 @@ class Model:
                     w = self.P["role_memory"] ** k
                     p_start_raw = w * prof["p_start"] + (1 - w) * fit["p_start"]
                     p_sub_raw = w * prof["p_sub"] + (1 - w) * fit["p_sub"]
+                    ease = self.P["return_ease_in"]
+                    if returning and k < len(ease):
+                        p_start_raw *= ease[k]
             mult, pen = 1.0, 0.0
             for e in eff:
                 if e.get("gameweeks") and gw not in e["gameweeks"]:

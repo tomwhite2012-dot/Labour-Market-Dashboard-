@@ -1,0 +1,37 @@
+{
+ "club": "LIV",
+ "generated": "2026-12-10T09:30Z",
+ "summary": "Gakpo (calf, missed five games) trained on Tuesday 8 December and could be in contention for Porto and Leeds, but Iraola called it 'still early' and the Leeds Press (10 Dec) still lists him as a doubt. Liverpool played Porto on Wednesday, three days before Leeds. Mac Allister and Barcola are suspended for Leeds; Gravenberch is out.",
+ "claims": [
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Trained on Tuesday evening and could be back in contention to face Porto and Leeds. Iraola: 'Cody is going to train today with us. It's still early but we're going to see where he is.'",
+   "source_name": "Brit Brief, Liverpool injury news: Gakpo returns",
+   "source_url": "https://britbrief.co.uk/sports/football/liverpool-injury-news-gakpo-returns-gravenberch-out.html",
+   "date": "2026-12-08",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.3,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 367,
+   "player": "Gakpo",
+   "text": "Listed as a doubt (muscle injury) for Leeds: 'Cody Gakpo is closer to a return. He trained on Tuesday after a muscle injury.'",
+   "source_name": "The Leeds Press, Liverpool vs Leeds team news",
+   "source_url": "https://www.theleedspress.com/liverpool-vs-leeds-united-team-news-54913",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.6,
+    "gameweeks": [
+     15
+    ]
+   }
+  }
+ ]
+}

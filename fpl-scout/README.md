@@ -42,6 +42,12 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
    now is valued on the role he had when fit, eased back in (half a start chance in his first week back, 85% in
    his second). A recent change of role fades towards his usual role the further ahead the gameweek
    (`model_params.role_memory`).
+   **Missed matches while flagged don't count against a player's place.** `history/flags.json` keeps FPL's
+   injury/doubt/suspension flags for each gameweek as they stood at the scout's last run before its deadline
+   (seeded for GW11-14 from the scout's saved reports; every run records all players from GW15 on). A match he
+   missed while flagged is left out of his role, and a player back from one is eased in over two weeks like a
+   dated return. Added 10 Dec 2026, when Gakpo came off the injury list and his five missed games made him look
+   dropped (63 season points became 43). Blanks without a recorded flag still count as before.
    **Track record.** Each player's last two Premier League seasons (2024/25 and 2025/26, from the official FPL
    site, kept in `data/past_seasons.json`) count alongside this season. In his per-90 rates (xG, xA, bonus,
    cards, saves) a minute of last season counts as 0.3 of a minute of this season, and the season before half
