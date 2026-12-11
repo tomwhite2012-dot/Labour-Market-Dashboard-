@@ -98,8 +98,8 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
 10. **Claims are ordered** by simulating the waiver rounds (rounds continue until every claim has had its turn),
     with backups. Trades are 1-for-1 in the same position, must clear the same bar for you, must not cost the
     other side by the scout's numbers, and must raise your chance of winning.
-- **No locks** (since 6 Dec 2026). Names in `config.json` `locks` are never dropped; leave it empty unless the
-  manager asks for a lock again.
+- **Locks.** Names in `config.json` `locks` are never dropped. All locks were removed on 6 Dec 2026; since
+  11 Dec 2026 only Gakpo is locked, at the manager's order.
 - **Second opinion.** FPL's own expected points are shown beside ours, and each claim says whether FPL's model
   agrees for next week.
 - **Partly tested by replay.** The error behind the bar is measured. The fade, the replacement band and the

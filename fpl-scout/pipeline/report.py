@@ -293,16 +293,19 @@ def main():
     watch = watchlist(model, P, [p["id"] for p in pool], data["transactions"], entries, model.last_done,
                       cfg["entry_id"], exclude)
 
-    attackers = [p for p in pool if p["pos"] in ("MID", "FWD") and p["p_start_next"] >= 0.5]
+    claimed = {m["in"] for m in moves}
+    attackers = [p for p in pool if p["pos"] in ("MID", "FWD") and p["p_start_next"] >= 0.5 and p["id"] not in claimed]
     short_c = max(attackers, key=lambda x: x["ceiling"], default=None)
-    short = season_pick(se, short_c, squad_ids, roles, P, locked) if short_c else None
+    taken = set(locked) | {m["out"] for m in moves}   # players already going can't be the slot for a pick
+    short = season_pick(se, short_c, squad_ids, roles, P, taken) if short_c else None
     # best season-long free agent: the gain that comes closest to its bar (as a share of it)
     medium = None
     for pos in ("GKP", "DEF", "MID", "FWD"):
         top = sorted((p for p in pool if p["pos"] == pos and p["id"] in se.eff and p["status"] != "u"
-                      and (not short_c or p["id"] != short_c["id"])), key=lambda x: -se.free_value(x["id"]))[:8]
+                      and p["id"] not in claimed and (not short_c or p["id"] != short_c["id"])),
+                     key=lambda x: -se.free_value(x["id"]))[:8]
         for c in top:
-            pick = season_pick(se, c, squad_ids, roles, P, locked)
+            pick = season_pick(se, c, squad_ids, roles, P, taken)
             if pick and pick["gain"] > 0 and (medium is None or pick["gain"] / max(pick["bar"], 0.1) > medium["gain"] / max(medium["bar"], 0.1)):
                 medium = pick
     for pick in (short, medium):

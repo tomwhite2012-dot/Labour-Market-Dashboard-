@@ -2,8 +2,10 @@
   "entry_id": 60001,
   "league_id": 2083,
   "team_name": "Herring Berg",
-  "locks": [],
-  "locks_note": "Locks removed on 6 Dec 2026 (GW15) at the manager's order: far off the pace, no player is safe. Every squad player can be dropped when a swap clears its bar. Previously locked: Calafiori, Matheus N., Gakpo, Rice, Szoboszlai, João Pedro.",
+  "locks": [
+    "Gakpo"
+  ],
+  "locks_note": "Locks removed on 6 Dec 2026 (GW15) at the manager's order: far off the pace, no player is safe. Previously locked: Calafiori, Matheus N., Gakpo, Rice, Szoboszlai, João Pedro. 11 Dec 2026: Gakpo locked again at the manager's order. He starts for Liverpool when fit, has a high ceiling, and any rival would claim him.",
   "sell": [
     "Stach"
   ],

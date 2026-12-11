@@ -39,8 +39,10 @@ best swap the scout can find, with up to five backups. Empty `sell` once the pla
 
 ## Standing order: no locks
 
-Since 6 Dec 2026 the manager wants no player locked. Keep `locks` in `config.json` empty, and consider dropping
-anyone in the squad when the data supports it. Only add a lock again if the manager asks.
+Since 6 Dec 2026 the manager wants no player locked, with one exception: on 11 Dec 2026 the manager locked
+Gakpo again (he starts for Liverpool when fit, has a high ceiling, and any rival would claim him). Keep `locks`
+in `config.json` to `["Gakpo"]`, and consider dropping anyone else in the squad when the data supports it. Only
+add another lock if the manager asks.
 
 ## 1. Decide what to do
 
