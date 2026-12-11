@@ -1,0 +1,22 @@
+{
+ "club": "CRY",
+ "generated": "2026-12-11T10:30Z",
+ "summary": "Strand Larsen started and scored in the 2-2 at Jagiellonia (Europa League, Thu 10 Dec) in a side with eight changes from the league draw at Villa, then went off on 58 minutes after a 52nd-minute challenge, with Mateta on. Palace gave no diagnosis. Man United at home on Sunday 13 Dec, 19:00.",
+ "claims": [
+  {
+   "player_id": 222,
+   "player": "Strand Larsen",
+   "text": "Scored on 16 minutes, went down after a challenge from Romanczuk on 52, 'was able to continue initially, but with the snow still coming down hard, Frank introduced Jean-Philippe Mateta in his place' (58'). Started in a side with eight changes from the Villa draw, so he was a rotation pick, not a first-choice league starter. No diagnosis given.",
+   "source_name": "Crystal Palace FC, match report: Palace pick up a point in Poland",
+   "source_url": "https://www.cpfc.co.uk/news/match-reports/report-highlights-palace-jagiellonia-europa-league-december-2026/",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.8,
+    "gameweeks": [
+     15
+    ]
+   }
+  }
+ ]
+}

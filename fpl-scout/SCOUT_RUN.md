@@ -22,8 +22,20 @@ after the claims, each claim's season gain against its bar, its next-week gain, 
 dropped.
 
 A swap is only made when its gain beats the model's own measured error over the weeks it changes the XI. Never
-lower `season.confidence_z` or `season.lasting_error` to produce moves: a week with no swap that clears the bar
-is a HOLD. The manager rejected season-long swaps of established starters for small modelled edges.
+lower `season.lasting_error` (it is measured), and never lower `season.confidence_z` or `season.role_z` below
+what the manager has set, to produce moves: a week with no swap that clears the bar is a HOLD.
+
+## Standing order: play aggressively (11 Dec 2026)
+
+The manager is well behind and wants more risk for more upside, and shorter-term moves every week. So
+`season.confidence_z` is 0.5 (a swap must be about 69% sure to gain, not 84%), and every swap is also tested as a
+short-term claim kept `season.stream_weeks` (3) gameweeks, then refilled from free agents. `season.role_z` stays
+at 1: an established starter is never called a free drop because the swap bar was lowered, and the manager
+still rejects season-long swaps of established starters for small modelled edges. Each week, report the near
+misses (best swap per squad player, with its chance of gaining) so the manager can push one through.
+
+Players the manager has decided to move on go in `sell` in `config.json` (11 Dec 2026: Stach). Each gets the
+best swap the scout can find, with up to five backups. Empty `sell` once the player has gone.
 
 ## Standing order: no locks
 

@@ -1,0 +1,22 @@
+{
+ "club": "NEW",
+ "generated": "2026-12-11T10:30Z",
+ "summary": "Sports Mole predicts Horníček in goal at Ipswich (Sat 12 Dec); Dedic suspended, Livramento out, Wissa a doubt (illness), Jaouen (thigh) not expected to feature.",
+ "claims": [
+  {
+   "player_id": 566,
+   "player": "Horníček",
+   "text": "Named in goal in the predicted Newcastle XI ('Hornicek'); no injury news for him.",
+   "source_name": "Sports Mole, Ipswich vs Newcastle preview",
+   "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-newcastle-prediction-team-news-lineups_610880.html",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.9,
+    "gameweeks": [
+     15
+    ]
+   }
+  }
+ ]
+}

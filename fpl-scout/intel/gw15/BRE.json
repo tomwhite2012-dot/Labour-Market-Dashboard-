@@ -1,0 +1,37 @@
+{
+ "club": "BRE",
+ "generated": "2026-12-11T10:30Z",
+ "summary": "Sports Mole's predicted XI for Fulham away (Sat 12 Dec) has Ajer at centre-back alongside Van den Berg and Lewis-Potter giving width on the left. Collins, Hickey, Milambo and Wilson are out; Thiago is back from a ban.",
+ "claims": [
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Predicted to start: 'Sepp van den Berg and Kristoffer Ajer will shield Caoimhin Kelleher'.",
+   "source_name": "Sports Mole, predicted Brentford XI vs Fulham",
+   "source_url": "https://www.sportsmole.co.uk/football/brentford/west-london-derby/predicted-lineups/thiago-treading-tightrope-predicted-brentford-xi-vs-fulham_610912.html",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.9,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 86,
+   "player": "Lewis-Potter",
+   "text": "Predicted to start on the left: 'Michael Kayode and Keane Lewis-Potter provide the width.'",
+   "source_name": "Sports Mole, predicted Brentford XI vs Fulham",
+   "source_url": "https://www.sportsmole.co.uk/football/brentford/west-london-derby/predicted-lineups/thiago-treading-tightrope-predicted-brentford-xi-vs-fulham_610912.html",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.95,
+    "gameweeks": [
+     15
+    ]
+   }
+  }
+ ]
+}

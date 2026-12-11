@@ -1,27 +1,213 @@
 {
  "gw": 15,
- "generated": "2026-12-10T07:47+00:00",
+ "generated": "2026-12-11T10:20+00:00",
  "horizon": [
   15,
   16,
   17
  ],
- "verdict": "HOLD",
+ "verdict": "SWAP",
  "logic": "season",
- "moves": [],
+ "moves": [
+  {
+   "in": 481,
+   "out": 335,
+   "season_gain": 18.5,
+   "bar": 0.8,
+   "weeks": 17.3,
+   "kind": "sell",
+   "hold": null,
+   "out_role": "sell",
+   "p_win_before": 0.0161,
+   "p_win_after": 0.0262,
+   "gain_next": 1.58,
+   "gain_3gw": 3.39,
+   "gain_by_gw": [
+    1.58,
+    0.91,
+    0.91,
+    0.91,
+    0.77,
+    0.67,
+    0.93,
+    0.84,
+    0.78,
+    0.77,
+    0.6,
+    0.71,
+    0.73,
+    0.78,
+    0.85,
+    0.87,
+    0.53,
+    0.87,
+    0.62,
+    0.6,
+    0.65,
+    0.59,
+    0.6,
+    0.45
+   ],
+   "rivals": [
+    {
+     "team": "Nicky Halibutt",
+     "points": -8.3
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -6.2
+    },
+    {
+     "team": "Blue-Tang Agyemang",
+     "points": -5.3
+    },
+    {
+     "team": "Owlfish-Inge InLand",
+     "points": 1.8
+    },
+    {
+     "team": "Eddie McGoldfish",
+     "points": 1.1
+    }
+   ],
+   "backups": [
+    {
+     "id": 338,
+     "season_gain": 15.2,
+     "bar": 0.8,
+     "kind": "season",
+     "gain_next": 0.95,
+     "gain_3gw": 2.38,
+     "gain": 15.2,
+     "p_land": 0.1
+    },
+    {
+     "id": 239,
+     "season_gain": 13.0,
+     "bar": 0.8,
+     "kind": "season",
+     "gain_next": 0.88,
+     "gain_3gw": 2.21,
+     "gain": 13.0,
+     "p_land": 0.06
+    },
+    {
+     "id": 86,
+     "season_gain": 10.1,
+     "bar": 0.8,
+     "kind": "season",
+     "gain_next": 0.74,
+     "gain_3gw": 1.87,
+     "gain": 10.1,
+     "p_land": 0.03
+    },
+    {
+     "id": 567,
+     "season_gain": 8.9,
+     "bar": 0.8,
+     "kind": "season",
+     "gain_next": 0.69,
+     "gain_3gw": 1.44,
+     "gain": 8.9,
+     "p_land": 0.01
+    }
+   ],
+   "gain": 6.93,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "The manager has decided Stach goes, so keeping him isn't an option: the swap only has to beat one week of the model's error (+0.8)",
+   "gain_3gw_players": 6.93,
+   "p_land": 0.8,
+   "threats": [
+    "Owlfish-Inge InLand"
+   ]
+  },
+  {
+   "in": 542,
+   "out": 367,
+   "season_gain": 14.1,
+   "bar": 12.3,
+   "weeks": 15.3,
+   "kind": "season",
+   "hold": null,
+   "out_role": "hold",
+   "p_win_before": 0.0262,
+   "p_win_after": 0.0366,
+   "gain_next": 0.0,
+   "gain_3gw": 0.39,
+   "gain_by_gw": [
+    0.0,
+    0.0,
+    0.39,
+    1.27,
+    0.75,
+    0.88,
+    0.31,
+    1.03,
+    0.27,
+    1.04,
+    0.49,
+    0.83,
+    1.12,
+    1.02,
+    0.36,
+    0.24,
+    0.87,
+    0.49,
+    0.62,
+    0.53,
+    0.4,
+    0.39,
+    0.36,
+    0.47
+   ],
+   "rivals": [
+    {
+     "team": "Owlfish-Inge InLand",
+     "points": 9.8
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -7.6
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -5.9
+    },
+    {
+     "team": "Blue-Tang Agyemang",
+     "points": -4.3
+    },
+    {
+     "team": "Eddie McGoldfish",
+     "points": 2.4
+    }
+   ],
+   "backups": [],
+   "gain": 2.18,
+   "fpl": "neutral",
+   "soft_lock": false,
+   "bar_reason": "Gakpo is level with the best free agents within the model's error. The swap changes your XI in about 15.3 gameweeks, so it must add more than the model's own error over those weeks: +12.3",
+   "gain_3gw_players": 2.18,
+   "p_land": 1.0,
+   "threats": []
+  }
+ ],
  "short_term": {
   "in": 481,
   "out": 335,
   "gain": 6.93,
-  "season_gain": 18.4,
-  "gain_next": 1.49,
-  "gain_3gw": 3.3,
-  "bar": 27.9,
+  "season_gain": 18.5,
+  "gain_next": 1.58,
+  "gain_3gw": 3.39,
+  "bar": 0.8,
   "weeks": 17.3,
-  "out_role": "hold",
-  "bar_reason": "Stach is level with the best free agents within the model's error. The swap changes your XI in about 17.3 gameweeks, so it must add more than the model's own error over those weeks: +27.9",
+  "out_role": "sell",
+  "kind": "season",
+  "hold": null,
+  "bar_reason": "The manager has decided Stach goes, so keeping him isn't an option: the swap only has to beat one week of the model's error (+0.8)",
   "fpl": "agrees",
-  "meets_threshold": false,
+  "meets_threshold": true,
   "soft_lock": false,
   "gain_3gw_players": 6.93,
   "threats": [
@@ -35,18 +221,20 @@
   "season_gain": 17.8,
   "gain_next": 0.0,
   "gain_3gw": 0.43,
-  "bar": 24.7,
+  "bar": 0.8,
   "weeks": 15.3,
-  "out_role": "hold",
-  "bar_reason": "Stach is level with the best free agents within the model's error. The swap changes your XI in about 15.3 gameweeks, so it must add more than the model's own error over those weeks: +24.7",
+  "out_role": "sell",
+  "kind": "season",
+  "hold": null,
+  "bar_reason": "The manager has decided Stach goes, so keeping him isn't an option: the swap only has to beat one week of the model's error (+0.8)",
   "fpl": "disagrees",
-  "meets_threshold": false,
+  "meets_threshold": true,
   "soft_lock": false,
   "gain_3gw_players": 1.27,
   "threats": []
  },
- "p_win_now": 0.0163,
- "p_win_after": 0.0163,
+ "p_win_now": 0.0161,
+ "p_win_after": 0.0366,
  "intel_effects": [
   {
    "player_id": 367,
@@ -67,6 +255,61 @@
    "basis": "single rumour",
    "domains": [
     "theleedspress.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 87,
+   "effect": "start_prob",
+   "value": 0.9,
+   "weight": 0.31,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 86,
+   "effect": "start_prob",
+   "value": 0.95,
+   "weight": 0.31,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 566,
+   "effect": "start_prob",
+   "value": 0.9,
+   "weight": 0.31,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 591,
+   "effect": "start_prob",
+   "value": 0.85,
+   "weight": 0.31,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 222,
+   "effect": "avail",
+   "value": 0.8,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "cpfc.co.uk"
    ],
    "ignored": 0
   },

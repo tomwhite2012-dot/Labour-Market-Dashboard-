@@ -28,12 +28,18 @@ How the scout decides, in order:
 8. Each squad player gets a role from his season points above replacement against the model's
    error on him: core (clearly above free-agent level), stash (the same, but out now), hold (level
    with the best free agents, within the error) or drop (clearly below free-agent level from now on).
-   Letting a drop player go costs nothing, so a swap for him only has to beat one week of error.
+   "Clearly" is season.role_z errors (1 by default), kept apart from confidence_z. Letting a drop
+   player go costs nothing, so a swap for him only has to beat one week of error. The same goes for
+   a player the manager has decided to sell (config "sell"): he gets the best swap available.
 9. The league. Each team's expected final total = points so far + its season XI points. Week-to-week
    spread is measured from this season's scores. P(win) = the chance of finishing top.
 10. Rivals. A player you drop goes on waivers, where the bottom of the table picks first; a player
     you claim is one a rival doesn't get. Both shift rivals' expected totals, so both move P(win).
-11. Recommend a move when it clears its bar and raises P(win). Rank by the rise in P(win).
+11. Short-term claims. Every swap is also tested as a claim you keep season.stream_weeks gameweeks
+    and then refill from free agents. Its bar is two players' error for those weeks and one player's
+    after (the one you let go, against free-agent level). The scout takes whichever of the season
+    and short-term versions clears its bar by more.
+12. Recommend a move when it clears its bar and raises P(win). Rank by the rise in P(win).
 """
 import math
 
@@ -49,8 +55,13 @@ DEFAULTS = {
     "lasting_error": 1.15,     # points a week by which the model misjudges a player and which does
                                # not even out (measured by backtest.py; this is the fallback)
     "confidence_z": 1.0,       # how many of those errors a swap's gain must clear
+    "role_z": 1.0,             # how sure the scout must be before calling a player core or drop; kept
+                               # apart from confidence_z, so a bolder swap bar never turns an
+                               # established starter into a free drop
     "projection_error": 0.10,  # share of a team's remaining projection it could be wrong by (1 sd)
     "want_gain": 2.0,          # season points a player must add before a rival would claim him
+    "stream_weeks": 3,         # a short-term claim: you keep him this many gameweeks, then refill
+                               # the slot from free agents (replacement level)
 }
 
 
@@ -129,25 +140,53 @@ class Season:
         still the player's own (the fade): the weeks over which the model's error on the swap adds up."""
         return float((self.survive * (np.abs(d) > 0.01)).sum())
 
-    def bar(self, d, role):
+    def bar(self, d, role, hold=None):
         """Season points (after the shrink) a swap must add: the model's lasting error on two players
         (sqrt(2) x lasting_error a week) over the weeks the swap changes your XI, times confidence_z.
-        Letting a drop player go costs nothing, so then the swap only has to beat one week of it."""
-        weeks = 1.0 if role == "drop" else self.weeks_changed(d)
-        return round(self.z * math.sqrt(2) * self.err * weeks, 1)
+        Letting a drop player go costs nothing (nor one the manager has decided to sell), so then the
+        swap only has to beat one week of it. A short-term claim (hold = weeks you keep him) is two
+        players for those weeks, then one (the player you let go, against free-agent level)."""
+        if role in ("drop", "sell"):
+            return round(self.z * math.sqrt(2) * self.err, 1)
+        w = self.survive * (np.abs(d) > 0.01)
+        if hold:
+            per = np.where(np.arange(self.K) < hold, math.sqrt(2), 1.0)
+            return round(self.z * self.err * float((w * per).sum()), 1)
+        return round(self.z * math.sqrt(2) * self.err * float(w.sum()), 1)
 
-    def test(self, squad, out, inn, role, base=None):
-        """Gain, bar and weekly gains for swapping `out` for `inn`. base: self.xi(squad), if known."""
+    def stream_path(self, pid, hold):
+        """`pid` for `hold` gameweeks, then the slot refilled from free agents."""
+        path = self.repl[self.pos[pid]].copy()
+        path[:hold] = self.eff[pid][:hold]
+        return path
+
+    def test(self, squad, out, inn, role, base=None, hold=None):
+        """Gain, bar and weekly gains for swapping `out` for `inn`. base: self.xi(squad), if known.
+        hold: a short-term claim, kept that many gameweeks and then replaced by a free agent."""
         base = self.xi(squad) if base is None else base
-        d = (self.xi([p for p in squad if p != out] + [inn]) - base) * self.shrink
-        return {"gain": float(d.sum()), "bar": self.bar(d, role), "weeks": round(self.weeks_changed(d), 1), "by_gw": d}
+        rest = [p for p in squad if p != out]
+        after = self.xi(rest, {self.pos[inn]: [self.stream_path(inn, hold)]}) if hold else self.xi(rest + [inn])
+        d = (after - base) * self.shrink
+        return {"gain": float(d.sum()), "bar": self.bar(d, role, hold), "weeks": round(self.weeks_changed(d), 1),
+                "by_gw": d, "kind": "stream" if hold else "season", "hold": hold}
+
+    def best_test(self, squad, out, inn, role, base=None):
+        """The better of a season-long swap and a short-term claim (season.stream_weeks), by how far
+        the gain clears its bar."""
+        base = self.xi(squad) if base is None else base
+        a = self.test(squad, out, inn, role, base)
+        h = int(self.S.get("stream_weeks") or 0)
+        if not h or role in ("drop", "sell"):
+            return a
+        b = self.test(squad, out, inn, role, base, hold=h)
+        return b if b["gain"] - b["bar"] > a["gain"] - a["bar"] else a
 
     # ------------------------------------------------------------ roles
     def roles(self, squad, P):
         """Core, stash, hold or drop: each player's season points above replacement (if he played in
         your XI every week, after the shrink) against the model's lasting error on him over the season."""
         out = {}
-        sigma = self.z * self.err * float(self.survive.sum())
+        sigma = float(self.S.get("role_z", 1.0)) * self.err * float(self.survive.sum())
         for pid in squad:
             pos = self.pos[pid]
             value = float((self.eff[pid] - self.repl[pos]).sum()) * self.shrink
@@ -308,8 +347,10 @@ class League:
 
 
 # ---------------------------------------------------------------- decisions
-def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos=30):
-    """Greedy best swaps by rise in P(win), each clearing its bar, with backups."""
+def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos=30, sell=()):
+    """Greedy best swaps by rise in P(win), each clearing its bar, with backups. sell: players the
+    manager has decided to move on; each gets the best swap the scout can find even if none clears
+    its bar or raises P(win)."""
     cands = {}
     for pos in POS_ORDER:
         fa = [pid for pid in se.free if se.pos[pid] == pos]
@@ -328,8 +369,8 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
             for i in cands[se.pos[o]]:
                 if i in used_in:
                     continue
-                t = se.test(current, o, i, role, base_xi)
-                if t["gain"] < t["bar"]:
+                t = se.best_test(current, o, i, role, base_xi)
+                if t["gain"] < t["bar"] and o not in sell:
                     continue
                 options.append((t["gain"], o, i, t))
         if not options:
@@ -346,18 +387,38 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
                 best = (pw, g, o, i, t, eff, d)
         pw, g, o, i, t, eff, d = best
         prev = league.p_win(delta_all)[league.me]
-        if pw <= prev:
-            break
+        if pw <= prev or (o in sell and g < t["bar"]):
+            # nothing left that clears its bar and helps: a player the manager is selling still goes,
+            # for the swap that does him most good
+            todo = [x for x in options if x[1] in sell and x[1] not in locked_out]
+            if not todo:
+                break
+            best = None
+            for g, o, i, t in sorted(todo, key=lambda x: -x[0])[:30]:
+                eff = league.move_effect(o, i)
+                d = dict(delta_all)
+                for e, v in eff.items():
+                    d[e] = d.get(e, 0.0) + v
+                d[league.me] = d.get(league.me, 0.0) + g
+                pw = league.p_win(d)[league.me]
+                if best is None or pw > best[0]:
+                    best = (pw, g, o, i, t, eff, d)
+            pw, g, o, i, t, eff, d = best
         by = t["by_gw"]
-        backups = sorted([(g2, i2) for g2, o2, i2, _ in options if o2 == o and i2 != i], reverse=True)[:2]
+        n_back = 5 if o in sell else 2
+        backups = sorted([(g2, i2, t2) for g2, o2, i2, t2 in options if o2 == o and i2 != i],
+                         key=lambda x: -x[0])[:n_back]
         moves.append({
             "in": i, "out": o, "season_gain": round(g, 1), "bar": t["bar"], "weeks": t["weeks"],
+            "kind": "sell" if o in sell else t["kind"], "hold": t["hold"],
             "out_role": roles[o]["role"] if o in roles else "hold",
             "p_win_before": round(prev, 4), "p_win_after": round(pw, 4),
             "gain_next": round(float(by[0]), 2), "gain_3gw": round(float(by[:3].sum()), 2),
             "gain_by_gw": [round(float(x), 2) for x in by],
             "rivals": league.describe(eff),
-            "backups": [{"id": i2, "season_gain": round(g2, 1)} for g2, i2 in backups],
+            "backups": [{"id": i2, "season_gain": round(g2, 1), "bar": t2["bar"], "kind": t2["kind"],
+                         "gain_next": round(float(t2["by_gw"][0]), 2), "gain_3gw": round(float(t2["by_gw"][:3].sum()), 2)}
+                        for g2, i2, t2 in backups],
         })
         delta_all = d
         current = [p for p in current if p != o] + [i]

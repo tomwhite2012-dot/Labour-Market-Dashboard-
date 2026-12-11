@@ -73,12 +73,18 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
    (2.7 points a week, which evens out) and a lasting misjudgement of the player (about 1.15 points a week, which
    does not: `season_error` in `history/backtest.json`, fallback `season.lasting_error`). A swap involves two
    players, so its error is about 1.6 points (sqrt 2 x 1.15) for every week it changes the XI, times
-   `season.confidence_z` (1). The bar is about **+1.6** for a one-week pickup and **+28** for a whole-season
-   swap of one regular starter for another. A small edge over 24 weeks is inside the model's error, so it is
-   not a reason to drop an established starter.
-   Roles compare each player's season points above a free agent with the model's error on him: *core* (clearly
-   above), *stash* (the same, but out now), *hold* (level within the error) or *below free agent* (clearly
-   below). Letting a below-free-agent player go costs nothing, so a swap for him only has to clear one week.
+   `season.confidence_z`. At 1 (84% sure) the bar is about **+1.6** for a one-week pickup and **+28** for a
+   whole-season swap of one regular starter for another. Since 11 Dec 2026 the manager plays aggressively:
+   `confidence_z` is 0.5 (69% sure), so the bars are about +0.8 and +14. A small edge over 24 weeks is still
+   inside the model's error, so it is not a reason to drop an established starter.
+   **Short-term claims.** Every swap is also tested as a claim kept `season.stream_weeks` (3) gameweeks and
+   then refilled from free agents. Its bar is two players' error for those weeks and one player's after. The
+   scout takes whichever version clears its bar by more.
+   Roles compare each player's season points above a free agent with the model's error on him, times
+   `season.role_z` (1, kept apart from `confidence_z`): *core* (clearly above), *stash* (the same, but out
+   now), *hold* (level within the error) or *below free agent* (clearly below). Letting a below-free-agent
+   player go costs nothing, so a swap for him only has to clear one week. So does a player the manager has
+   decided to sell (`sell` in `config.json`): he gets the best swap available, with up to five backups.
    Until 6 Dec 2026 the bars were fixed at +1.5 and +4, sized for three weeks. Over a season they let
    coin-flip swaps through (Rice, Gakpo, Calafiori and Matheus N. for free agents worth +2 to +7 over 24 weeks).
 8. **Play the table.** Every team's GW38 total is projected the same way (points so far plus best-XI points to

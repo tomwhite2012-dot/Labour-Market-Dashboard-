@@ -10,6 +10,7 @@ Writes:
 """
 import glob
 import json
+import math
 import os
 import sys
 from datetime import datetime, timezone
@@ -47,13 +48,18 @@ ROLE_REASON = {
     "stash": "{name} is a stash: out now, but clearly better than a free agent when fit",
     "hold": "{name} is level with the best free agents within the model's error",
     "drop": "{name} is clearly below free-agent level from now on, so letting him go costs nothing",
+    "sell": "The manager has decided {name} goes, so keeping him isn't an option",
 }
 
 
-def bar_reason(name, role, bar, weeks):
+def bar_reason(name, role, bar, weeks, kind="season", hold=None):
     why = ROLE_REASON.get(role, ROLE_REASON["hold"]).format(name=name)
-    if role == "drop":
+    if role in ("drop", "sell"):
         return f"{why}: the swap only has to beat one week of the model's error (+{bar:g})"
+    if kind == "stream":
+        return (f"{why}. A short-term claim: keep him {hold} gameweeks, then refill the slot from free agents. "
+                f"It changes your XI in about {weeks:g} gameweeks, so it must add more than the model's error "
+                f"over those weeks: +{bar:g}")
     return (f"{why}. The swap changes your XI in about {weeks:g} gameweeks, so it must add more than the "
             f"model's own error over those weeks: +{bar:g}")
 
@@ -63,9 +69,9 @@ def season_move(m, P, roles, shrink):
     i, o = P[m["in"]], P[m["out"]]
     role = roles.get(o["id"], {}).get("role", "hold")
     return dict(m, gain=m["season_gain"], fpl=fpl_verdict(i, o), soft_lock=False,
-                bar_reason=bar_reason(o["name"], role, m["bar"], m["weeks"]),
+                bar_reason=bar_reason(o["name"], role, m["bar"], m["weeks"], m.get("kind", "season"), m.get("hold")),
                 gain_3gw_players=round((i["xp_total"] - o["xp_total"]) * shrink, 2),
-                backups=[{"id": b["id"], "gain": b["season_gain"]} for b in m["backups"]])
+                backups=[dict(b, gain=b["season_gain"]) for b in m["backups"]])
 
 
 def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
@@ -76,7 +82,7 @@ def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
     for o in squad_ids:
         if (out is not None and o != out) or (out is None and o in locked) or se.pos[o] != cand["pos"]:
             continue
-        t = se.test(squad_ids, o, cand["id"], roles[o]["role"], base)
+        t = se.best_test(squad_ids, o, cand["id"], roles[o]["role"], base)
         if best is None or t["gain"] / max(t["bar"], 0.1) > best[0]["gain"] / max(best[0]["bar"], 0.1):
             best = (t, o)
     if not best:
@@ -86,8 +92,8 @@ def season_pick(se, cand, squad_ids, roles, P, locked, out=None):
     g, by = t["gain"], t["by_gw"]
     return {"in": cand["id"], "out": o, "gain": round(g, 1), "season_gain": round(g, 1),
             "gain_next": round(float(by[0]), 2), "gain_3gw": round(float(by[:3].sum()), 2),
-            "bar": t["bar"], "weeks": t["weeks"], "out_role": role,
-            "bar_reason": bar_reason(P[o]["name"], role, t["bar"], t["weeks"]),
+            "bar": t["bar"], "weeks": t["weeks"], "out_role": role, "kind": t["kind"], "hold": t["hold"],
+            "bar_reason": bar_reason(P[o]["name"], role, t["bar"], t["weeks"], t["kind"], t["hold"]),
             "fpl": fpl_verdict(cand, P[o]), "meets_threshold": g >= t["bar"], "soft_lock": False,
             "gain_3gw_players": round((cand["xp_total"] - P[o]["xp_total"]) * se.shrink, 2)}
 
@@ -244,9 +250,12 @@ def main():
     lg = League(se, data, entries, owners, habits, cfg["entry_id"])
     squad_ids = [p["id"] for p in squad]
     roles = se.roles(squad_ids, P)
+    sell = {p["id"] for p in squad if p["name"] in cfg.get("sell", [])} - locked   # the manager's decision
+    for pid in sell:
+        roles[pid] = dict(roles[pid], role="sell", why="the manager has decided he goes")
     for pid, r in roles.items():
         P[pid]["season_role"] = r
-    raw_moves, _, p_win_now, p_win_after = plan(se, lg, squad_ids, P, roles, locked)
+    raw_moves, _, p_win_now, p_win_after = plan(se, lg, squad_ids, P, roles, locked, sell=sell)
     moves = [season_move(m, P, roles, dec["gain_shrink"]) for m in raw_moves]
     verdict = "SWAP" if moves else "HOLD"
 
@@ -310,6 +319,7 @@ def main():
         "gws": se.gws, "settings": se.S, "gain_shrink": dec["gain_shrink"],
         "error": (accuracy or {}).get("season_error"),
         "bar_full_season": se.bar(np.ones(se.K), "hold"), "bar_one_week": se.bar(np.ones(se.K), "drop"),
+        "confidence_pct": round(50 * (1 + math.erf(se.z / math.sqrt(2)))),
         "p_win_now": round(p_win_now, 4), "p_win_after": round(p_win_after, 4),
         "table": lg.table(), "weekly_sd": round(lg.weekly_sd, 1), "calibration": round(lg.scale, 2),
         "replacement": {pos: {"players": [P[i]["name"] for i in se.repl_players[pos]],
