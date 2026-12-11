@@ -1,6 +1,6 @@
 {
  "club": "TOT",
- "generated": "2026-12-11T10:45Z",
+ "generated": "2026-12-11T22:40Z",
  "summary": "Spurs are at Hull on Monday 14 December. Yahoo's predicted XI has Kudus on the right of the attacking three; he scored in the 1-1 with Arsenal on 7 December. De Zerbi says Maddison, Tonali and Tel are available.",
  "claims": [
   {
@@ -13,6 +13,21 @@
    "tag": "rumour",
    "effect": {
     "start_prob": 0.85,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 401,
+   "player": "Marmoush",
+   "text": "Leads the line in the predicted XI at Hull: '...Williams-Barnett, Maddison, Kudus; Marmoush'. Solanke reported in contention to be dropped.",
+   "source_name": "Yahoo Sports, Tottenham predicted XI vs Hull City",
+   "source_url": "https://sports.yahoo.com/articles/tottenham-predicted-xi-vs-hull-160000740.html",
+   "date": "2026-12-10",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.8,
     "gameweeks": [
      15
     ]

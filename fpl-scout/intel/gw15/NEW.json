@@ -1,7 +1,7 @@
 {
  "club": "NEW",
- "generated": "2026-12-11T10:30Z",
- "summary": "Sports Mole predicts Horníček in goal at Ipswich (Sat 12 Dec); Dedic suspended, Livramento out, Wissa a doubt (illness), Jaouen (thigh) not expected to feature.",
+ "generated": "2026-12-11T22:40Z",
+ "summary": "Sports Mole predicts Horníček in goal at Ipswich (Sat 12 Dec); Dedic suspended, Livramento out, Wissa a doubt (illness), Jaouen (thigh) not expected to feature. Striker at Ipswich is unsettled: Brit Brief says Fernández-Pardo is set to start (Osula out of form, Wissa only back in training on Thursday after illness); other previews keep Osula with Fernández-Pardo first off the bench. Jaissle: Fernández-Pardo is 'maybe not at 100%' but 'for sure he's able to play'.",
  "claims": [
   {
    "player_id": 566,
@@ -13,6 +13,21 @@
    "tag": "rumour",
    "effect": {
     "start_prob": 0.9,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 649,
+   "player": "Fernandez-Pardo",
+   "text": "'Set for Ipswich start as four-game audition begins.' Other previews expect Osula to keep his place with Fernández-Pardo first off the bench. Jaissle: 'maybe not at 100%' but 'for sure he's able to play'.",
+   "source_name": "Brit Brief, Newcastle's £51m signing Fernandez-Pardo set for Ipswich start",
+   "source_url": "https://britbrief.co.uk/sports/football/newcastle-51m-signing-set-for-ipswich-chance.html",
+   "date": "2026-12-11",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.55,
     "gameweeks": [
      15
     ]
