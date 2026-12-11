@@ -1,7 +1,7 @@
 {
  "club": "LIV",
- "generated": "2026-12-10T09:30Z",
- "summary": "Gakpo (calf, missed five games) trained on Tuesday 8 December and could be in contention for Porto and Leeds, but Iraola called it 'still early' and the Leeds Press (10 Dec) still lists him as a doubt. Liverpool played Porto on Wednesday, three days before Leeds. Mac Allister and Barcola are suspended for Leeds; Gravenberch is out.",
+ "generated": "2026-12-11T10:45Z",
+ "summary": "Gakpo (calf, missed five games) trained on Tuesday 8 December and could be in contention for Porto and Leeds, but Iraola called it 'still early' and the Leeds Press (10 Dec) still lists him as a doubt. Liverpool played Porto on Wednesday, three days before Leeds. Mac Allister and Barcola are suspended for Leeds; Gravenberch is out. Most predicted XIs for Leeds (11 Dec) have Victor Muñoz on the wing; a couple have Gakpo or Ngumoha there instead.",
  "claims": [
   {
    "player_id": 367,
@@ -28,6 +28,21 @@
    "tag": "rumour",
    "effect": {
     "avail": 0.6,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 377,
+   "player": "Munoz",
+   "text": "On the wing in most predicted Liverpool XIs for Leeds at Anfield; a couple of sources put Gakpo or Ngumoha there instead. Mac Allister and Barcola suspended, Van Dijk a doubt, Gravenberch out.",
+   "source_name": "The False 9, Liverpool vs Leeds lineups and team news",
+   "source_url": "https://thefalse9.com/2026/12/liverpool-vs-leeds-lineups-team-news-van-dijk-nyoni-12-december.html",
+   "date": "2026-12-11",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
     "gameweeks": [
      15
     ]

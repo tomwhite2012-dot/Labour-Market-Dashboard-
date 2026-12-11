@@ -1,6 +1,6 @@
 {
  "gw": 15,
- "generated": "2026-12-11T10:30+00:00",
+ "generated": "2026-12-11T10:36+00:00",
  "horizon": [
   15,
   16,
@@ -18,8 +18,8 @@
    "kind": "sell",
    "hold": null,
    "out_role": "sell",
-   "p_win_before": 0.0161,
-   "p_win_after": 0.0262,
+   "p_win_before": 0.0162,
+   "p_win_after": 0.0263,
    "gain_next": 1.58,
    "gain_3gw": 3.39,
    "gain_by_gw": [
@@ -171,8 +171,8 @@
   "gain_3gw_players": -4.21,
   "threats": []
  },
- "p_win_now": 0.0161,
- "p_win_after": 0.0262,
+ "p_win_now": 0.0162,
+ "p_win_after": 0.0263,
  "intel_effects": [
   {
    "player_id": 512,
@@ -204,6 +204,17 @@
    "basis": "single rumour",
    "domains": [
     "theleedspress.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 377,
+   "effect": "start_prob",
+   "value": 0.75,
+   "weight": 0.28,
+   "basis": "single rumour",
+   "domains": [
+    "thefalse9.com"
    ],
    "ignored": 0
   },
@@ -272,6 +283,28 @@
     "livescore.com"
    ],
    "ignored": 1
+  },
+  {
+   "player_id": 170,
+   "effect": "start_prob",
+   "value": 0.6,
+   "weight": 0.28,
+   "basis": "single rumour",
+   "domains": [
+    "thefalse9.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 157,
+   "effect": "start_prob",
+   "value": 0.15,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "racingpost.com"
+   ],
+   "ignored": 0
   }
  ]
 }

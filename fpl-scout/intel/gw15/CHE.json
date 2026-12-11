@@ -1,7 +1,7 @@
 {
  "club": "CHE",
- "generated": "2026-12-10T09:30Z",
- "summary": "João Pedro (thigh, out since October) is training but Sports Mole (9 Dec) lists him as a major doubt with only a slight chance for the trip to Man City. Alonso's timeline is 'City [or] Villa': the Aston Villa home game on 21 December (GW16) at the latest.",
+ "generated": "2026-12-11T10:45Z",
+ "summary": "João Pedro (thigh, out since October) is training but Sports Mole (9 Dec) lists him as a major doubt with only a slight chance for the trip to Man City. Alonso's timeline is 'City [or] Villa': the Aston Villa home game on 21 December (GW16) at the latest. Predicted XIs for City away (11 Dec) are split on the striker: RotoWire, Racing Post and The False 9 pick Emegha, Dongqiudi and Statz pick Welbeck. Racing Post has Estêvão on the bench; none of the predicted XIs found start him.",
  "claims": [
   {
    "player_id": 165,
@@ -52,6 +52,36 @@
      36,
      37,
      38
+    ]
+   }
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "The False 9's predicted lineup headline: 'Kovacic Doubt, Emegha to Start'. RotoWire and Racing Post also pick Emegha; Dongqiudi and Statz pick Welbeck (Alonso may keep the side that beat Liverpool).",
+   "source_name": "The False 9, Man City vs Chelsea lineups",
+   "source_url": "https://thefalse9.com/2026/12/man-city-vs-chelsea-lineups-team-news-kovacic-emegha-12-december.html",
+   "date": "2026-12-11",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.6,
+    "gameweeks": [
+     15
+    ]
+   }
+  },
+  {
+   "player_id": 157,
+   "player": "Estêvão",
+   "text": "Racing Post's predicted Chelsea bench: 'Welbeck, Fofana, Gusto, Barco, Henderson, Estevao, Quenda'. He scored off the bench in each of the last two league games.",
+   "source_name": "Racing Post, Man City vs Chelsea predictions and team news",
+   "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/man-city-vs-chelsea-predictions-team-news-odds-betting-tips-bet-builder-a1Kud8a1j8KY/",
+   "date": "2026-12-11",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.15,
+    "gameweeks": [
+     15
     ]
    }
   }
