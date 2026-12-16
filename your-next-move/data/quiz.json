@@ -1,0 +1,119 @@
+{
+  "_about": "The 'Find out about you' quiz. Each answer adds points to one or two Holland interest types (RIASEC). The first type listed gets 2 points, the second gets 1. Edit the wording freely; keep the type letters R, I, A, S, E, C.",
+  "types": {
+    "R": { "name": "The Maker", "plain": "Practical", "emoji": "🛠️", "colour": "sky",
+           "blurb": "You like making, fixing and doing. You'd rather be on your feet than stuck at a desk, and you like seeing what you've done at the end of the day." },
+    "I": { "name": "The Problem-solver", "plain": "Investigative", "emoji": "🔬", "colour": "violet",
+           "blurb": "You're curious about how things work. You like puzzles, figuring things out and getting to the bottom of a problem." },
+    "A": { "name": "The Creator", "plain": "Creative", "emoji": "🎨", "colour": "pink",
+           "blurb": "You've got ideas. You like making things look, sound or feel good, and you want room to do things your own way." },
+    "S": { "name": "The Helper", "plain": "Helping people", "emoji": "🤝", "colour": "mint",
+           "blurb": "You're good with people. You notice how others are doing, and you like making a real difference to someone's day." },
+    "E": { "name": "The Go-getter", "plain": "Leading and selling", "emoji": "🚀", "colour": "coral",
+           "blurb": "You like making things happen. You can talk people round, take the lead, and you like a target to aim for." },
+    "C": { "name": "The Organiser", "plain": "Organising", "emoji": "🗂️", "colour": "yellow",
+           "blurb": "You like things sorted. You're good with detail, you like a clear plan, and people can count on you." }
+  },
+  "questions": [
+    {
+      "id": "saturday", "emoji": "☀️", "colour": "yellow",
+      "text": "It's Saturday and you've got nothing planned. You'd most likely…",
+      "options": [
+        { "id": "a", "emoji": "🚲", "label": "Fix up a bike or build something", "types": ["R"] },
+        { "id": "b", "emoji": "📱", "label": "Fall down a rabbit hole of 'how it works' videos", "types": ["I"] },
+        { "id": "c", "emoji": "🎧", "label": "Make something: music, art, an outfit, a video", "types": ["A"] },
+        { "id": "d", "emoji": "🫶", "label": "Meet mates or help someone in the family out", "types": ["S"] }
+      ]
+    },
+    {
+      "id": "trip", "emoji": "🏖️", "colour": "sky",
+      "text": "The group chat is planning a trip. You're the one who…",
+      "options": [
+        { "id": "a", "emoji": "🧾", "label": "Sorts the budget, tickets and the plan", "types": ["C"] },
+        { "id": "b", "emoji": "📣", "label": "Talks everyone into actually going", "types": ["E"] },
+        { "id": "c", "emoji": "🗺️", "label": "Finds the most original place to go", "types": ["A", "I"] },
+        { "id": "d", "emoji": "💬", "label": "Makes sure nobody's left out", "types": ["S"] }
+      ]
+    },
+    {
+      "id": "broken", "emoji": "🔧", "colour": "coral",
+      "text": "Something in the house breaks. You…",
+      "options": [
+        { "id": "a", "emoji": "🪛", "label": "Grab a screwdriver and have a go", "types": ["R"] },
+        { "id": "b", "emoji": "🔍", "label": "Look up exactly why it broke", "types": ["I"] },
+        { "id": "c", "emoji": "🤝", "label": "Ring round and get a good deal on fixing it", "types": ["E"] },
+        { "id": "d", "emoji": "📝", "label": "Keep the receipt and sort out the warranty", "types": ["C"] }
+      ]
+    },
+    {
+      "id": "superpower", "emoji": "⚡", "colour": "violet",
+      "text": "Pick a superpower for work:",
+      "options": [
+        { "id": "a", "emoji": "🦾", "label": "Never get tired on your feet", "types": ["R"] },
+        { "id": "b", "emoji": "🧠", "label": "Spot patterns no one else can see", "types": ["I", "C"] },
+        { "id": "c", "emoji": "✨", "label": "Make anything look amazing", "types": ["A"] },
+        { "id": "d", "emoji": "🕊️", "label": "Calm anyone down in a crisis", "types": ["S"] }
+      ]
+    },
+    {
+      "id": "satisfying", "emoji": "😌", "colour": "mint",
+      "text": "What would feel best at the end of a day?",
+      "options": [
+        { "id": "a", "emoji": "🧱", "label": "Seeing something you built or fixed", "types": ["R"] },
+        { "id": "b", "emoji": "🧩", "label": "Cracking a really tricky problem", "types": ["I"] },
+        { "id": "c", "emoji": "💛", "label": "Someone saying 'you really helped me'", "types": ["S"] },
+        { "id": "d", "emoji": "🎯", "label": "Smashing a target", "types": ["E"] }
+      ]
+    },
+    {
+      "id": "trainers", "emoji": "👟", "colour": "pink",
+      "text": "A mate starts selling trainers online. You'd want to…",
+      "options": [
+        { "id": "a", "emoji": "🎨", "label": "Design the logo and the Insta page", "types": ["A"] },
+        { "id": "b", "emoji": "📦", "label": "Run the stock, orders and money", "types": ["C"] },
+        { "id": "c", "emoji": "📈", "label": "Pitch it and grow the sales", "types": ["E"] },
+        { "id": "d", "emoji": "🧽", "label": "Clean up and restore the trainers", "types": ["R", "A"] }
+      ]
+    },
+    {
+      "id": "where", "emoji": "📍", "colour": "lime",
+      "text": "Where would you rather spend your working day?",
+      "options": [
+        { "id": "a", "emoji": "🌳", "label": "Outdoors or out and about", "types": ["R"] },
+        { "id": "b", "emoji": "🧪", "label": "Somewhere you can test and try things", "types": ["I"] },
+        { "id": "c", "emoji": "👥", "label": "Around people, chatting and helping", "types": ["S", "E"] },
+        { "id": "d", "emoji": "🗓️", "label": "Somewhere calm, with a clear plan", "types": ["C"] }
+      ]
+    },
+    {
+      "id": "school", "emoji": "🏫", "colour": "sky",
+      "text": "Think back to school. Which bit did you actually like?",
+      "options": [
+        { "id": "a", "emoji": "🔨", "label": "Practical lessons where you made stuff", "types": ["R"] },
+        { "id": "b", "emoji": "🧮", "label": "When science or maths finally clicked", "types": ["I"] },
+        { "id": "c", "emoji": "🎭", "label": "Art, music, drama or media", "types": ["A"] },
+        { "id": "d", "emoji": "🏆", "label": "Being trusted to run something", "types": ["E", "C"] }
+      ]
+    },
+    {
+      "id": "friends", "emoji": "🗣️", "colour": "coral",
+      "text": "Your friends would probably say you're…",
+      "options": [
+        { "id": "a", "emoji": "🧘", "label": "Calm and dependable", "types": ["C"] },
+        { "id": "b", "emoji": "👂", "label": "Kind and a good listener", "types": ["S"] },
+        { "id": "c", "emoji": "💡", "label": "Full of ideas", "types": ["A", "I"] },
+        { "id": "d", "emoji": "😎", "label": "Confident and persuasive", "types": ["E"] }
+      ]
+    },
+    {
+      "id": "notification", "emoji": "🔔", "colour": "yellow",
+      "text": "Which notification would make your day?",
+      "options": [
+        { "id": "a", "emoji": "📦", "label": "\"Your new kit has arrived\"", "types": ["R"] },
+        { "id": "b", "emoji": "🙏", "label": "\"Thank you so much for today\"", "types": ["S"] },
+        { "id": "c", "emoji": "✅", "label": "\"Everything's booked and confirmed\"", "types": ["C"] },
+        { "id": "d", "emoji": "🔥", "label": "\"Your post is blowing up\"", "types": ["A", "E"] }
+      ]
+    }
+  ]
+}

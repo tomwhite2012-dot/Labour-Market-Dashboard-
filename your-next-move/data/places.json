@@ -1,0 +1,597 @@
+{
+ "_about": "Kent postcode districts (first half of the postcode) and the towns we use to work out rough distances. Coordinates are approximate town centres (public knowledge, not an official dataset). For real precision, swap in ONS Postcode Directory district centroids. Medway is included as part of Kent.",
+ "sample": false,
+ "defaultTown": "Maidstone",
+ "kentAreas": [
+  "ME",
+  "CT",
+  "TN",
+  "DA",
+  "BR"
+ ],
+ "towns": {
+  "Maidstone": {
+   "lat": 51.272,
+   "lng": 0.529
+  },
+  "Rochester": {
+   "lat": 51.388,
+   "lng": 0.506
+  },
+  "Strood": {
+   "lat": 51.393,
+   "lng": 0.478
+  },
+  "Hoo": {
+   "lat": 51.42,
+   "lng": 0.563
+  },
+  "Chatham": {
+   "lat": 51.378,
+   "lng": 0.527
+  },
+  "Snodland": {
+   "lat": 51.33,
+   "lng": 0.443
+  },
+  "Gillingham": {
+   "lat": 51.386,
+   "lng": 0.551
+  },
+  "Rainham": {
+   "lat": 51.362,
+   "lng": 0.611
+  },
+  "Sittingbourne": {
+   "lat": 51.34,
+   "lng": 0.733
+  },
+  "Queenborough": {
+   "lat": 51.416,
+   "lng": 0.746
+  },
+  "Sheerness": {
+   "lat": 51.44,
+   "lng": 0.76
+  },
+  "Faversham": {
+   "lat": 51.316,
+   "lng": 0.891
+  },
+  "West Malling": {
+   "lat": 51.295,
+   "lng": 0.409
+  },
+  "Aylesford": {
+   "lat": 51.302,
+   "lng": 0.479
+  },
+  "Canterbury": {
+   "lat": 51.28,
+   "lng": 1.08
+  },
+  "Whitstable": {
+   "lat": 51.361,
+   "lng": 1.026
+  },
+  "Herne Bay": {
+   "lat": 51.373,
+   "lng": 1.128
+  },
+  "Birchington": {
+   "lat": 51.373,
+   "lng": 1.305
+  },
+  "Westgate-on-Sea": {
+   "lat": 51.381,
+   "lng": 1.338
+  },
+  "Margate": {
+   "lat": 51.389,
+   "lng": 1.386
+  },
+  "Broadstairs": {
+   "lat": 51.359,
+   "lng": 1.439
+  },
+  "Ramsgate": {
+   "lat": 51.336,
+   "lng": 1.416
+  },
+  "Sandwich": {
+   "lat": 51.275,
+   "lng": 1.339
+  },
+  "Deal": {
+   "lat": 51.223,
+   "lng": 1.402
+  },
+  "Dover": {
+   "lat": 51.127,
+   "lng": 1.313
+  },
+  "Folkestone": {
+   "lat": 51.081,
+   "lng": 1.166
+  },
+  "Hythe": {
+   "lat": 51.072,
+   "lng": 1.084
+  },
+  "Tunbridge Wells": {
+   "lat": 51.132,
+   "lng": 0.263
+  },
+  "Edenbridge": {
+   "lat": 51.197,
+   "lng": 0.065
+  },
+  "Tonbridge": {
+   "lat": 51.195,
+   "lng": 0.275
+  },
+  "Paddock Wood": {
+   "lat": 51.181,
+   "lng": 0.391
+  },
+  "Sevenoaks": {
+   "lat": 51.272,
+   "lng": 0.19
+  },
+  "Westerham": {
+   "lat": 51.266,
+   "lng": 0.071
+  },
+  "Cranbrook": {
+   "lat": 51.097,
+   "lng": 0.535
+  },
+  "Hawkhurst": {
+   "lat": 51.047,
+   "lng": 0.509
+  },
+  "Ashford": {
+   "lat": 51.146,
+   "lng": 0.875
+  },
+  "Charing": {
+   "lat": 51.211,
+   "lng": 0.795
+  },
+  "New Romney": {
+   "lat": 50.985,
+   "lng": 0.941
+  },
+  "Tenterden": {
+   "lat": 51.069,
+   "lng": 0.687
+  },
+  "Dartford": {
+   "lat": 51.446,
+   "lng": 0.219
+  },
+  "Longfield": {
+   "lat": 51.397,
+   "lng": 0.3
+  },
+  "South Darenth": {
+   "lat": 51.402,
+   "lng": 0.247
+  },
+  "Greenhithe": {
+   "lat": 51.45,
+   "lng": 0.282
+  },
+  "Swanscombe": {
+   "lat": 51.447,
+   "lng": 0.311
+  },
+  "Gravesend": {
+   "lat": 51.441,
+   "lng": 0.37
+  },
+  "Meopham": {
+   "lat": 51.37,
+   "lng": 0.358
+  },
+  "Swanley": {
+   "lat": 51.397,
+   "lng": 0.173
+  },
+  "Lydd": {
+   "lat": 50.951,
+   "lng": 0.907
+  },
+  "Minster": {
+   "lat": 51.421,
+   "lng": 0.809
+  },
+  "Elham": {
+   "lat": 51.153,
+   "lng": 1.11
+  },
+  "Wye": {
+   "lat": 51.183,
+   "lng": 0.937
+  },
+  "Bearsted": {
+   "lat": 51.276,
+   "lng": 0.578
+  }
+ },
+ "districts": {
+  "ME1": {
+   "town": "Rochester",
+   "district": "Medway"
+  },
+  "ME2": {
+   "town": "Strood",
+   "district": "Medway"
+  },
+  "ME3": {
+   "town": "Hoo",
+   "district": "Medway"
+  },
+  "ME4": {
+   "town": "Chatham",
+   "district": "Medway"
+  },
+  "ME5": {
+   "town": "Chatham",
+   "district": "Medway"
+  },
+  "ME6": {
+   "town": "Snodland",
+   "district": "Tonbridge and Malling"
+  },
+  "ME7": {
+   "town": "Gillingham",
+   "district": "Medway"
+  },
+  "ME8": {
+   "town": "Rainham",
+   "district": "Medway"
+  },
+  "ME9": {
+   "town": "Sittingbourne",
+   "district": "Swale"
+  },
+  "ME10": {
+   "town": "Sittingbourne",
+   "district": "Swale"
+  },
+  "ME11": {
+   "town": "Queenborough",
+   "district": "Swale"
+  },
+  "ME12": {
+   "town": "Sheerness",
+   "district": "Swale"
+  },
+  "ME13": {
+   "town": "Faversham",
+   "district": "Swale"
+  },
+  "ME14": {
+   "town": "Maidstone",
+   "district": "Maidstone"
+  },
+  "ME15": {
+   "town": "Maidstone",
+   "district": "Maidstone"
+  },
+  "ME16": {
+   "town": "Maidstone",
+   "district": "Maidstone"
+  },
+  "ME17": {
+   "town": "Bearsted",
+   "district": "Maidstone"
+  },
+  "ME18": {
+   "town": "West Malling",
+   "district": "Tonbridge and Malling"
+  },
+  "ME19": {
+   "town": "West Malling",
+   "district": "Tonbridge and Malling"
+  },
+  "ME20": {
+   "town": "Aylesford",
+   "district": "Tonbridge and Malling"
+  },
+  "CT1": {
+   "town": "Canterbury",
+   "district": "Canterbury"
+  },
+  "CT2": {
+   "town": "Canterbury",
+   "district": "Canterbury"
+  },
+  "CT3": {
+   "town": "Canterbury",
+   "district": "Canterbury"
+  },
+  "CT4": {
+   "town": "Canterbury",
+   "district": "Canterbury"
+  },
+  "CT5": {
+   "town": "Whitstable",
+   "district": "Canterbury"
+  },
+  "CT6": {
+   "town": "Herne Bay",
+   "district": "Canterbury"
+  },
+  "CT7": {
+   "town": "Birchington",
+   "district": "Thanet"
+  },
+  "CT8": {
+   "town": "Westgate-on-Sea",
+   "district": "Thanet"
+  },
+  "CT9": {
+   "town": "Margate",
+   "district": "Thanet"
+  },
+  "CT10": {
+   "town": "Broadstairs",
+   "district": "Thanet"
+  },
+  "CT11": {
+   "town": "Ramsgate",
+   "district": "Thanet"
+  },
+  "CT12": {
+   "town": "Ramsgate",
+   "district": "Thanet"
+  },
+  "CT13": {
+   "town": "Sandwich",
+   "district": "Dover"
+  },
+  "CT14": {
+   "town": "Deal",
+   "district": "Dover"
+  },
+  "CT15": {
+   "town": "Dover",
+   "district": "Dover"
+  },
+  "CT16": {
+   "town": "Dover",
+   "district": "Dover"
+  },
+  "CT17": {
+   "town": "Dover",
+   "district": "Dover"
+  },
+  "CT18": {
+   "town": "Elham",
+   "district": "Folkestone and Hythe"
+  },
+  "CT19": {
+   "town": "Folkestone",
+   "district": "Folkestone and Hythe"
+  },
+  "CT20": {
+   "town": "Folkestone",
+   "district": "Folkestone and Hythe"
+  },
+  "CT21": {
+   "town": "Hythe",
+   "district": "Folkestone and Hythe"
+  },
+  "TN1": {
+   "town": "Tunbridge Wells",
+   "district": "Tunbridge Wells"
+  },
+  "TN2": {
+   "town": "Tunbridge Wells",
+   "district": "Tunbridge Wells"
+  },
+  "TN3": {
+   "town": "Tunbridge Wells",
+   "district": "Tunbridge Wells"
+  },
+  "TN4": {
+   "town": "Tunbridge Wells",
+   "district": "Tunbridge Wells"
+  },
+  "TN8": {
+   "town": "Edenbridge",
+   "district": "Sevenoaks"
+  },
+  "TN9": {
+   "town": "Tonbridge",
+   "district": "Tonbridge and Malling"
+  },
+  "TN10": {
+   "town": "Tonbridge",
+   "district": "Tonbridge and Malling"
+  },
+  "TN11": {
+   "town": "Tonbridge",
+   "district": "Tonbridge and Malling"
+  },
+  "TN12": {
+   "town": "Paddock Wood",
+   "district": "Tunbridge Wells"
+  },
+  "TN13": {
+   "town": "Sevenoaks",
+   "district": "Sevenoaks"
+  },
+  "TN14": {
+   "town": "Sevenoaks",
+   "district": "Sevenoaks"
+  },
+  "TN15": {
+   "town": "Sevenoaks",
+   "district": "Sevenoaks"
+  },
+  "TN16": {
+   "town": "Westerham",
+   "district": "Sevenoaks"
+  },
+  "TN17": {
+   "town": "Cranbrook",
+   "district": "Tunbridge Wells"
+  },
+  "TN18": {
+   "town": "Hawkhurst",
+   "district": "Tunbridge Wells"
+  },
+  "TN23": {
+   "town": "Ashford",
+   "district": "Ashford"
+  },
+  "TN24": {
+   "town": "Ashford",
+   "district": "Ashford"
+  },
+  "TN25": {
+   "town": "Wye",
+   "district": "Ashford"
+  },
+  "TN26": {
+   "town": "Ashford",
+   "district": "Ashford"
+  },
+  "TN27": {
+   "town": "Charing",
+   "district": "Ashford"
+  },
+  "TN28": {
+   "town": "New Romney",
+   "district": "Folkestone and Hythe"
+  },
+  "TN29": {
+   "town": "Lydd",
+   "district": "Folkestone and Hythe"
+  },
+  "TN30": {
+   "town": "Tenterden",
+   "district": "Ashford"
+  },
+  "DA1": {
+   "town": "Dartford",
+   "district": "Dartford"
+  },
+  "DA2": {
+   "town": "Dartford",
+   "district": "Dartford"
+  },
+  "DA3": {
+   "town": "Longfield",
+   "district": "Sevenoaks"
+  },
+  "DA4": {
+   "town": "South Darenth",
+   "district": "Sevenoaks"
+  },
+  "DA9": {
+   "town": "Greenhithe",
+   "district": "Dartford"
+  },
+  "DA10": {
+   "town": "Swanscombe",
+   "district": "Dartford"
+  },
+  "DA11": {
+   "town": "Gravesend",
+   "district": "Gravesham"
+  },
+  "DA12": {
+   "town": "Gravesend",
+   "district": "Gravesham"
+  },
+  "DA13": {
+   "town": "Meopham",
+   "district": "Gravesham"
+  },
+  "BR8": {
+   "town": "Swanley",
+   "district": "Sevenoaks"
+  }
+ },
+ "outside": {
+  "TN5": "East Sussex",
+  "TN6": "East Sussex",
+  "TN7": "East Sussex",
+  "TN19": "East Sussex",
+  "TN20": "East Sussex",
+  "TN21": "East Sussex",
+  "TN22": "East Sussex",
+  "TN31": "East Sussex",
+  "TN32": "East Sussex",
+  "TN33": "East Sussex",
+  "TN34": "East Sussex",
+  "TN35": "East Sussex",
+  "TN36": "East Sussex",
+  "TN37": "East Sussex",
+  "TN38": "East Sussex",
+  "TN39": "East Sussex",
+  "TN40": "East Sussex",
+  "DA5": "south-east London (Bexley)",
+  "DA6": "south-east London (Bexley)",
+  "DA7": "south-east London (Bexley)",
+  "DA8": "south-east London (Bexley)",
+  "DA14": "south-east London (Bexley)",
+  "DA15": "south-east London (Bexley)",
+  "DA16": "south-east London (Bexley)",
+  "DA17": "south-east London (Bexley)",
+  "DA18": "south-east London (Bexley)",
+  "BR1": "south-east London (Bromley)",
+  "BR2": "south-east London (Bromley)",
+  "BR3": "south-east London (Bromley)",
+  "BR4": "south-east London (Bromley)",
+  "BR5": "south-east London (Bromley)",
+  "BR6": "south-east London (Bromley)",
+  "BR7": "south-east London (Bromley)"
+ },
+ "areaNames": {
+  "SE": "south-east London",
+  "SW": "south-west London",
+  "E": "east London",
+  "N": "north London",
+  "NW": "north-west London",
+  "W": "west London",
+  "EC": "central London",
+  "WC": "central London",
+  "RM": "Essex or east London",
+  "SS": "Essex",
+  "CM": "Essex",
+  "CO": "Essex",
+  "IG": "Essex or east London",
+  "RH": "Surrey or Sussex",
+  "BN": "Sussex",
+  "GU": "Surrey or Hampshire",
+  "KT": "Surrey",
+  "CR": "Croydon or Surrey",
+  "SM": "Sutton or Surrey",
+  "PO": "Hampshire",
+  "SO": "Hampshire",
+  "OX": "Oxfordshire",
+  "RG": "Berkshire",
+  "SL": "Berkshire or Buckinghamshire",
+  "MK": "Milton Keynes",
+  "LU": "Bedfordshire",
+  "AL": "Hertfordshire",
+  "SG": "Hertfordshire",
+  "CB": "Cambridgeshire",
+  "B": "the West Midlands",
+  "M": "Greater Manchester",
+  "L": "Merseyside",
+  "LS": "West Yorkshire",
+  "S": "South Yorkshire",
+  "NE": "the North East",
+  "BS": "Bristol",
+  "CF": "Wales",
+  "EH": "Scotland",
+  "G": "Scotland",
+  "BT": "Northern Ireland"
+ }
+}
