@@ -107,7 +107,7 @@ Write `intel/gw<N>/<CLUB>.json` using the schema in `README.md`.
     Isidor; the eight-week ease-in puts him about 10 ahead.
 
   You don't need to weigh claims yourself. The code does it:
-  - The newest confirmed claim wins.
+  - Claims compete only with claims about the same gameweeks. Within those, the newest confirmed claim wins.
   - Two independent websites count much more than one.
   - Fan speculation is display only.
   - Each website's past accuracy scales its weight.

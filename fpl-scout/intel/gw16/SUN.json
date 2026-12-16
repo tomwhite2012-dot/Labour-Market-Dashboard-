@@ -1,0 +1,22 @@
+{
+ "club": "SUN",
+ "generated": "2026-12-16T08:00Z",
+ "summary": "Le Bris on Le Fée and Xhaka: 'In terms of Wednesday they won't be available. We are assessing them every week, they want to come back, but at the minute it's too early.' Isidor and Talbi picked up hamstring problems against Forest.",
+ "claims": [
+  {
+   "player_id": 542,
+   "player": "E.Le Fée",
+   "text": "Ruled out of the Carabao Cup quarter-final at Palace. Le Bris: 'We are assessing them every week, they want to come back, but at the minute it's too early.'",
+   "source_name": "Shields Gazette, Sunderland key duo ruled out of Crystal Palace clash",
+   "source_url": "https://www.shieldsgazette.com/sport/football/sunderland-afc/sunderland-team-news-crystal-palace-9507166",
+   "date": "2026-12-15",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.1,
+    "gameweeks": [
+     16
+    ]
+   }
+  }
+ ]
+}

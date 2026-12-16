@@ -1,0 +1,182 @@
+{
+ "gw": 16,
+ "generated": "2026-12-16T07:37+00:00",
+ "horizon": [
+  16,
+  17,
+  18
+ ],
+ "verdict": "SWAP",
+ "logic": "season",
+ "moves": [
+  {
+   "in": 586,
+   "out": 389,
+   "season_gain": 13.7,
+   "bar": 13.2,
+   "weeks": 16.8,
+   "kind": "season",
+   "hold": null,
+   "out_role": "hold",
+   "p_win_before": 0.0139,
+   "p_win_after": 0.0201,
+   "gain_next": 0.53,
+   "gain_3gw": 3.05,
+   "gain_by_gw": [
+    0.53,
+    1.24,
+    1.29,
+    1.0,
+    0.93,
+    0.65,
+    0.82,
+    1.07,
+    0.33,
+    0.81,
+    0.02,
+    0.54,
+    0.14,
+    0.17,
+    0.4,
+    0.2,
+    0.7,
+    0.56,
+    0.54,
+    0.54,
+    0.53,
+    0.16,
+    0.52
+   ],
+   "rivals": [
+    {
+     "team": "Eddie McGoldfish",
+     "points": -9.5
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -6.6
+    },
+    {
+     "team": "Owlfish-Inge InLand",
+     "points": 4.9
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -2.1
+    },
+    {
+     "team": "Eel Shipperley",
+     "points": -1.4
+    }
+   ],
+   "backups": [],
+   "gain": 4.39,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Matheus N. is level with the best free agents within the model's error. The swap changes your XI in about 16.8 gameweeks, so it must add more than the model's own error over those weeks: +13.2",
+   "gain_3gw_players": 4.39,
+   "p_land": 0.94,
+   "threats": []
+  }
+ ],
+ "short_term": {
+  "in": 614,
+  "out": 542,
+  "gain": 9.13,
+  "season_gain": -0.5,
+  "gain_next": 2.23,
+  "gain_3gw": 4.32,
+  "bar": 10.0,
+  "weeks": 16.8,
+  "out_role": "hold",
+  "kind": "stream",
+  "hold": 3,
+  "bar_reason": "E.Le F\u00e9e is level with the best free agents within the model's error. A short-term claim: keep him 3 gameweeks, then refill the slot from free agents. It changes your XI in about 16.8 gameweeks, so it must add more than the model's error over those weeks: +10",
+  "fpl": "agrees",
+  "meets_threshold": false,
+  "soft_lock": false,
+  "gain_3gw_players": 9.13,
+  "threats": [
+   "Owlfish-Inge InLand"
+  ]
+ },
+ "medium_term": {
+  "in": 640,
+  "out": 8,
+  "gain": 0.88,
+  "season_gain": 8.3,
+  "gain_next": 0.08,
+  "gain_3gw": 0.9,
+  "bar": 13.2,
+  "weeks": 16.8,
+  "out_role": "hold",
+  "kind": "season",
+  "hold": null,
+  "bar_reason": "Calafiori is level with the best free agents within the model's error. The swap changes your XI in about 16.8 gameweeks, so it must add more than the model's own error over those weeks: +13.2",
+  "fpl": "agrees",
+  "meets_threshold": false,
+  "soft_lock": false,
+  "gain_3gw_players": 0.88,
+  "threats": []
+ },
+ "p_win_now": 0.0139,
+ "p_win_after": 0.0201,
+ "intel_effects": [
+  {
+   "player_id": 542,
+   "effect": "avail",
+   "value": 0.1,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "shieldsgazette.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 87,
+   "effect": "avail",
+   "value": 0.85,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "fantasyfootballscout.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "avail",
+   "value": 0.5,
+   "weight": 0.8,
+   "basis": "2 independent sources",
+   "domains": [
+    "goal.com",
+    "tribuna.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "avail",
+   "value": 1.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "livescore.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 170,
+   "effect": "avail",
+   "value": 0.2,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "thefalse9.com"
+   ],
+   "ignored": 1
+  }
+ ]
+}

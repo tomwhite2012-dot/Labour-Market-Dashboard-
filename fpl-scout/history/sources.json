@@ -9,7 +9,7 @@
  },
  "britbrief.co.uk": {
   "hits": 2,
-  "total": 2
+  "total": 3
  },
  "chelseafc.com": {
   "hits": 1,
@@ -17,7 +17,7 @@
  },
  "cpfc.co.uk": {
   "hits": 1,
-  "total": 2
+  "total": 3
  },
  "goal.com": {
   "hits": 1,
@@ -33,7 +33,7 @@
  },
  "livescore.com": {
   "hits": 1,
-  "total": 1
+  "total": 2
  },
  "lufcnews.co.uk": {
   "hits": 1,
@@ -47,13 +47,21 @@
   "hits": 2,
   "total": 2
  },
+ "racingpost.com": {
+  "hits": 1,
+  "total": 1
+ },
  "rotowire.com": {
   "hits": 3,
   "total": 3
  },
+ "sports.yahoo.com": {
+  "hits": 1,
+  "total": 1
+ },
  "sportsmole.co.uk": {
-  "hits": 10,
-  "total": 12
+  "hits": 13,
+  "total": 16
  },
  "squawka.com": {
   "hits": 1,
@@ -68,6 +76,10 @@
   "total": 1
  },
  "thefalse9.com": {
+  "hits": 3,
+  "total": 3
+ },
+ "theleedspress.com": {
   "hits": 1,
   "total": 1
  },

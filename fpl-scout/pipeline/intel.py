@@ -3,8 +3,10 @@
 Rules for turning claims into changes to the numbers (per player, per effect type):
   1. A claim needs a source_url and a valid tag, or it is ignored.
   2. Fan speculation is shown but never changes the numbers.
-  3. If any confirmed claim exists (on the record from the club or manager), the newest
-     confirmed claim wins outright, at full weight.
+  3. Claims compete only with claims about the same effect on the same gameweeks: a confirmed
+     return date from GW17 does not overrule a report about GW16. Within a group, if any
+     confirmed claim exists (on the record from the club or manager), the newest confirmed
+     claim wins outright, at full weight.
   4. Otherwise rumours count only lightly on their own; two or more independent sources
      (different websites) agreeing count much more. Newer claims count double.
   5. Every weight is scaled by how reliable that website has proved in past weeks.
@@ -56,14 +58,15 @@ def load_intel(root, gw, cfg):
             c["reliability"] = round(rel_score(table, c["domain"]), 2)
             claims.append(c)
             pid = c.get("player_id")
+            gws = tuple(sorted((c.get("effect") or {}).get("gameweeks") or ()))
             for k, v in (c.get("effect") or {}).items():
                 if pid and k in EFFECT_KEYS:
-                    groups[(int(pid), k)].append((c, v))
+                    groups[(int(pid), k, gws)].append((c, v))
         claims_by_club[doc.get("club")] = {"claims": claims, "summary": doc.get("summary", ""),
                                           "generated": doc.get("generated")}
 
     effects, decisions = defaultdict(list), []
-    for (pid, key), items in groups.items():
+    for (pid, key, _gws), items in groups.items():
         conf = [(c, v) for c, v in items if c["tag"] == "confirmed"]
         rum = [(c, v) for c, v in items if c["tag"] == "rumour"]
         if conf:

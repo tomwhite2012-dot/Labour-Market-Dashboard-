@@ -136,7 +136,8 @@ Each club scout writes `intel/gw<N>/<CLUB>.json` (e.g. `intel/gw11/CHE.json`):
 - `effect` is optional. It accepts `avail`, `start_prob`, `xp_multiplier`, `penalty_taker` (true/false) and an
   optional `gameweeks` list.
 - How claims count:
-  - The newest confirmed claim wins outright.
+  - Claims compete only with claims about the same gameweeks (a confirmed return from GW17 does not
+    overrule a report about GW16). Within those, the newest confirmed claim wins outright.
   - Rumours count 25% from a single website and 75% when two or more independent websites agree.
   - Fan speculation is shown but never changes the numbers.
   - Each website's weight is scaled by how often its past start/availability claims proved right

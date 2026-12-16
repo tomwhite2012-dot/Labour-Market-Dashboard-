@@ -6,10 +6,8 @@
     "Gakpo"
   ],
   "locks_note": "Locks removed on 6 Dec 2026 (GW15) at the manager's order: far off the pace, no player is safe. Previously locked: Calafiori, Matheus N., Gakpo, Rice, Szoboszlai, João Pedro. 11 Dec 2026: Gakpo locked again at the manager's order. He starts for Liverpool when fit, has a high ceiling, and any rival would claim him.",
-  "sell": [
-    "Stach"
-  ],
-  "sell_note": "Players the manager has decided to move on (11 Dec 2026: Stach). Each gets the best swap the scout can find, even if none clears its bar; the bar for him is one week of error.",
+  "sell": [],
+  "sell_note": "Players the manager has decided to move on. Each gets the best swap the scout can find, even if none clears its bar; the bar for him is one week of error. Stach (11 Dec 2026) has gone; empty until the manager names another.",
   "lock_release_if_out_gameweeks": 4,
   "horizon_gameweeks": 3,
   "dgw_lookahead_gameweeks": 10,

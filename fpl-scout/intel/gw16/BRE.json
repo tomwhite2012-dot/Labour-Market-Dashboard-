@@ -1,0 +1,22 @@
+{
+ "club": "BRE",
+ "generated": "2026-12-16T08:00Z",
+ "summary": "Ajer missed the 2-0 win over Fulham with illness, not injury; he is expected to recover for Newcastle at home on Saturday 19 December (12:30).",
+ "claims": [
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Missed the Fulham win through illness and 'will look to recover in time for next weekend's clash against Newcastle'.",
+   "source_name": "Fantasy Football Scout, FPL notes: why Ajer missed out",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/14/fpl-notes-why-ajer-missed-out-thiago-sitters-lucky-bees",
+   "date": "2026-12-14",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.85,
+    "gameweeks": [
+     16
+    ]
+   }
+  }
+ ]
+}

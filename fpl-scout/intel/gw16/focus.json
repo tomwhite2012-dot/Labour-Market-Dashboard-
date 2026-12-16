@@ -1,0 +1,300 @@
+{
+ "gw": 16,
+ "clubs": [
+  {
+   "club": "SUN",
+   "score": 8,
+   "players": [
+    {
+     "id": 542,
+     "name": "E.Le Fée",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Knee injury - Unknown return date"
+    },
+    {
+     "id": 614,
+     "name": "Ahoka",
+     "pos": "MID",
+     "why": [
+      "short-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 539,
+     "name": "O'Nien",
+     "pos": "DEF",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "BRE",
+   "score": 6,
+   "players": [
+    {
+     "id": 87,
+     "name": "Ajer",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "d",
+     "news": "Illness - 75% chance of playing"
+    },
+    {
+     "id": 85,
+     "name": "Van den Berg",
+     "pos": "DEF",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 98,
+     "name": "Janelt",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "FUL",
+   "score": 6,
+   "players": [
+    {
+     "id": 250,
+     "name": "Leno",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 640,
+     "name": "Affengruber",
+     "pos": "DEF",
+     "why": [
+      "medium-term pick"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "MCI",
+   "score": 5,
+   "players": [
+    {
+     "id": 389,
+     "name": "Matheus N.",
+     "pos": "DEF",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 481,
+     "name": "Anderson",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "HUL",
+   "score": 5,
+   "players": [
+    {
+     "id": 586,
+     "name": "Mendy",
+     "pos": "DEF",
+     "why": [
+      "recommended claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "ARS",
+   "score": 4,
+   "players": [
+    {
+     "id": 8,
+     "name": "Calafiori",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 13,
+     "name": "Rice",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CHE",
+   "score": 4,
+   "players": [
+    {
+     "id": 165,
+     "name": "João Pedro",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Thigh injury - Unknown return date"
+    },
+    {
+     "id": 170,
+     "name": "Emegha",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "d",
+     "news": "Hamstring injury - 50% chance of playing"
+    }
+   ]
+  },
+  {
+   "club": "LIV",
+   "score": 4,
+   "players": [
+    {
+     "id": 367,
+     "name": "Gakpo",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 368,
+     "name": "Szoboszlai",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "NFO",
+   "score": 4,
+   "players": [
+    {
+     "id": 472,
+     "name": "Murillo",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "s",
+     "news": "Suspended until 27 Dec"
+    },
+    {
+     "id": 567,
+     "name": "Schlager",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CRY",
+   "score": 2,
+   "players": [
+    {
+     "id": 222,
+     "name": "Strand Larsen",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "LEE",
+   "score": 2,
+   "players": [
+    {
+     "id": 330,
+     "name": "Bogle",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "NEW",
+   "score": 2,
+   "players": [
+    {
+     "id": 566,
+     "name": "Horníček",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  }
+ ]
+}
