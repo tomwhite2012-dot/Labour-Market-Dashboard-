@@ -1,0 +1,26 @@
+{
+  "_about": "Legal minimum hourly pay in the UK. These are REAL figures (not sample data), checked on GOV.UK in December 2026. Update every April.",
+  "sample": false,
+  "effectiveFrom": "1 April 2026",
+  "source": {
+    "name": "GOV.UK: National Minimum Wage and National Living Wage rates",
+    "url": "https://www.gov.uk/national-minimum-wage-rates"
+  },
+  "rates": {
+    "age21plus":  { "label": "21 and over (National Living Wage)", "hourly": 12.71 },
+    "age18to20":  { "label": "18 to 20", "hourly": 10.85 },
+    "apprentice": { "label": "Apprentice (under 19, or 19+ in the first year)", "hourly": 8.00 }
+  },
+  "nextRates": {
+    "_about": "Already announced on GOV.UK. Switch these into 'rates' on 1 April 2027.",
+    "effectiveFrom": "1 April 2027",
+    "age21plus":  { "hourly": 13.21 },
+    "age18to20":  { "hourly": 11.27 },
+    "apprentice": { "hourly": 8.31 }
+  },
+  "annualisedHours": {
+    "_about": "Yearly pay in the app = hourly rate x 37.5 hours x 52 weeks. A simple full-time estimate.",
+    "hoursPerWeek": 37.5,
+    "weeksPerYear": 52
+  }
+}
