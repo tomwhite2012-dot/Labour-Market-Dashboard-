@@ -1,0 +1,61 @@
+{
+  "_about": "The real data sources each field in paths.json is designed to come from. Fields marked \"sample\": true are illustrative until they are joined to these sources using the SOC 2020 code (or the Skills England standard reference).",
+  "sources": {
+    "ons-ashe": {
+      "name": "ONS Annual Survey of Hours and Earnings (ASHE)",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/regionbyoccupation4digitsoc2010ashetable15",
+      "feeds": "pay.qualifiedAnnual",
+      "joinOn": "soc2020.code + region (South East)",
+      "notes": "Table 15: region by occupation (4-digit SOC). Use the median gross annual pay for full-time employees in the South East. Check the latest table is coded to SOC 2020."
+    },
+    "nmw": {
+      "name": "GOV.UK National Minimum Wage and National Living Wage rates",
+      "url": "https://www.gov.uk/national-minimum-wage-rates",
+      "feeds": "starting pay for apprenticeships and jobs (data/pay-rates.json)",
+      "joinOn": "none (national rates)",
+      "notes": "Real figures already in use."
+    },
+    "skills-england-standards": {
+      "name": "Skills England occupational standards",
+      "url": "https://skillsengland.education.gov.uk/apprenticeships/",
+      "feeds": "routes.apprenticeship.standard, level, duration, whatItIs, dayToDay",
+      "joinOn": "routes.apprenticeship.standard.reference (e.g. ST0303)",
+      "notes": "Standard titles, references and levels in this prototype were checked against the Skills England website. Durations and descriptions are written in plain English for the prototype and should be checked against each standard."
+    },
+    "faa-display-advert-api": {
+      "name": "Find an apprenticeship: Display Advert API",
+      "url": "https://developer.apprenticeships.education.gov.uk/",
+      "feeds": "vacancies (live local apprenticeship adverts) and real providers",
+      "joinOn": "standard reference (LARS code) + location (postcode / lat-long)",
+      "notes": "Needs a free API key. Because this is a static site, call it from a small server or a scheduled job that writes JSON into /data, never with the key in the browser code. For now the app links out to the public Find an apprenticeship search instead."
+    },
+    "ons-online-job-adverts": {
+      "name": "ONS online job advert estimates (by local authority and SOC 2020)",
+      "url": "https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/onlinejobadvertestimates",
+      "feeds": "localDemand.kentAdvertsPerMonth",
+      "joinOn": "soc2020.code + Kent local authorities",
+      "notes": "Sum the Kent and Medway local authorities for the occupation, or use the user's own district."
+    },
+    "skills-imperative-2035": {
+      "name": "Skills Imperative 2035 employment projections (NFER / Warwick IER)",
+      "url": "https://www.nfer.ac.uk/key-topics-expertise/education-to-employment/the-skills-imperative-2035/",
+      "feeds": "outlook.projectedChange2035 (and so outlook.rating)",
+      "joinOn": "soc2020.code (projections are published by occupation, with regional breakdowns)",
+      "notes": "Use projected employment change to 2035 for the occupation, ideally for the South East."
+    },
+    "ai-exposure": {
+      "name": "AI exposure score by occupation",
+      "url": "https://www.gov.uk/government/publications/the-impact-of-ai-on-uk-jobs-and-training",
+      "feeds": "outlook.aiExposure (and so outlook.rating)",
+      "joinOn": "soc2020.code",
+      "notes": "For example the Department for Education's 2023 'Impact of AI on UK jobs and training' occupational exposure scores. Treat as a rough guide."
+    },
+    "ncs-job-profiles": {
+      "name": "National Careers Service job profiles",
+      "url": "https://nationalcareers.service.gov.uk/explore-careers",
+      "feeds": "ncsProfile links",
+      "joinOn": "none (link only)",
+      "notes": "All links in paths.json were checked as working in December 2026."
+    }
+  }
+}
