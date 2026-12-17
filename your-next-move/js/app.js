@@ -13,18 +13,18 @@
      render(el, params, app) — draws the screen into el
    ===================================================================== */
 
-import { loadData } from './data.js';
-import { initNav, setCurrentScreen } from './nav.js';
-import { announce, prefersReducedMotion } from './ui.js';
+import { loadData } from './data.js?v=20261217a';
+import { initNav, setCurrentScreen } from './nav.js?v=20261217a';
+import { announce, prefersReducedMotion } from './ui.js?v=20261217a';
 
-import welcome from './screens/welcome.js';
-import question from './screens/questions.js';
-import job from './screens/job.js';
-import { quizIntro, quizQuestion, quizResult } from './screens/quiz.js';
-import options from './screens/options.js';
-import detail from './screens/detail.js';
-import story from './screens/story.js';
-import end from './screens/end.js';
+import welcome from './screens/welcome.js?v=20261217a';
+import question from './screens/questions.js?v=20261217a';
+import job from './screens/job.js?v=20261217a';
+import { quizIntro, quizQuestion, quizResult } from './screens/quiz.js?v=20261217a';
+import options from './screens/options.js?v=20261217a';
+import detail from './screens/detail.js?v=20261217a';
+import story from './screens/story.js?v=20261217a';
+import end from './screens/end.js?v=20261217a';
 
 // Address patterns → screen. The bit in brackets becomes params[0].
 const routes = [

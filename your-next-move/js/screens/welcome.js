@@ -3,8 +3,8 @@
    Big headline, a bouncing arrow, and two floating entry cards.
    ===================================================================== */
 
-import { state, resetState } from '../state.js';
-import { icons } from '../ui.js';
+import { state, resetState } from '../state.js?v=20261217a';
+import { icons } from '../ui.js?v=20261217a';
 
 export default {
   title: () => 'Welcome',

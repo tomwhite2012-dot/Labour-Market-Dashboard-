@@ -6,11 +6,11 @@
    their postcode, only the town.
    ===================================================================== */
 
-import { state, quickQuestionsDone, resetState } from '../state.js';
-import { getPath, esc, moneyShort, distanceText } from '../data.js';
-import { pickRoute, reach, startPay } from '../match.js';
-import { usefulLinks } from './detail.js';
-import { extLink, toast } from '../ui.js';
+import { state, quickQuestionsDone, resetState } from '../state.js?v=20261217a';
+import { getPath, esc, moneyShort, distanceText } from '../data.js?v=20261217a';
+import { pickRoute, reach, startPay } from '../match.js?v=20261217a';
+import { usefulLinks } from './detail.js?v=20261217a';
+import { extLink, toast } from '../ui.js?v=20261217a';
 
 // e.g. "plumbing apprenticeship" / "care worker job" / "hairdressing course"
 function nextMoveName(path, routeKey) {

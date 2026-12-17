@@ -2,7 +2,7 @@
    ui.js — small reusable bits of interface
    ===================================================================== */
 
-import { esc } from './data.js';
+import { esc } from './data.js?v=20261217a';
 
 /** Tell screen readers about a change (e.g. "Question 2 of 4"). */
 export function announce(text) {

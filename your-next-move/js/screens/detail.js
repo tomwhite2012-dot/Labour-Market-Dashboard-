@@ -6,10 +6,10 @@
    "Where could this take me?"
    ===================================================================== */
 
-import { state, quickQuestionsDone } from '../state.js';
-import { data, getPath, getSource, esc, distanceText, money, hourly } from '../data.js';
-import { pickRoute, reach, startPay, userQualLevel, ROUTE_LABELS, FUTURE_LABELS } from '../match.js';
-import { samplePill, wireSamplePills, extLink, icons } from '../ui.js';
+import { state, quickQuestionsDone } from '../state.js?v=20261217a';
+import { data, getPath, getSource, esc, distanceText, money, hourly } from '../data.js?v=20261217a';
+import { pickRoute, reach, startPay, userQualLevel, ROUTE_LABELS, FUTURE_LABELS } from '../match.js?v=20261217a';
+import { samplePill, wireSamplePills, extLink, icons } from '../ui.js?v=20261217a';
 
 /** Links that are useful for a path, used here and on the end card. */
 export function usefulLinks(path, routeKey) {

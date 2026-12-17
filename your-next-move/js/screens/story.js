@@ -11,10 +11,10 @@
    {town} in the text is swapped for the nearest town to the user.
    ===================================================================== */
 
-import { state, quickQuestionsDone } from '../state.js';
-import { getPath, esc, money } from '../data.js';
-import { pickRoute, reach, startPay, ROUTE_LABELS } from '../match.js';
-import { announce, icons } from '../ui.js';
+import { state, quickQuestionsDone } from '../state.js?v=20261217a';
+import { getPath, esc, money } from '../data.js?v=20261217a';
+import { pickRoute, reach, startPay, ROUTE_LABELS } from '../match.js?v=20261217a';
+import { announce, icons } from '../ui.js?v=20261217a';
 
 const COLOURS = ['lime', 'sky', 'pink', 'yellow', 'violet', 'mint', 'coral'];
 

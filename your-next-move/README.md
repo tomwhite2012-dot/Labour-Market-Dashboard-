@@ -171,3 +171,10 @@ Note: the Skills Imperative 2035 link in `sources.json` couldn't be checked auto
 - Everything works with a keyboard. Story cards use ← and →, and Escape to leave.
 - Respects the phone's "reduce motion" setting: no floating, bouncing, sliding or flipping.
 - No auto-advancing story cards, so people can read at their own pace.
+
+---
+
+## Making sure phones get the latest version
+
+Phones and browsers keep copies of the app's files for a while. Every file link carries a version tag, like `?v=20261217a`: in `index.html` (the stylesheet and `js/app.js`), in every `import` line in `js/`, and in `js/data.js` (the data files). When you publish a change, give it a new tag everywhere at once, for example by find-and-replace across the folder, so everyone gets the new files straight away. All the tags must match, or parts of the app won't share their answers.
+
