@@ -132,8 +132,8 @@ function renderPostcode(el, app) {
       </form>
       <div id="pcMsg" aria-live="polite"></div>
 
-      <div class="actions" id="skipRow" style="margin-top:auto">
-        <button class="text-link" type="button" id="skipPc">I'd rather not say. Show me options across Kent</button>
+      <div id="skipRow" class="skip-row">
+        <button class="text-link" type="button" id="skipPc">I'd rather not say. Show me all of Kent</button>
       </div>
     </div>`;
 
@@ -186,7 +186,7 @@ function renderPostcode(el, app) {
         <p>${text}</p>
         <p class="muted small">You can still look around with options from across Kent, or try a different postcode.</p>
         <button class="btn btn--primary btn--block" type="button" id="useKent">Show me Kent options anyway</button>
-        <button class="text-link" type="button" id="retry" style="display:block;margin:8px auto 0">Try a different postcode</button>
+        <button class="text-link text-link--centre" type="button" id="retry">Try a different postcode</button>
       </div>`;
     el.querySelector('#skipRow').hidden = true; // the message has its own "Kent options" button
     msg.querySelector('#useKent').addEventListener('click', () => accept(defaultPlace(), 'Show me Kent options', null));

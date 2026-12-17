@@ -123,21 +123,21 @@ export default {
           <div class="fit-msg ${fit.colour}">${esc(fit.text)}</div>
 
           <section class="card" aria-labelledby="h-what">
-            <h2 id="h-what">What it actually involves</h2>
+            <h2 id="h-what"><span class="h-ico c-sky" aria-hidden="true">🧰</span>What it actually involves</h2>
             <p>${esc(route.whatItIs)}</p>
             <dl class="kv">
               <div><dt>How long</dt><dd>${esc(route.duration)}</dd></div>
               <div><dt>${routeKey === 'college' ? 'Where you learn' : 'Typical hours'}</dt><dd>${esc(route.hours)}</dd></div>
             </dl>
             <h3>Day to day, you'd…</h3>
-            <ul class="ticks">${path.dayToDay.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+            <ul class="day-cards">${path.dayToDay.map((d, i) => `<li><span class="day-cards__n c-${['lime', 'sky', 'pink', 'yellow'][i % 4]}" aria-hidden="true">${i + 1}</span>${esc(d)}</li>`).join('')}</ul>
             <h3 style="margin-top:18px">Who you'd work with</h3>
             <p>${esc(path.workWith)}</p>
             ${route.standard ? `<p class="source">Based on the Skills England standard: <a href="${esc(route.standard.url)}" target="_blank" rel="noopener">${esc(route.standard.title)} (Level ${route.standard.level})<span class="visually-hidden"> (opens in a new tab)</span></a></p>` : ''}
           </section>
 
           <section class="card" aria-labelledby="h-reach">
-            <h2 id="h-reach">How reachable is it?</h2>
+            <h2 id="h-reach"><span class="h-ico c-mint" aria-hidden="true">📍</span>How reachable is it?</h2>
             <div class="distance-big">${esc(distanceText(r.miles))}</div>
             <p class="muted">${r.miles === null ? `There are options in ${esc(r.town)} and other parts of Kent.` : `From ${esc(place.postcode)} to ${esc(r.town)}, the nearest place we know of. (A rough guide by road.)`}</p>
             ${state.answers.drive !== 'yes' && r.miles !== null && r.miles > 10 ? `<p>That's a fair way without a car. Check the bus and train times before you apply, and ask the employer if they help with travel.</p>` : ''}
@@ -145,7 +145,7 @@ export default {
           </section>
 
           <section class="card" aria-labelledby="h-pay">
-            <div class="section-title"><h2 id="h-pay">Pay</h2>${path.pay.sample || !pay.real ? samplePill('Pay once qualified (and any "typical starting rate") is illustrative for this prototype. It will be replaced with ONS Annual Survey of Hours and Earnings figures for the South East. Minimum wage figures are real.') : ''}</div>
+            <div class="section-title"><h2 id="h-pay"><span class="h-ico c-yellow" aria-hidden="true">💷</span>Pay</h2>${path.pay.sample || !pay.real ? samplePill('Pay once qualified (and any "typical starting rate") is illustrative for this prototype. It will be replaced with ONS Annual Survey of Hours and Earnings figures for the South East. Minimum wage figures are real.') : ''}</div>
             <dl class="kv">
               <div>${startBlock}</div>
               <div><dt>${path.pay.qualifiedLabel ? 'Later, ' + esc(path.pay.qualifiedLabel) : 'Once qualified'}</dt><dd>${money(path.pay.qualifiedAnnual)}<small>a year, ${esc(path.pay.region)} average, full-time</small></dd></div>
@@ -155,7 +155,7 @@ export default {
           </section>
 
           <section class="card" aria-labelledby="h-future">
-            <div class="section-title"><h2 id="h-future">Future-proof?</h2>${future.sample ? samplePill('This rating uses illustrative figures for now. It will come from Skills Imperative 2035 employment projections and an AI exposure score.') : ''}</div>
+            <div class="section-title"><h2 id="h-future"><span class="h-ico c-violet" aria-hidden="true">🛡️</span>Future-proof?</h2>${future.sample ? samplePill('This rating uses illustrative figures for now. It will come from Skills Imperative 2035 employment projections and an AI exposure score.') : ''}</div>
             <button class="future" type="button" aria-expanded="false" aria-controls="futureMore" id="futureBtn">
               <span class="future__dots" role="img" aria-label="${future.rating} out of 3">${[1, 2, 3].map((n) => `<i class="${n <= future.rating ? 'on' : ''}"></i>`).join('')}</span>
               <span class="future__label">${esc(FUTURE_LABELS[future.rating])}</span>
@@ -169,7 +169,7 @@ export default {
           </section>
 
           <section class="card" aria-labelledby="h-contact">
-            <div class="section-title"><h2 id="h-contact">Who to contact</h2>${route.provider.sample ? samplePill('This is a made-up example provider for the prototype. Real providers will come from Find an apprenticeship and course listings.') : ''}</div>
+            <div class="section-title"><h2 id="h-contact"><span class="h-ico c-pink" aria-hidden="true">📞</span>Who to contact</h2>${route.provider.sample ? samplePill('This is a made-up example provider for the prototype. Real providers will come from Find an apprenticeship and course listings.') : ''}</div>
             <p style="margin-bottom:4px"><strong>${esc(route.provider.name)}</strong></p>
             <p class="muted small">${esc(route.provider.type)} · ${esc(r.town)}</p>
             ${extLink(route.provider.website, 'Visit their website', route.provider.sample ? 'Example link for the prototype' : '')}
