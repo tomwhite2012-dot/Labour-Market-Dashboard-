@@ -7,10 +7,10 @@
    cheap phones and works with a keyboard and screen readers.
    ===================================================================== */
 
-import { state, quickQuestionsDone } from '../state.js';
-import { data, getPath, esc, distanceText, moneyShort } from '../data.js';
-import { buildMatches, startPay, reach, ROUTE_LABELS } from '../match.js';
-import { icons, samplePill, wireSamplePills, announce, prefersReducedMotion } from '../ui.js';
+import { state, quickQuestionsDone } from '../state.js?v=20261217a';
+import { data, getPath, esc, distanceText, moneyShort } from '../data.js?v=20261217a';
+import { buildMatches, startPay, reach, ROUTE_LABELS } from '../match.js?v=20261217a';
+import { icons, samplePill, wireSamplePills, announce, prefersReducedMotion } from '../ui.js?v=20261217a';
 
 const SUITS_TEXT = { earn: 'Earn now', earnlearn: 'Earn while learning', learn: 'Learn first' };
 

@@ -5,9 +5,9 @@
    To change a question's wording or answers, edit QUESTIONS below.
    ===================================================================== */
 
-import { state } from '../state.js';
-import { esc, parseOutwardCode, lookupPostcode, defaultPlace } from '../data.js';
-import { pause, announce, prefersReducedMotion, icons } from '../ui.js';
+import { state } from '../state.js?v=20261217a';
+import { esc, parseOutwardCode, lookupPostcode, defaultPlace } from '../data.js?v=20261217a';
+import { pause, announce, prefersReducedMotion, icons } from '../ui.js?v=20261217a';
 
 const ORDER = ['postcode', 'quals', 'drive', 'suits'];
 
