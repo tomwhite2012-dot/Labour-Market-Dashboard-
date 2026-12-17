@@ -294,20 +294,39 @@ body.is-story .topbar { background: none; }
 .typing i:nth-child(2) { animation-delay: .15s; }
 .typing i:nth-child(3) { animation-delay: .3s; }
 
-.answers { display: grid; gap: 10px; margin-top: auto; padding-top: 22px; }
+.answers { display: grid; gap: 12px; margin-top: auto; padding-top: 22px; }
+/* Each answer has its own colour (--c, set inline): a coloured emoji badge,
+   and the whole tile fills with that colour when picked */
 .answer {
-  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
-  min-height: 60px; padding: 14px 18px; border-radius: var(--radius-md);
+  --c: var(--lime);
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
+  min-height: 74px; padding: 14px 18px; border-radius: var(--radius-lg);
   border: 2px solid var(--line); background: var(--surface); cursor: pointer;
-  font-weight: 650; font-size: 1.04rem;
-  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease);
+  font-weight: 750; font-size: 1.1rem; line-height: 1.25;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
   animation: slide-up var(--t-med) var(--ease) both;
 }
-.answer:hover { border-color: #444457; }
-.answer:active { transform: scale(.98); }
-.answer[aria-pressed="true"] { border-color: var(--lime); background: #1c2410; }
-.answer__emoji { font-size: 1.4rem; width: 30px; text-align: center; flex: none; }
+.answer:hover { border-color: var(--c); }
+.answer:active { transform: scale(.97); }
+.answer[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: var(--on-accent); transform: scale(1.02); }
+.answer[aria-pressed="true"] .answer__hint { color: var(--on-accent); opacity: .8; }
+.answer[aria-pressed="true"] .answer__emoji { background: rgba(0, 0, 0, .12); }
+.answer__emoji {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.6rem; background: color-mix(in srgb, var(--c) 22%, transparent);
+}
 .answer__hint { display: block; font-weight: 500; font-size: .88rem; color: var(--ink-2); margin-top: 2px; }
+/* Big stacked tiles (e.g. "What suits you right now?") */
+.answers--tiles .answer { min-height: 120px; padding: 18px 20px; font-size: 1.2rem; }
+.answers--tiles .answer__emoji { width: 58px; height: 58px; font-size: 2rem; border-radius: 18px; }
+/* Big tiles side by side (e.g. "Do you drive?") */
+.answers--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.answers--row .answer {
+  flex-direction: column; align-items: flex-start; justify-content: space-between;
+  min-height: 230px; padding: 16px 10px 16px 12px; font-size: 1.08rem; hyphens: none;
+}
+.answers--row .answer__emoji { width: 56px; height: 56px; font-size: 2rem; border-radius: 18px; }
+.answers--row .answer__hint { font-size: .85rem; margin-top: 4px; }
 
 /* Postcode input */
 .composer { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
