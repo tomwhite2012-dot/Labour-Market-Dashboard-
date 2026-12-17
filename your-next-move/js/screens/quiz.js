@@ -269,7 +269,7 @@ export const quizResult = {
           <h2>Your dream</h2>
           <p class="dream-quote">“${esc(dreamWords)}”</p>
           ${dreamPaths.length
-            ? `<p>${esc(p.dreamMatch.note)}</p><p class="muted small">Look out for “Linked to your dream” on your options.</p>`
+            ? `<p>${esc(p.dreamMatch.note)}</p>${p.dreamMatch.keepGoing ? `<p>${esc(p.dreamMatch.keepGoing)}</p>` : ''}<p class="muted small">Look out for “Linked to your dream” on your options.</p>`
             : `<p>That's a big one, and worth holding on to. We haven't got a route for it in here yet, but a careers adviser can help you find a real way in.</p>`}
         </div>` : ''}
 

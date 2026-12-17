@@ -2347,6 +2347,365 @@
     "text": "I like things to add up, literally. My firm pays for my exams, and there's a clear ladder to climb.",
     "who": "Example: accounts apprentice, 21"
    }
+  },
+  {
+   "id": "sports-coach",
+   "title": "Sports coach or leisure assistant",
+   "cardTitle": "Sport and coaching",
+   "emoji": "⚽",
+   "colour": "lime",
+   "soc2020": {
+    "code": "3432",
+    "name": "Sports coaches, instructors and officials"
+   },
+   "keywords": [
+    "sport",
+    "sports",
+    "football",
+    "coach",
+    "coaching",
+    "fitness",
+    "gym",
+    "leisure",
+    "pe",
+    "athlete",
+    "active"
+   ],
+   "holland": {
+    "S": 3,
+    "R": 2,
+    "E": 1
+   },
+   "values": [
+    "helping",
+    "team",
+    "variety"
+   ],
+   "summary": "Run sessions, coach teams and get people of all ages moving, from kids' football to walking groups.",
+   "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/sports-coach",
+   "faaSearchTerm": "sport",
+   "jobSearchTerm": "leisure assistant",
+   "routes": {
+    "apprenticeship": {
+     "shortName": "sports coaching apprenticeship",
+     "level": 2,
+     "duration": "About 18 months",
+     "hours": "30 to 40 a week, including evenings and weekends",
+     "entryLevel": 0,
+     "entryNote": "Often no set entry requirements. You'll work on English and maths along the way if you need to.",
+     "whatItIs": "A paid job with a leisure centre, club or community sports charity. You plan and run activity sessions, and finish as a qualified community activator coach.",
+     "standard": {
+      "reference": "ST0478",
+      "title": "Community activator coach",
+      "level": 2,
+      "url": "https://skillsengland.education.gov.uk/apprenticeships/st0478",
+      "status": "Approved for delivery (checked Dec 2026)"
+     },
+     "provider": {
+      "name": "Active Kent Training (example)",
+      "type": "Training provider",
+      "website": "https://example.org/active-kent-training",
+      "sample": true
+     },
+     "locations": [
+      "Maidstone",
+      "Canterbury",
+      "Ashford",
+      "Gillingham",
+      "Dartford",
+      "Folkestone",
+      "Margate",
+      "Tonbridge"
+     ]
+    },
+    "college": {
+     "shortName": "sport course",
+     "level": 2,
+     "duration": "1 year",
+     "hours": "About 3 days a week at college",
+     "entryLevel": 0,
+     "entryNote": "Level 1 and 2 sport courses usually have no formal entry requirements.",
+     "whatItIs": "A full-time college course in sport and fitness: coaching, fitness, how the body works, and running sessions for others.",
+     "standard": null,
+     "provider": {
+      "name": "Garden of England College (example)",
+      "type": "College",
+      "website": "https://example.org/garden-of-england-college",
+      "sample": true
+     },
+     "locations": [
+      "Maidstone",
+      "Canterbury",
+      "Dartford",
+      "Broadstairs",
+      "Ashford",
+      "Folkestone"
+     ]
+    },
+    "job": {
+     "shortName": "leisure centre job",
+     "level": null,
+     "duration": "Start straight away",
+     "hours": "Shifts, often early mornings, evenings and weekends",
+     "entryLevel": 0,
+     "entryNote": "No qualifications needed to start as a leisure assistant. Many centres pay for your lifeguard or coaching badges.",
+     "whatItIs": "Start as a leisure assistant at a gym or pool: setting up equipment, helping customers and keeping things safe. Lots of coaches and instructors started like this.",
+     "standard": null,
+     "provider": {
+      "name": "Kent Leisure Centres (example)",
+      "type": "Employer",
+      "website": "https://example.org/kent-leisure-centres",
+      "sample": true
+     },
+     "locations": [
+      "Maidstone",
+      "Tonbridge",
+      "Canterbury",
+      "Ashford",
+      "Sittingbourne",
+      "Dover",
+      "Gravesend",
+      "Sevenoaks"
+     ]
+    }
+   },
+   "dayToDay": [
+    "Set up and run sessions for kids, adults or older people",
+    "Coach skills and keep everyone safe",
+    "Get people who don't usually do sport to give it a go",
+    "Help at events, matches and holiday camps"
+   ],
+   "workWith": "A leisure centre, club or community sports team, plus the people who come to your sessions. You'll often work with schools, youth workers and councils.",
+   "pay": {
+    "region": "South East",
+    "qualifiedAnnual": 24000,
+    "source": "ons-ashe",
+    "sample": true
+   },
+   "outlook": {
+    "rating": 2,
+    "projectedChange2035": "steady",
+    "aiExposure": "low",
+    "sample": true,
+    "explain": "An app can't run a football session or keep a nervous kid going. Lots of coaching work is part-time, so many people mix it with other jobs."
+   },
+   "localDemand": {
+    "kentAdvertsPerMonth": 70,
+    "source": "ons-online-job-adverts",
+    "sample": true
+   },
+   "vacancies": {
+    "source": "faa-display-advert-api",
+    "live": false
+   },
+   "story": [
+    {
+     "stage": "First weeks",
+     "emoji": "🧺",
+     "title": "Cones and bibs",
+     "text": "You're setting up kit and helping the lead coach at sessions around {town}. You learn the safety stuff and everyone's names fast."
+    },
+    {
+     "stage": "First months",
+     "emoji": "📣",
+     "title": "Your first session",
+     "text": "You run part of a kids' session on your own. It's loud and a bit chaotic, but they want you back next week."
+    },
+    {
+     "stage": "End of year one",
+     "emoji": "🏅",
+     "title": "Your own groups",
+     "text": "You're planning and running your own sessions, and you've picked up a coaching badge or two along the way."
+    },
+    {
+     "stage": "In 3 to 5 years",
+     "emoji": "🚀",
+     "title": "Where it leads",
+     "text": "You could be a community sports officer, a fitness instructor, a team coach, or running holiday camps of your own."
+    }
+   ],
+   "quote": {
+    "text": "I was never going to play for England, but I'm still in sport every day. Seeing a kid who hated PE score their first goal is the best bit.",
+    "who": "Example: sports coaching apprentice, 19"
+   }
+  },
+  {
+   "id": "live-events",
+   "title": "Live event or sound technician",
+   "cardTitle": "Live events and sound",
+   "emoji": "🎛️",
+   "colour": "violet",
+   "soc2020": {
+    "code": "3417",
+    "name": "Photographers, audio-visual and broadcasting equipment operators"
+   },
+   "keywords": [
+    "music",
+    "sound",
+    "gigs",
+    "festival",
+    "festivals",
+    "events",
+    "lighting",
+    "stage",
+    "theatre",
+    "dj",
+    "audio",
+    "concert",
+    "venue"
+   ],
+   "holland": {
+    "R": 3,
+    "A": 2,
+    "I": 1
+   },
+   "values": [
+    "variety",
+    "team",
+    "freedom"
+   ],
+   "summary": "Set up the sound, lights and stage that make gigs, festivals and shows happen.",
+   "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/live-sound-engineer",
+   "faaSearchTerm": "live event",
+   "jobSearchTerm": "event crew",
+   "routes": {
+    "apprenticeship": {
+     "shortName": "live events apprenticeship",
+     "level": 3,
+     "duration": "About 2 years",
+     "hours": "Around 40 a week, with lots of evenings and weekends",
+     "entryLevel": 1,
+     "entryNote": "Employers often like some GCSEs. You'll need English and maths at Level 2 before you finish, and you can work on them along the way.",
+     "whatItIs": "A paid job with a venue or events company. You learn to rig, run and fix sound, lighting and video kit, and finish as a qualified production technician.",
+     "standard": {
+      "reference": "ST1297",
+      "title": "Creative industries production technician",
+      "level": 3,
+      "url": "https://skillsengland.education.gov.uk/apprenticeships/st1297",
+      "status": "Approved for delivery (checked Dec 2026)"
+     },
+     "provider": {
+      "name": "Stage and Sound Kent (example)",
+      "type": "Training provider",
+      "website": "https://example.org/stage-and-sound-kent",
+      "sample": true
+     },
+     "locations": [
+      "Canterbury",
+      "Margate",
+      "Folkestone",
+      "Maidstone",
+      "Tunbridge Wells",
+      "Dartford"
+     ]
+    },
+    "college": {
+     "shortName": "music technology course",
+     "level": 2,
+     "duration": "1 year",
+     "hours": "About 3 days a week at college",
+     "entryLevel": 0,
+     "entryNote": "Level 2 courses usually have no formal entry requirements, though some ask to hear about what you've done.",
+     "whatItIs": "A full-time course in music technology or production arts: recording, live sound, lighting and putting on real shows.",
+     "standard": null,
+     "provider": {
+      "name": "Garden of England College (example)",
+      "type": "College",
+      "website": "https://example.org/garden-of-england-college",
+      "sample": true
+     },
+     "locations": [
+      "Canterbury",
+      "Maidstone",
+      "Broadstairs",
+      "Dartford",
+      "Folkestone"
+     ]
+    },
+    "job": {
+     "shortName": "event crew job",
+     "level": null,
+     "duration": "Start straight away",
+     "hours": "Casual shifts, often evenings, weekends and summer festivals",
+     "entryLevel": 0,
+     "entryNote": "No qualifications needed to start on event crew. Being reliable and turning up on time matters most.",
+     "whatItIs": "Start as event crew: loading in, building stages and packing down after gigs and festivals. It's how a lot of technicians got their first break.",
+     "standard": null,
+     "provider": {
+      "name": "South East Event Crew (example)",
+      "type": "Employer",
+      "website": "https://example.org/south-east-event-crew",
+      "sample": true
+     },
+     "locations": [
+      "Canterbury",
+      "Margate",
+      "Folkestone",
+      "Maidstone",
+      "Dartford",
+      "Tunbridge Wells"
+     ]
+    }
+   },
+   "dayToDay": [
+    "Load in and set up sound, lights and stage kit",
+    "Run the desk or follow cues during a show",
+    "Fix things fast when they go wrong",
+    "Pack everything down after the last song"
+   ],
+   "workWith": "A small crew of technicians, plus bands, performers, venue staff and event organisers. Plenty of technicians go freelance once they've built up contacts.",
+   "pay": {
+    "region": "South East",
+    "qualifiedAnnual": 27000,
+    "source": "ons-ashe",
+    "sample": true
+   },
+   "outlook": {
+    "rating": 2,
+    "projectedChange2035": "steady",
+    "aiExposure": "medium",
+    "sample": true,
+    "explain": "Live shows still need people to rig and run them, though some studio and editing work is changing with new tech. Work can be seasonal and a mix of contracts."
+   },
+   "localDemand": {
+    "kentAdvertsPerMonth": 25,
+    "source": "ons-online-job-adverts",
+    "sample": true
+   },
+   "vacancies": {
+    "source": "faa-display-advert-api",
+    "live": false
+   },
+   "story": [
+    {
+     "stage": "First weeks",
+     "emoji": "📦",
+     "title": "Load-in",
+     "text": "You're carrying cases, running cables and learning which end of a speaker is which at a venue near {town}. Your feet ache, but the first soundcheck gives you chills."
+    },
+    {
+     "stage": "First months",
+     "emoji": "🎚️",
+     "title": "Hands on the desk",
+     "text": "You're patching mics and running monitors for smaller acts, with a senior tech watching over your shoulder."
+    },
+    {
+     "stage": "End of year one",
+     "emoji": "💡",
+     "title": "Your first show",
+     "text": "You run sound or lights for a whole show yourself. Festival season is long days, but you've never felt more part of something."
+    },
+    {
+     "stage": "In 3 to 5 years",
+     "emoji": "🎤",
+     "title": "Where it leads",
+     "text": "You could be a sound engineer, lighting designer or production manager, or freelance and touring."
+    }
+   ],
+   "quote": {
+    "text": "I wanted to be in a band. Now I'm the reason the band sounds good, and I get paid to be at gigs every weekend.",
+    "who": "Example: live events apprentice, 21"
+   }
   }
  ]
 }
