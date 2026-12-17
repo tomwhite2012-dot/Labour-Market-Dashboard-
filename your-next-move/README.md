@@ -49,7 +49,7 @@ your-next-move/
 │       └── end.js            7. Shareable end card
 └── data/
     ├── paths.json        The careers paths (the main thing to edit)
-    ├── quiz.json         Quiz questions and the six interest types
+    ├── quiz.json         Quiz questions, the six interest types, work values, strengths and dream links
     ├── places.json       Kent postcode districts and town locations
     ├── pay-rates.json    Minimum wage rates (real, from GOV.UK)
     └── sources.json      The real data sources each field is meant to come from
@@ -75,6 +75,7 @@ All content lives in `/data`. Edit the JSON files in any text editor (or on GitH
 | `entrySoc2020` | Optional. The starting job when it differs from the goal (e.g. warehouse operative → team leader) | ONS SOC 2020 |
 | `keywords` | Words that find this path in the job search | – |
 | `holland` | Interest mix, e.g. `{"R":3,"I":1}`. Letters: R practical, I investigative, A creative, S helping, E leading/selling, C organising | Could be mapped from O\*NET interest profiles |
+| `values` | What the work tends to offer, from: money, security, freedom, helping, progress, team, variety. Matched against the quiz's "What matters most to you" | Judgement for the prototype; could be mapped from O\*NET work values |
 | `routes.apprenticeship / college / job` | Ways in. A path needs at least one | see below |
 | `routes.*.standard` | Skills England standard: `reference` (e.g. `ST0303`), `title`, `level`, `url` | **Skills England occupational standards** |
 | `routes.*.duration`, `whatItIs`, `hours` | Plain-English description | Skills England standards (duration, overview) |
@@ -111,7 +112,14 @@ Apprenticeship durations and descriptions are written in plain English for the p
 
 ### Other files
 
-- **`quiz.json`**: each answer lists one or two Holland type letters. The first gets 2 points, the second 1. You can reword anything, add or remove questions, and change the six type names and blurbs.
+- **`quiz.json`**: the quiz blends several careers models. Each question has a `kind`:
+  - `holland`: each answer lists one or two Holland type letters. The first gets 2 points, the second 1. The six scenario questions are balanced so every type is offered equally often, and ties are never broken by the order of the letters.
+  - `rolemodel`: "who did you look up to growing up?" (Savickas's career construction theory). Adds Holland points and is reflected back on the results.
+  - `values`: what matters most in a job, matched against each path's `values` (loosely based on O\*NET's work values, plus money).
+  - `strengths`: what they're already good at, in plain words (inspired by strengths-based approaches such as VIA). Shown on the results to build confidence; doesn't change the matches.
+  - `dream`: tap a suggestion or type their own. `dreams` links words like "influencer" to real paths, which get a boost and are always shown.
+  - `openness`: how open they are to a wildcard (Krumboltz's planned happenstance). It decides how far the surprise card strays from their answers.
+  You can reword anything, add or remove questions, and change the type names and blurbs.
 - **`places.json`**: `districts` maps each Kent postcode district (e.g. `ME14`) to a town; `towns` holds rough coordinates for distance. `outside` and `areaNames` give friendly messages for postcodes outside Kent (e.g. "TN34 is in East Sussex"). Medway is treated as part of Kent. For more accuracy, swap in centroids from the ONS Postcode Directory.
 - **`pay-rates.json`**: update every April. Yearly figures in the app are the hourly rate × 37.5 hours × 52 weeks.
 - **`sources.json`**: names and links for every real data source, which fields each one feeds, and what to join on.
@@ -122,7 +130,8 @@ Apprenticeship durations and descriptions are written in plain English for the p
 
 In `js/match.js`. Each path gets a score out of 1:
 
-- **60%** interest fit: the user's quiz scores (or, on the "I know" route, the chosen job's profile) compared with the path's `holland` mix
+- **50%** interest fit: the user's quiz scores (or, on the "I know" route, the chosen job's profile) compared with the path's `holland` mix
+- **10%** values fit: how many of the things that matter to them (from the quiz) the path's `values` offer
 - **20%** route fit: does it offer the route they picked under "What suits you right now?"
 - **10%** qualifications: does their level meet the route's `entryLevel`?
 - **10%** reach: distance to the nearest location, softened if they drive

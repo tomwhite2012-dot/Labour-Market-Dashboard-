@@ -3,17 +3,20 @@
    ---------------------------------------------------------------------
    The matching is deliberately simple and easy to tweak. Each path gets
    a score out of 1 made up of:
-     60%  how well its interest types match the user's (quiz or chosen job)
+     50%  how well its interest types match the user's (quiz or chosen job)
+     10%  how well what it offers matches what matters to them (quiz values)
      20%  whether its route fits "what suits you right now"
      10%  whether their qualifications meet the usual entry requirements
      10%  how easy it is to get to (distance, and whether they drive)
-   Change WEIGHTS to rebalance.
+   Paths linked to the dream they typed get a small extra boost, and at
+   least one of them is always shown. Change WEIGHTS to rebalance.
    ===================================================================== */
 
 import { state } from './state.js';
 import { data, getPath, nearestLocation, yearlyFromHourly } from './data.js';
 
-const WEIGHTS = { interest: 0.6, route: 0.2, quals: 0.1, reach: 0.1 };
+const WEIGHTS = { interest: 0.5, values: 0.1, route: 0.2, quals: 0.1, reach: 0.1 };
+const DREAM_BOOST = 0.15;
 
 // Which kind of route to show first for each answer to "What suits you right now?"
 export const ROUTE_ORDER = {
@@ -37,17 +40,77 @@ export function userQualLevel() {
 
 /* ---------- Quiz scoring ---------- */
 
-/** Turn quiz answers into a 0–1 score for each Holland type. */
-export function scoreHolland(answers) {
-  const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+/** The paths linked to what someone typed or tapped for their dream. */
+export function dreamLinks(dreamAnswer) {
+  if (!dreamAnswer) return { matched: null, paths: [] };
+  // Lower case, punctuation turned into spaces, so "Influencer!!" still matches "influencer"
+  const clean = (t) => ` ${String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const text = clean(dreamAnswer.text);
+  const byChip = data.quiz.dreams.find((d) => d.id === dreamAnswer.chip);
+  const byWords = data.quiz.dreams.find((d) => d.words.some((w) => {
+    const word = clean(w).trim();
+    return text.includes(` ${word} `) || text.includes(` ${word}s `);
+  }));
+  const matched = byWords || byChip || null;
+  return { matched, paths: matched ? matched.paths : [] };
+}
+
+/**
+ * Turn quiz answers into a profile:
+ *   holland   0–1 score for each Holland type (from the scenario and role-model questions)
+ *   values    what matters to them, e.g. ['money', 'team']
+ *   strengths what they're already good at
+ *   roleModel the role-model option they picked (Savickas)
+ *   dream     { text, chip } and the paths linked to it
+ *   openness  'high' | 'some' | 'low' (Krumboltz): how far the wildcard can stray
+ */
+export function scoreProfile(answers) {
+  const raw = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+  const mains = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+  const lastMain = { R: -1, I: -1, A: -1, S: -1, E: -1, C: -1 };
+  const profile = { holland: null, values: [], strengths: [], roleModel: null, dream: null, dreamPaths: [], dreamMatch: null, openness: 'some' };
+
   data.quiz.questions.forEach((q, i) => {
-    const opt = q.options.find((o) => o.id === answers[i]);
-    if (!opt) return;
-    opt.types.forEach((t, n) => { scores[t] += n === 0 ? 2 : 1; });
+    const a = answers[i];
+    if (a === undefined || a === null) return;
+    if (q.kind === 'holland' || q.kind === 'rolemodel') {
+      const opt = q.options.find((o) => o.id === a);
+      if (!opt) return;
+      opt.types.forEach((t, n) => {
+        raw[t] += n === 0 ? 2 : 1;
+        if (n === 0) { mains[t] += 1; lastMain[t] = i; }
+      });
+      if (q.kind === 'rolemodel') profile.roleModel = opt;
+    } else if (q.kind === 'values') {
+      profile.values = Array.isArray(a) ? a.slice() : [];
+    } else if (q.kind === 'strengths') {
+      profile.strengths = Array.isArray(a) ? a.slice() : [];
+    } else if (q.kind === 'dream') {
+      if (a.text || a.chip) {
+        profile.dream = { text: a.text || '', chip: a.chip || null };
+        const links = dreamLinks(profile.dream);
+        profile.dreamMatch = links.matched;
+        profile.dreamPaths = links.paths;
+      }
+    } else if (q.kind === 'openness') {
+      profile.openness = a;
+    }
   });
-  const max = Math.max(...Object.values(scores), 1);
-  for (const k in scores) scores[k] = Math.round((scores[k] / max) * 100) / 100;
-  return scores;
+
+  // Ties are broken fairly, never by the order of the letters: first by how
+  // often a type was the main answer, then by which was picked most recently.
+  const keyed = {};
+  for (const t in raw) keyed[t] = raw[t] + mains[t] * 0.01 + (lastMain[t] + 1) * 0.0001;
+  const max = Math.max(...Object.values(keyed), 1);
+  const holland = {};
+  for (const t in keyed) holland[t] = Math.round((keyed[t] / max) * 1000) / 1000;
+  profile.holland = holland;
+  return profile;
+}
+
+/** Kept for anything that only needs the interest scores. */
+export function scoreHolland(answers) {
+  return scoreProfile(answers).holland;
 }
 
 /** A path's own interest mix, scaled so its strongest type = 1. */
@@ -118,8 +181,16 @@ function scorePath(user, path) {
   }
 
   const interest = interestFit(user, path);
-  const score = WEIGHTS.interest * interest + WEIGHTS.route * routeFit + WEIGHTS.quals * qualsFit + WEIGHTS.reach * reachFit;
-  return { pathId: path.id, routeKey, score, interest };
+
+  // What matters to them (from the quiz). No answer counts as neutral.
+  const wanted = (state.profile && state.profile.values) || [];
+  const valuesFit = wanted.length ? wanted.filter((v) => (path.values || []).includes(v)).length / wanted.length : 0.5;
+
+  const dream = Boolean(state.profile && state.profile.dreamPaths.includes(path.id));
+
+  const score = WEIGHTS.interest * interest + WEIGHTS.values * valuesFit + WEIGHTS.route * routeFit
+    + WEIGHTS.quals * qualsFit + WEIGHTS.reach * reachFit + (dream ? DREAM_BOOST : 0);
+  return { pathId: path.id, routeKey, score, interest, dream };
 }
 
 /** The user's interest mix: from the quiz, or (for the "I know" route) from the job they picked. */
@@ -140,19 +211,30 @@ export function buildMatches() {
     const chosen = scored.find((s) => s.pathId === state.chosenPathId);
     picks = [{ ...chosen, reason: 'Your pick' }, ...scored.filter((s) => s !== chosen).slice(0, 2).map((s) => ({ ...s, reason: 'Uses similar skills' }))];
   } else {
-    picks = scored.slice(0, 4).map((s, i) => ({ ...s, reason: i === 0 ? 'Top match' : s.interest > 0.6 ? 'Strong match' : 'Good match' }));
+    picks = scored.slice(0, 4);
+    // Always show at least one real way in to their dream, if we have one
+    if (!picks.some((s) => s.dream)) {
+      const bestDream = scored.find((s) => s.dream);
+      if (bestDream) picks = [...picks.slice(0, 3), bestDream];
+    }
+    picks = picks.map((s, i) => ({ ...s, reason: s.dream ? 'Linked to your dream' : i === 0 ? 'Top match' : s.interest > 0.6 ? 'Strong match' : 'Good match' }));
   }
 
-  // Surprise: something outside their usual types, but still within reach
+  // Surprise (Krumboltz's planned happenstance): something they might not have thought of.
+  // How far it strays depends on how open they said they were to a wildcard.
+  const openness = (state.profile && state.profile.openness) || 'some';
   const topTypes = Object.entries(user).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
   const pickedIds = picks.map((p) => p.pathId);
   const candidates = scored.filter((s) => {
     if (pickedIds.includes(s.pathId)) return false;
     const path = getPath(s.pathId);
     const pathTop = Object.entries(path.holland).sort((a, b) => b[1] - a[1])[0][0];
-    return !topTypes.includes(pathTop);
+    // 'low': stay within their top two types; otherwise go outside them
+    return openness === 'low' ? topTypes.includes(pathTop) : !topTypes.includes(pathTop);
   });
-  const pool = candidates.length ? candidates.slice(0, 5) : scored.filter((s) => !pickedIds.includes(s.pathId));
+  // 'high' draws from the whole wider pool; 'some' and 'low' from the closest few
+  const poolSize = openness === 'high' ? candidates.length : 5;
+  const pool = candidates.length ? candidates.slice(0, poolSize) : scored.filter((s) => !pickedIds.includes(s.pathId));
   const surprise = pool[Math.floor(Math.random() * pool.length)];
 
   state.matches = picks;

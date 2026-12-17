@@ -1,5 +1,5 @@
 {
- "_about": "Careers paths for the Kent pilot. One path per SOC 2020 occupation (codes checked against the ONS SOC 2020 structure, August 2026 edition). Where the first job is a different occupation from the goal (e.g. warehouse operative to team leader), entrySoc2020 gives the starting one. Fields marked \"sample\": true are illustrative and should be replaced from the real sources named in sources.json. Providers are made-up examples (all links go to example.org). Quotes are example quotes written for the prototype, not from real people. See README.md for every field.",
+ "_about": "Careers paths for the Kent pilot. One path per SOC 2020 occupation (codes checked against the ONS SOC 2020 structure, August 2026 edition). Where the first job is a different occupation from the goal (e.g. warehouse operative to team leader), entrySoc2020 gives the starting one. Fields marked \"sample\": true are illustrative and should be replaced from the real sources named in sources.json. Providers are made-up examples (all links go to example.org). Quotes are example quotes written for the prototype, not from real people. See README.md for every field. Each path's 'values' (what the work tends to offer: money, security, freedom, helping, progress, team, variety) are a judgement for the prototype, matched against the quiz's 'What matters most to you' question.",
  "region": "South East",
  "paths": [
   {
@@ -28,6 +28,12 @@
     "I": 1,
     "C": 1
    },
+   "values": [
+    "money",
+    "freedom",
+    "security",
+    "variety"
+   ],
    "summary": "Fit and fix the pipes, boilers and heating that keep homes warm and water flowing.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/plumber",
    "faaSearchTerm": "plumbing",
@@ -172,6 +178,12 @@
     "I": 2,
     "C": 1
    },
+   "values": [
+    "money",
+    "freedom",
+    "progress",
+    "security"
+   ],
    "summary": "Install and fix the wiring, lighting and power that buildings run on, including solar panels and car chargers.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/electrician",
    "faaSearchTerm": "electrician",
@@ -315,6 +327,11 @@
     "A": 2,
     "E": 1
    },
+   "values": [
+    "team",
+    "variety",
+    "progress"
+   ],
    "summary": "Cook in a professional kitchen, from prepping veg to running your own section.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/chef",
    "faaSearchTerm": "chef",
@@ -485,6 +502,11 @@
     "R": 1,
     "C": 1
    },
+   "values": [
+    "helping",
+    "security",
+    "team"
+   ],
    "summary": "Help people live well, at home or in a care home, with everyday things they find hard.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/care-worker",
    "faaSearchTerm": "adult care",
@@ -636,6 +658,11 @@
     "E": 1,
     "R": 1
    },
+   "values": [
+    "freedom",
+    "variety",
+    "team"
+   ],
    "summary": "Cut, colour and style hair, and make people feel good about how they look.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/hairdresser",
    "faaSearchTerm": "hair",
@@ -783,6 +810,11 @@
     "E": 3,
     "C": 1
    },
+   "values": [
+    "progress",
+    "variety",
+    "freedom"
+   ],
    "summary": "Help businesses get noticed online, with social media posts, emails, ads and websites.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/social-media-manager",
    "faaSearchTerm": "marketing",
@@ -927,6 +959,10 @@
     "C": 2,
     "R": 1
    },
+   "values": [
+    "security",
+    "progress"
+   ],
    "summary": "Run tests and experiments in a science lab, in industries like medicine, food or water.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/laboratory-technician",
    "faaSearchTerm": "laboratory",
@@ -1075,6 +1111,11 @@
     "C": 2,
     "E": 1
    },
+   "values": [
+    "security",
+    "team",
+    "progress"
+   ],
    "summary": "Keep goods moving in a busy warehouse, and work your way up to leading a team.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/warehouse-worker",
    "faaSearchTerm": "warehouse",
@@ -1222,6 +1263,12 @@
     "I": 1,
     "R": 1
    },
+   "values": [
+    "helping",
+    "security",
+    "progress",
+    "team"
+   ],
    "summary": "Work alongside nurses in a hospital or clinic, looking after patients. A route into nursing.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/healthcare-assistant",
    "faaSearchTerm": "healthcare support",
@@ -1393,6 +1440,11 @@
     "A": 1,
     "C": 1
    },
+   "values": [
+    "money",
+    "freedom",
+    "team"
+   ],
    "summary": "Build walls, homes and extensions brick by brick, mostly outdoors on building sites.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/bricklayer",
    "faaSearchTerm": "bricklayer",
@@ -1540,6 +1592,11 @@
     "A": 1,
     "C": 2
    },
+   "values": [
+    "money",
+    "progress",
+    "freedom"
+   ],
    "summary": "Write the code behind apps, websites and systems, and fix it when it breaks.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/software-developer",
    "faaSearchTerm": "software developer",
@@ -1686,6 +1743,11 @@
     "S": 2,
     "C": 1
    },
+   "values": [
+    "team",
+    "progress",
+    "variety"
+   ],
    "summary": "Work in a shop helping customers, and move up to running shifts and leading a team.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/sales-assistant",
    "faaSearchTerm": "retail",
@@ -1836,6 +1898,11 @@
     "A": 2,
     "C": 1
    },
+   "values": [
+    "helping",
+    "team",
+    "security"
+   ],
    "summary": "Help young children learn, play and grow in a nursery or pre-school.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/nursery-worker",
    "faaSearchTerm": "early years",
@@ -1981,6 +2048,11 @@
     "R": 3,
     "I": 2
    },
+   "values": [
+    "security",
+    "progress",
+    "money"
+   ],
    "summary": "Service and repair cars and vans in a garage, including electric vehicles.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/motor-mechanic",
    "faaSearchTerm": "vehicle technician",
@@ -2127,6 +2199,11 @@
     "I": 1,
     "E": 1
    },
+   "values": [
+    "security",
+    "progress",
+    "money"
+   ],
    "summary": "Keep track of a business's money: bills, payments, wages and spreadsheets.",
    "ncsProfile": "https://nationalcareers.service.gov.uk/job-profiles/bookkeeper",
    "faaSearchTerm": "accounts",
