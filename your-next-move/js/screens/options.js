@@ -58,7 +58,7 @@ export default {
 
   render(el, _p, app) {
     // Re-work the matches only if their answers changed (so the surprise stays the same if they come back)
-    const key = JSON.stringify([state.entry, state.answers.postcode, state.answers.quals, state.answers.drive, state.answers.suits, state.chosenPathId, state.holland]);
+    const key = JSON.stringify([state.entry, state.answers.postcode, state.answers.quals, state.answers.drive, state.answers.suits, state.chosenPathId, state.holland, state.profile]);
     if (!state.matches.length || state.matchKey !== key) {
       buildMatches();
       state.matchKey = key;

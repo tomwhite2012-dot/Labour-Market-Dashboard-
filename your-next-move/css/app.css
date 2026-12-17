@@ -351,6 +351,25 @@ body.is-story .topbar { background: none; }
 .quiz-answer:active { transform: scale(.97); }
 .quiz-answer[aria-pressed="true"] { border-color: var(--lime); background: #1c2410; transform: scale(1.02); }
 .quiz-answer__emoji { font-size: 1.8rem; }
+.quiz-sub { margin: -6px 0 14px; }
+/* Pick-several questions and three-answer questions: shorter tiles */
+.quiz-answers--multi .quiz-answer,
+.quiz-answers--three .quiz-answer { min-height: 66px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 12px 14px; }
+.quiz-answers--multi .quiz-answer__emoji,
+.quiz-answers--three .quiz-answer__emoji { font-size: 1.5rem; }
+.quiz-answers--multi .quiz-answer:nth-child(n+5) { animation-delay: 160ms; }
+.quiz-answers--three { grid-template-columns: 1fr; }
+.quiz-count { text-align: center; margin: 14px 0 0; }
+/* The dream question */
+.dream-chips { margin-bottom: 18px; }
+.dream-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.dream-input input { padding-left: 20px; }
+/* Quiz result extras */
+.result-chip { cursor: default; animation: none; }
+.strength-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.strength-list li { display: flex; gap: 12px; align-items: flex-start; }
+.strength-list__emoji { font-size: 1.5rem; line-height: 1.2; }
+.dream-quote { font-size: 1.25rem; font-weight: 800; margin-bottom: .5em; }
 
 /* Quiz result */
 .type-badges { display: grid; gap: 12px; margin: 10px 0 18px; }
