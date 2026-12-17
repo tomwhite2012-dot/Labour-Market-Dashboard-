@@ -18,7 +18,7 @@ export async function loadData() {
   const files = ['paths', 'places', 'quiz', 'pay-rates', 'sources'];
   const results = await Promise.all(
     files.map((name) =>
-      fetch(`data/${name}.json`).then((res) => {
+      fetch(`data/${name}.json?v=20261217a`).then((res) => {
         if (!res.ok) throw new Error(`Could not load data/${name}.json`);
         return res.json();
       })

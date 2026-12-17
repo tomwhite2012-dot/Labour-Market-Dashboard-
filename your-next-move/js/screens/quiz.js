@@ -15,10 +15,10 @@
      openness   tap one; how open they are to a wildcard (Krumboltz)
    ===================================================================== */
 
-import { state, quickQuestionsDone } from '../state.js';
-import { data, esc, getPath } from '../data.js';
-import { pause, announce } from '../ui.js';
-import { scoreProfile } from '../match.js';
+import { state, quickQuestionsDone } from '../state.js?v=20261217a';
+import { data, esc, getPath } from '../data.js?v=20261217a';
+import { pause, announce } from '../ui.js?v=20261217a';
+import { scoreProfile } from '../match.js?v=20261217a';
 
 const guardQuiz = () => (!state.entry ? 'welcome' : !quickQuestionsDone() ? 'q/postcode' : null);
 

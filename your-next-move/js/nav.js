@@ -13,8 +13,8 @@
    Nothing in the context identifies the person: no name, no full postcode.
    ===================================================================== */
 
-import { state } from './state.js';
-import { getPath } from './data.js';
+import { state } from './state.js?v=20261217a';
+import { getPath } from './data.js?v=20261217a';
 
 // Updated by the router every time the screen changes
 const current = { route: 'welcome', title: 'Welcome' };

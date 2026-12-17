@@ -3,9 +3,9 @@
    Type to search, or tap one of the chips.
    ===================================================================== */
 
-import { state, quickQuestionsDone } from '../state.js';
-import { data, esc } from '../data.js';
-import { icons, pause } from '../ui.js';
+import { state, quickQuestionsDone } from '../state.js?v=20261217a';
+import { data, esc } from '../data.js?v=20261217a';
+import { icons, pause } from '../ui.js?v=20261217a';
 
 /** Does a path match what the user typed? Checks the title and keywords. */
 function matchesQuery(path, q) {

@@ -12,8 +12,8 @@
    least one of them is always shown. Change WEIGHTS to rebalance.
    ===================================================================== */
 
-import { state } from './state.js';
-import { data, getPath, nearestLocation, yearlyFromHourly } from './data.js';
+import { state } from './state.js?v=20261217a';
+import { data, getPath, nearestLocation, yearlyFromHourly } from './data.js?v=20261217a';
 
 const WEIGHTS = { interest: 0.5, values: 0.1, route: 0.2, quals: 0.1, reach: 0.1 };
 const DREAM_BOOST = 0.15;
