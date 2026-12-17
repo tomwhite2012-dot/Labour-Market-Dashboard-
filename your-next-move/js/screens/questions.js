@@ -17,29 +17,31 @@ const QUESTIONS = {
     ask: 'What qualifications have you got so far?',
     sub: "No judgement. Loads of people start from scratch, and there are routes in for everyone.",
     options: [
-      { id: 'none', emoji: '🌱', label: 'None yet' },
-      { id: 'some', emoji: '📘', label: 'Some GCSEs', hint: 'But not English and maths at grade 4 (C) or above' },
-      { id: 'gcse_em', emoji: '✅', label: 'GCSEs including English and maths', hint: 'Grade 4 (C) or above' },
-      { id: 'alevel', emoji: '🎓', label: 'A levels or equivalent', hint: 'Like a BTEC, T level or Level 3 diploma' },
-      { id: 'other', emoji: '🤔', label: 'Something else, or not sure', hint: 'Including qualifications from another country' },
+      { id: 'none', colour: 'lime', emoji: '🌱', label: 'None yet' },
+      { id: 'some', colour: 'sky', emoji: '📘', label: 'Some GCSEs', hint: 'But not English and maths at grade 4 (C) or above' },
+      { id: 'gcse_em', colour: 'mint', emoji: '✅', label: 'GCSEs including English and maths', hint: 'Grade 4 (C) or above' },
+      { id: 'alevel', colour: 'violet', emoji: '🎓', label: 'A levels or equivalent', hint: 'Like a BTEC, T level or Level 3 diploma' },
+      { id: 'other', colour: 'yellow', emoji: '🤔', label: 'Something else, or not sure', hint: 'Including qualifications from another country' },
     ],
   },
   drive: {
     ask: 'Do you drive?',
+    layout: 'row',   // three big tiles side by side
     sub: "This helps us work out what's easy for you to get to.",
     options: [
-      { id: 'yes', emoji: '🚗', label: 'Yes, I can drive' },
-      { id: 'no', emoji: '🚌', label: "No, I get the bus, train or walk" },
-      { id: 'learning', emoji: '🔰', label: "I'm learning" },
+      { id: 'yes', colour: 'lime', emoji: '🚗', label: 'Yes', hint: 'I can drive', reply: 'Yes, I can drive' },
+      { id: 'no', colour: 'sky', emoji: '🚌', label: 'No', hint: 'Bus, train or walking', reply: 'No, I get the bus, train or walk' },
+      { id: 'learning', colour: 'yellow', emoji: '🔰', label: 'Learning', hint: "I'm having lessons", reply: "I'm learning" },
     ],
   },
   suits: {
     ask: 'What suits you right now?',
+    layout: 'tiles', // big stacked tiles
     sub: "There's no wrong answer, and you can always change your mind later.",
     options: [
-      { id: 'earn', emoji: '💷', label: 'Earn money now', hint: 'Get a job and start getting paid' },
-      { id: 'earnlearn', emoji: '🛠️', label: 'Earn while I learn', hint: 'An apprenticeship: a real, paid job with training built in' },
-      { id: 'learn', emoji: '📚', label: 'Learn first', hint: 'A college course to build skills, then find a job' },
+      { id: 'earn', colour: 'lime', emoji: '💷', label: 'Earn money now', hint: 'Get a job and start getting paid' },
+      { id: 'earnlearn', colour: 'pink', emoji: '🛠️', label: 'Earn while I learn', hint: 'An apprenticeship: a real, paid job with training built in' },
+      { id: 'learn', colour: 'sky', emoji: '📚', label: 'Learn first', hint: 'A college course to build skills, then find a job' },
     ],
   },
 };
@@ -83,9 +85,9 @@ export default {
           ${botBubble(`<strong>${esc(q.ask)}</strong>`)}
           ${q.sub ? botBubble(esc(q.sub), 'bubble--sub') : ''}
         </div>
-        <div class="answers" role="group" aria-label="${esc(q.ask)}">
+        <div class="answers${q.layout ? ` answers--${q.layout}` : ''}" role="group" aria-label="${esc(q.ask)}">
           ${q.options.map((o, i) => `
-            <button class="answer" type="button" data-id="${o.id}" aria-pressed="${state.answers[key] === o.id}" style="animation-delay:${120 + i * 50}ms">
+            <button class="answer" type="button" data-id="${o.id}" aria-pressed="${state.answers[key] === o.id}" style="animation-delay:${120 + i * 50}ms;--c:var(--${o.colour || 'lime'})">
               <span class="answer__emoji" aria-hidden="true">${o.emoji}</span>
               <span>${esc(o.label)}${o.hint ? `<span class="answer__hint">${esc(o.hint)}</span>` : ''}</span>
             </button>`).join('')}
@@ -102,7 +104,7 @@ export default {
         state.answers[key] = option.id;
         el.querySelectorAll('.answer').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         // Show their answer as a message bubble, like a chat
-        chat.insertAdjacentHTML('beforeend', `<div class="bubble bubble--me">${esc(option.label)}</div>`);
+        chat.insertAdjacentHTML('beforeend', `<div class="bubble bubble--me">${esc(option.reply || option.label)}</div>`);
         await pause(550);
         app.go(nextRoute(key));
       });
@@ -130,8 +132,8 @@ function renderPostcode(el, app) {
       </form>
       <div id="pcMsg" aria-live="polite"></div>
 
-      <div class="actions" id="skipRow" style="margin-top:auto">
-        <button class="text-link" type="button" id="skipPc">I'd rather not say. Show me options across Kent</button>
+      <div id="skipRow" class="skip-row">
+        <button class="text-link" type="button" id="skipPc">I'd rather not say. Show me all of Kent</button>
       </div>
     </div>`;
 
@@ -184,7 +186,7 @@ function renderPostcode(el, app) {
         <p>${text}</p>
         <p class="muted small">You can still look around with options from across Kent, or try a different postcode.</p>
         <button class="btn btn--primary btn--block" type="button" id="useKent">Show me Kent options anyway</button>
-        <button class="text-link" type="button" id="retry" style="display:block;margin:8px auto 0">Try a different postcode</button>
+        <button class="text-link text-link--centre" type="button" id="retry">Try a different postcode</button>
       </div>`;
     el.querySelector('#skipRow').hidden = true; // the message has its own "Kent options" button
     msg.querySelector('#useKent').addEventListener('click', () => accept(defaultPlace(), 'Show me Kent options', null));

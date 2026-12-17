@@ -25,11 +25,15 @@ export const state = {
   jobQuery: '',
   chosenPathId: null,
 
-  // "Don't know" route: one answer per quiz question (array of option ids)
+  // "Don't know" route: one answer per quiz question. Usually an option id;
+  // a list of ids for pick-several questions; { chip, text } for the dream
   quizAnswers: [],
   // Interest scores worked out from the quiz, by Holland type letter
   // R practical, I investigative, A creative, S helping, E leading/selling, C organising
   holland: null,
+  // Everything else the quiz found out: values, strengths, role model, dream and
+  // how open they are to a wildcard (see scoreProfile in match.js)
+  profile: null,
 
   // What we showed on the options screen (so Nav can talk about them later)
   matches: [],        // [{ pathId, routeKey, score }]
@@ -49,6 +53,7 @@ export function resetState() {
   state.chosenPathId = null;
   state.quizAnswers = [];
   state.holland = null;
+  state.profile = null;
   state.matches = [];
   state.surprise = null;
   state.matchKey = null;

@@ -39,6 +39,11 @@ export function getNavContext() {
     },
     jobTyped: state.jobQuery || null,
     interests: state.holland,                               // Holland scores from the quiz
+    values: state.profile ? state.profile.values : [],      // what matters to them in a job
+    strengths: state.profile ? state.profile.strengths : [],
+    roleModel: state.profile && state.profile.roleModel ? state.profile.roleModel.theme : null,
+    dream: state.profile && state.profile.dream ? state.profile.dream.text || state.profile.dream.chip : null,
+    wildcard: state.profile ? state.profile.openness : null, // how open they are to a surprise
     optionsShown: state.matches.map((m) => ({ pathId: m.pathId, route: m.routeKey })),
     surprise: state.surprise,
     lookingAt: selected ? { pathId: selected.id, title: selected.title, soc2020: selected.soc2020.code, route: state.selectedRouteKey } : null,

@@ -149,7 +149,7 @@ body.is-story .topbar { background: none; }
   margin: 20px -20px 0; padding: 16px 20px calc(16px + var(--safe-bottom));
   background: linear-gradient(to top, var(--bg) 70%, rgba(11,11,16,0));
 }
-.actions .text-link { display: block; margin-top: 12px; text-align: center; }
+.actions .text-link { display: flex; width: fit-content; margin: 12px auto 0; }
 
 .eyebrow {
   display: inline-block; font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
@@ -183,10 +183,14 @@ body.is-story .topbar { background: none; }
 .btn--block { width: 100%; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 .text-link {
-  background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink-2);
-  text-decoration: underline; text-underline-offset: 3px; font-size: .98rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+  padding: 10px 20px; border-radius: var(--pill); border: 2px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 650; font-size: .98rem; cursor: pointer; text-decoration: none;
+  transition: border-color var(--t-fast), background var(--t-fast);
 }
-.text-link:hover { color: var(--ink); }
+.text-link:hover { border-color: #444457; background: var(--surface-2); color: var(--ink); }
+.text-link--centre { display: flex; width: fit-content; margin: 10px auto 0; }
+.skip-row { display: flex; justify-content: center; margin-top: 14px; }
 
 /* Accent colour helpers (background + dark text) */
 .c-lime   { background: var(--lime);   color: var(--on-accent); }
@@ -294,20 +298,39 @@ body.is-story .topbar { background: none; }
 .typing i:nth-child(2) { animation-delay: .15s; }
 .typing i:nth-child(3) { animation-delay: .3s; }
 
-.answers { display: grid; gap: 10px; margin-top: auto; padding-top: 22px; }
+.answers { display: grid; gap: 12px; margin-top: auto; padding-top: 22px; }
+/* Each answer has its own colour (--c, set inline): a coloured emoji badge,
+   and the whole tile fills with that colour when picked */
 .answer {
-  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
-  min-height: 60px; padding: 14px 18px; border-radius: var(--radius-md);
+  --c: var(--lime);
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
+  min-height: 74px; padding: 14px 18px; border-radius: var(--radius-lg);
   border: 2px solid var(--line); background: var(--surface); cursor: pointer;
-  font-weight: 650; font-size: 1.04rem;
-  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease);
+  font-weight: 750; font-size: 1.1rem; line-height: 1.25;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
   animation: slide-up var(--t-med) var(--ease) both;
 }
-.answer:hover { border-color: #444457; }
-.answer:active { transform: scale(.98); }
-.answer[aria-pressed="true"] { border-color: var(--lime); background: #1c2410; }
-.answer__emoji { font-size: 1.4rem; width: 30px; text-align: center; flex: none; }
+.answer:hover { border-color: var(--c); }
+.answer:active { transform: scale(.97); }
+.answer[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: var(--on-accent); transform: scale(1.02); }
+.answer[aria-pressed="true"] .answer__hint { color: var(--on-accent); opacity: .8; }
+.answer[aria-pressed="true"] .answer__emoji { background: rgba(0, 0, 0, .12); }
+.answer__emoji {
+  flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 1.6rem; background: color-mix(in srgb, var(--c) 22%, transparent);
+}
 .answer__hint { display: block; font-weight: 500; font-size: .88rem; color: var(--ink-2); margin-top: 2px; }
+/* Big stacked tiles (e.g. "What suits you right now?") */
+.answers--tiles .answer { min-height: 120px; padding: 18px 20px; font-size: 1.2rem; }
+.answers--tiles .answer__emoji { width: 58px; height: 58px; font-size: 2rem; border-radius: 18px; }
+/* Big tiles side by side (e.g. "Do you drive?") */
+.answers--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.answers--row .answer {
+  flex-direction: column; align-items: flex-start; justify-content: space-between;
+  min-height: 230px; padding: 16px 10px 16px 12px; font-size: 1.08rem; hyphens: none;
+}
+.answers--row .answer__emoji { width: 56px; height: 56px; font-size: 2rem; border-radius: 18px; }
+.answers--row .answer__hint { font-size: .85rem; margin-top: 4px; }
 
 /* Postcode input */
 .composer { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
@@ -351,6 +374,25 @@ body.is-story .topbar { background: none; }
 .quiz-answer:active { transform: scale(.97); }
 .quiz-answer[aria-pressed="true"] { border-color: var(--lime); background: #1c2410; transform: scale(1.02); }
 .quiz-answer__emoji { font-size: 1.8rem; }
+.quiz-sub { margin: -6px 0 14px; }
+/* Pick-several questions and three-answer questions: shorter tiles */
+.quiz-answers--multi .quiz-answer,
+.quiz-answers--three .quiz-answer { min-height: 66px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 12px 14px; }
+.quiz-answers--multi .quiz-answer__emoji,
+.quiz-answers--three .quiz-answer__emoji { font-size: 1.5rem; }
+.quiz-answers--multi .quiz-answer:nth-child(n+5) { animation-delay: 160ms; }
+.quiz-answers--three { grid-template-columns: 1fr; }
+.quiz-count { text-align: center; margin: 14px 0 0; }
+/* The dream question */
+.dream-chips { margin-bottom: 18px; }
+.dream-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.dream-input input { padding-left: 20px; }
+/* Quiz result extras */
+.result-chip { cursor: default; animation: none; }
+.strength-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.strength-list li { display: flex; gap: 12px; align-items: flex-start; }
+.strength-list__emoji { font-size: 1.5rem; line-height: 1.2; }
+.dream-quote { font-size: 1.25rem; font-weight: 800; margin-bottom: .5em; }
 
 /* Quiz result */
 .type-badges { display: grid; gap: 12px; margin: 10px 0 18px; }
@@ -565,7 +607,8 @@ body.is-story .progress { display: none; }
 .share-card__brand .brand__mark { width: 26px; height: 26px; border-radius: 8px; font-size: .85rem; background: var(--on-accent); color: var(--lime); }
 .share-card__tag { margin-left: auto; font-weight: 600; font-size: .78rem; opacity: .8; text-align: right; }
 
-.end-links { display: flex; justify-content: center; gap: 18px; margin: 18px 0 8px; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 8px; }
+.end-links .text-link { white-space: nowrap; }
 
 /* ---------- 6. Nav button + panel ---------- */
 .nav-fab {
@@ -643,3 +686,36 @@ body.is-story .nav-fab { top: calc(var(--safe-top) + 22px); }
   }
   .entry-card, .bounce-arrow, .mystery__q, .nav-fab__dot { animation: none !important; }
 }
+
+/* ----- Design polish (Dec 2026) ----- */
+/* Job picker: big colourful tiles, like the interest cards */
+.job-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.job-tile {
+  --c: var(--lime);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px;
+  min-height: 118px; padding: 16px 14px; border-radius: var(--radius-md); text-align: left; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-weight: 750; font-size: 1.02rem; line-height: 1.25;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
+  animation: slide-up var(--t-med) var(--ease) both;
+}
+.job-tile:hover { border-color: var(--c); }
+.job-tile:active { transform: scale(.97); }
+.job-tile[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--on-accent); }
+.job-tile__emoji {
+  width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem;
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+}
+.job-tile[aria-pressed="true"] .job-tile__emoji { background: rgba(0, 0, 0, .12); }
+/* Detail page: a coloured icon on each section heading */
+.h-ico {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+  margin-right: 10px; font-size: 1.05rem; vertical-align: -8px;
+}
+/* Detail page: "Day to day" as small numbered cards */
+.day-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.day-cards li {
+  background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; font-size: .93rem; line-height: 1.35;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.day-cards__n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
