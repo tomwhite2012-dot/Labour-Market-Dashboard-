@@ -149,7 +149,7 @@ body.is-story .topbar { background: none; }
   margin: 20px -20px 0; padding: 16px 20px calc(16px + var(--safe-bottom));
   background: linear-gradient(to top, var(--bg) 70%, rgba(11,11,16,0));
 }
-.actions .text-link { display: block; margin-top: 12px; text-align: center; }
+.actions .text-link { display: flex; width: fit-content; margin: 12px auto 0; }
 
 .eyebrow {
   display: inline-block; font-size: .8rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
@@ -183,10 +183,14 @@ body.is-story .topbar { background: none; }
 .btn--block { width: 100%; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 .text-link {
-  background: none; border: 0; padding: 8px; cursor: pointer; color: var(--ink-2);
-  text-decoration: underline; text-underline-offset: 3px; font-size: .98rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+  padding: 10px 20px; border-radius: var(--pill); border: 2px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 650; font-size: .98rem; cursor: pointer; text-decoration: none;
+  transition: border-color var(--t-fast), background var(--t-fast);
 }
-.text-link:hover { color: var(--ink); }
+.text-link:hover { border-color: #444457; background: var(--surface-2); color: var(--ink); }
+.text-link--centre { display: flex; width: fit-content; margin: 10px auto 0; }
+.skip-row { display: flex; justify-content: center; margin-top: 14px; }
 
 /* Accent colour helpers (background + dark text) */
 .c-lime   { background: var(--lime);   color: var(--on-accent); }
@@ -603,7 +607,8 @@ body.is-story .progress { display: none; }
 .share-card__brand .brand__mark { width: 26px; height: 26px; border-radius: 8px; font-size: .85rem; background: var(--on-accent); color: var(--lime); }
 .share-card__tag { margin-left: auto; font-weight: 600; font-size: .78rem; opacity: .8; text-align: right; }
 
-.end-links { display: flex; justify-content: center; gap: 18px; margin: 18px 0 8px; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 8px; }
+.end-links .text-link { white-space: nowrap; }
 
 /* ---------- 6. Nav button + panel ---------- */
 .nav-fab {
@@ -681,3 +686,36 @@ body.is-story .nav-fab { top: calc(var(--safe-top) + 22px); }
   }
   .entry-card, .bounce-arrow, .mystery__q, .nav-fab__dot { animation: none !important; }
 }
+
+/* ----- Design polish (Dec 2026) ----- */
+/* Job picker: big colourful tiles, like the interest cards */
+.job-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.job-tile {
+  --c: var(--lime);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px;
+  min-height: 118px; padding: 16px 14px; border-radius: var(--radius-md); text-align: left; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-weight: 750; font-size: 1.02rem; line-height: 1.25;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease);
+  animation: slide-up var(--t-med) var(--ease) both;
+}
+.job-tile:hover { border-color: var(--c); }
+.job-tile:active { transform: scale(.97); }
+.job-tile[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--on-accent); }
+.job-tile__emoji {
+  width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem;
+  background: color-mix(in srgb, var(--c) 22%, transparent);
+}
+.job-tile[aria-pressed="true"] .job-tile__emoji { background: rgba(0, 0, 0, .12); }
+/* Detail page: a coloured icon on each section heading */
+.h-ico {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+  margin-right: 10px; font-size: 1.05rem; vertical-align: -8px;
+}
+/* Detail page: "Day to day" as small numbered cards */
+.day-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.day-cards li {
+  background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; font-size: .93rem; line-height: 1.35;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.day-cards__n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }

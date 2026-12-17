@@ -34,11 +34,11 @@ export default {
         </div>
         <p id="jobCount" class="visually-hidden" aria-live="polite"></p>
 
-        <div class="job-grid" id="jobs" role="group" aria-label="Jobs"></div>
+        <div class="job-tiles" id="jobs" role="group" aria-label="Jobs"></div>
         <div id="noJobs"></div>
 
-        <div class="actions" style="margin-top:auto">
-          <button class="text-link" type="button" id="toQuiz">Not sure after all? Take the quiz instead</button>
+        <div class="skip-row" style="margin-top:22px">
+          <button class="text-link" type="button" id="toQuiz">Not sure after all? Take the quiz</button>
         </div>
       </div>`;
 
@@ -52,8 +52,9 @@ export default {
       state.jobQuery = q; // kept so Nav can see what they were looking for
       const list = data.paths.filter((p) => matchesQuery(p, q));
       grid.innerHTML = list.map((p, i) => `
-        <button class="job-chip" type="button" data-id="${p.id}" aria-pressed="${state.chosenPathId === p.id}" style="animation-delay:${i * 25}ms">
-          <span aria-hidden="true">${p.emoji}</span> ${esc(p.title)}
+        <button class="job-tile" type="button" data-id="${p.id}" aria-pressed="${state.chosenPathId === p.id}" style="animation-delay:${i * 25}ms;--c:var(--${p.colour})">
+          <span class="job-tile__emoji" aria-hidden="true">${p.emoji}</span>
+          <span class="job-tile__title">${esc(p.cardTitle)}</span>
         </button>`).join('');
       count.textContent = `${list.length} jobs shown`;
 
@@ -63,10 +64,10 @@ export default {
           <p class="muted small" style="margin:0">Try another word (like "building", "health" or "computers"), or take the quiz to get some ideas.</p>
         </div>`;
 
-      grid.querySelectorAll('.job-chip').forEach((chip) => {
+      grid.querySelectorAll('.job-tile').forEach((chip) => {
         chip.addEventListener('click', async () => {
           state.chosenPathId = chip.dataset.id;
-          grid.querySelectorAll('.job-chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          grid.querySelectorAll('.job-tile').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
           await pause(250);
           app.go('options');
         });
