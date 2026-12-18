@@ -1,0 +1,22 @@
+{
+ "club": "HUL",
+ "summary": "RotoWire predicts Mendy in Hull's back three/five with Egan and Ajayi at the Etihad. McBurnie, Morita, Iroegbunam, Matazo and Stroud out. Hull are sixth.",
+ "claims": [
+  {
+   "player_id": 586,
+   "player": "Mendy",
+   "text": "Predicted to start: 'Egan, Ajayi and Mendy expected to protect Tzolakis'.",
+   "source_name": "RotoWire, Manchester City vs Hull City prediction and lineups",
+   "source_url": "https://www.rotowire.com/soccer/article/manchester-city-vs-hull-city-prediction-predicted-lineups-team-news-152011",
+   "date": "2026-12-17",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.9,
+    "gameweeks": [
+     16
+    ]
+   }
+  }
+ ],
+ "generated": "2026-12-18T07:10Z"
+}

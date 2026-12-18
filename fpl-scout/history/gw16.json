@@ -1,6 +1,6 @@
 {
  "gw": 16,
- "generated": "2026-12-16T07:37+00:00",
+ "generated": "2026-12-18T06:57+00:00",
  "horizon": [
   16,
   17,
@@ -12,25 +12,25 @@
   {
    "in": 586,
    "out": 389,
-   "season_gain": 13.7,
+   "season_gain": 13.9,
    "bar": 13.2,
    "weeks": 16.8,
    "kind": "season",
    "hold": null,
    "out_role": "hold",
-   "p_win_before": 0.0139,
-   "p_win_after": 0.0201,
-   "gain_next": 0.53,
-   "gain_3gw": 3.05,
+   "p_win_before": 0.0149,
+   "p_win_after": 0.0216,
+   "gain_next": 0.42,
+   "gain_3gw": 2.94,
    "gain_by_gw": [
-    0.53,
+    0.42,
     1.24,
     1.29,
     1.0,
-    0.93,
+    1.07,
     0.65,
     0.82,
-    1.07,
+    1.23,
     0.33,
     0.81,
     0.02,
@@ -66,16 +66,16 @@
     },
     {
      "team": "Eel Shipperley",
-     "points": -1.4
+     "points": -1.5
     }
    ],
    "backups": [],
-   "gain": 4.39,
+   "gain": 4.19,
    "fpl": "agrees",
    "soft_lock": false,
    "bar_reason": "Matheus N. is level with the best free agents within the model's error. The swap changes your XI in about 16.8 gameweeks, so it must add more than the model's own error over those weeks: +13.2",
-   "gain_3gw_players": 4.39,
-   "p_land": 0.94,
+   "gain_3gw_players": 4.19,
+   "p_land": 1.0,
    "threats": []
   }
  ],
@@ -84,8 +84,8 @@
   "out": 542,
   "gain": 9.13,
   "season_gain": -0.5,
-  "gain_next": 2.23,
-  "gain_3gw": 4.32,
+  "gain_next": 2.08,
+  "gain_3gw": 4.18,
   "bar": 10.0,
   "weeks": 16.8,
   "out_role": "hold",
@@ -104,7 +104,7 @@
   "in": 640,
   "out": 8,
   "gain": 0.88,
-  "season_gain": 8.3,
+  "season_gain": 8.4,
   "gain_next": 0.08,
   "gain_3gw": 0.9,
   "bar": 13.2,
@@ -119,8 +119,8 @@
   "gain_3gw_players": 0.88,
   "threats": []
  },
- "p_win_now": 0.0139,
- "p_win_after": 0.0201,
+ "p_win_now": 0.0149,
+ "p_win_after": 0.0216,
  "intel_effects": [
   {
    "player_id": 542,
@@ -131,7 +131,7 @@
    "domains": [
     "shieldsgazette.com"
    ],
-   "ignored": 0
+   "ignored": 1
   },
   {
    "player_id": 87,
@@ -145,16 +145,37 @@
    "ignored": 0
   },
   {
-   "player_id": 165,
-   "effect": "avail",
-   "value": 0.5,
-   "weight": 0.8,
-   "basis": "2 independent sources",
+   "player_id": 389,
+   "effect": "start_prob",
+   "value": 0.7,
+   "weight": 0.25,
+   "basis": "single rumour",
    "domains": [
-    "goal.com",
-    "tribuna.com"
+    "uk.sports.yahoo.com"
    ],
    "ignored": 0
+  },
+  {
+   "player_id": 586,
+   "effect": "start_prob",
+   "value": 0.9,
+   "weight": 0.31,
+   "basis": "single rumour",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "avail",
+   "value": 0.65,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 2
   },
   {
    "player_id": 165,
@@ -177,6 +198,28 @@
     "thefalse9.com"
    ],
    "ignored": 1
+  },
+  {
+   "player_id": 170,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 170,
+   "effect": "avail",
+   "value": 0.5,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
   }
  ]
 }

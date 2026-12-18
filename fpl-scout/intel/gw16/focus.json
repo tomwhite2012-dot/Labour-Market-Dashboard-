@@ -181,8 +181,8 @@
      "why": [
       "your squad"
      ],
-     "status": "i",
-     "news": "Thigh injury - Unknown return date"
+     "status": "d",
+     "news": "Thigh injury - 75% chance of playing"
     },
     {
      "id": 170,
@@ -191,8 +191,8 @@
      "why": [
       "your squad"
      ],
-     "status": "d",
-     "news": "Hamstring injury - 50% chance of playing"
+     "status": "i",
+     "news": "Hamstring injury - Unknown return date"
     }
    ]
   },

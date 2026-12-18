@@ -1,0 +1,22 @@
+{
+ "club": "MCI",
+ "summary": "Yahoo's predicted XI for Hull has Matheus Nunes at left-back alongside Khusanov, Guéhi and Gvardiol, with Anderson in midfield. Maresca's Friday presser (09:30) came after this run.",
+ "claims": [
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Predicted XI: 'Donnarumma; Nunes, Khusanov, Guehi, Gvardiol; Bouaddi, Anderson; Semenyo, Fernandez, Doku; Haaland'.",
+   "source_name": "Yahoo Sports, Man City XI vs Hull predicted lineup",
+   "source_url": "https://uk.sports.yahoo.com/news/man-city-xi-vs-hull-113027205.html",
+   "date": "2026-12-17",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.7,
+    "gameweeks": [
+     16
+    ]
+   }
+  }
+ ],
+ "generated": "2026-12-18T07:10Z"
+}
