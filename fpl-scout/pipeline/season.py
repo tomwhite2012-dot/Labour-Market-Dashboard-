@@ -62,6 +62,8 @@ DEFAULTS = {
     "want_gain": 2.0,          # season points a player must add before a rival would claim him
     "stream_weeks": 3,         # a short-term claim: you keep him this many gameweeks, then refill
                                # the slot from free agents (replacement level)
+    "min_gain": 0.5,           # season points any swap must add, whatever its bar: a swap that never
+                               # changes the best XI has a bar of 0
 }
 
 
@@ -370,7 +372,8 @@ def plan(se, league, squad, P, roles, locked=(), max_moves=8, candidates_per_pos
                 if i in used_in:
                     continue
                 t = se.best_test(current, o, i, role, base_xi)
-                if t["gain"] < t["bar"] and o not in sell:
+                # a swap that never changes the best XI has a bar of 0, so ask for a real gain too
+                if t["gain"] < max(t["bar"], se.S["min_gain"]) and o not in sell:
                     continue
                 options.append((t["gain"], o, i, t))
         if not options:

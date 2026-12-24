@@ -1,0 +1,356 @@
+{
+ "gw": 17,
+ "clubs": [
+  {
+   "club": "SUN",
+   "score": 14,
+   "players": [
+    {
+     "id": 534,
+     "name": "Hume",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 542,
+     "name": "E.Le Fée",
+     "pos": "MID",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "d",
+     "news": "Knee injury - 50% chance of playing"
+    },
+    {
+     "id": 553,
+     "name": "Isidor",
+     "pos": "FWD",
+     "why": [
+      "backup claim"
+     ],
+     "status": "d",
+     "news": "Hamstring injury - 75% chance of playing"
+    },
+    {
+     "id": 614,
+     "name": "Ahoka",
+     "pos": "MID",
+     "why": [
+      "short-term pick",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "NEW",
+   "score": 11,
+   "players": [
+    {
+     "id": 566,
+     "name": "Horníček",
+     "pos": "GKP",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 649,
+     "name": "Fernandez-Pardo",
+     "pos": "FWD",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 445,
+     "name": "Thiaw",
+     "pos": "DEF",
+     "why": [
+      "backup claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 465,
+     "name": "Osula",
+     "pos": "FWD",
+     "why": [
+      "backup claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "BRE",
+   "score": 8,
+   "players": [
+    {
+     "id": 87,
+     "name": "Ajer",
+     "pos": "DEF",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 96,
+     "name": "Damsgaard",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 98,
+     "name": "Janelt",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 556,
+     "name": "M.Sangaré",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "CHE",
+   "score": 7,
+   "players": [
+    {
+     "id": 165,
+     "name": "João Pedro",
+     "pos": "FWD",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 170,
+     "name": "Emegha",
+     "pos": "FWD",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "i",
+     "news": "Hamstring injury - Unknown return date"
+    }
+   ]
+  },
+  {
+   "club": "LIV",
+   "score": 7,
+   "players": [
+    {
+     "id": 367,
+     "name": "Gakpo",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 368,
+     "name": "Szoboszlai",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 380,
+     "name": "Ekitiké",
+     "pos": "FWD",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "i",
+     "news": "Achilles injury - Unknown return date"
+    }
+   ]
+  },
+  {
+   "club": "NFO",
+   "score": 6,
+   "players": [
+    {
+     "id": 472,
+     "name": "Murillo",
+     "pos": "DEF",
+     "why": [
+      "backup claim",
+      "medium-term pick"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 567,
+     "name": "Schlager",
+     "pos": "MID",
+     "why": [
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "ARS",
+   "score": 5,
+   "players": [
+    {
+     "id": 8,
+     "name": "Calafiori",
+     "pos": "DEF",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 13,
+     "name": "Rice",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "MCI",
+   "score": 5,
+   "players": [
+    {
+     "id": 389,
+     "name": "Matheus N.",
+     "pos": "DEF",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    },
+    {
+     "id": 481,
+     "name": "Anderson",
+     "pos": "MID",
+     "why": [
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "HUL",
+   "score": 5,
+   "players": [
+    {
+     "id": 586,
+     "name": "Mendy",
+     "pos": "DEF",
+     "why": [
+      "recommended claim",
+      "top free agent"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "EVE",
+   "score": 5,
+   "players": [
+    {
+     "id": 233,
+     "name": "Mykolenko",
+     "pos": "DEF",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "IPS",
+   "score": 5,
+   "players": [
+    {
+     "id": 316,
+     "name": "Emersonn",
+     "pos": "FWD",
+     "why": [
+      "recommended claim"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  },
+  {
+   "club": "BOU",
+   "score": 3,
+   "players": [
+    {
+     "id": 67,
+     "name": "Rayan",
+     "pos": "MID",
+     "why": [
+      "recommended drop",
+      "your squad"
+     ],
+     "status": "a",
+     "news": ""
+    }
+   ]
+  }
+ ]
+}

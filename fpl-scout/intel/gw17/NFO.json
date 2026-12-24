@@ -1,0 +1,46 @@
+{
+ "club": "NFO",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Murillo is available again after a one-match ban. One preview has him starting at Manchester United, another leaves him out.",
+ "claims": [
+  {
+   "player_id": 472,
+   "player": "Murillo",
+   "text": "Back from a one-match ban.",
+   "source_name": "Fantasy Football Scout",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+   "date": "2026-12-23",
+   "tag": "confirmed"
+  },
+  {
+   "player_id": 472,
+   "player": "Murillo",
+   "text": "Predicted to start in a back three at Manchester United.",
+   "source_name": "Racing Post",
+   "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/manchester-united-vs-nottingham-forest-predictions-team-news-odds-betting-tips-bet-builder-aWsC33J683pI/",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 472,
+   "player": "Murillo",
+   "text": "Not in this predicted team, with Milenković, Diomande and Cunha at the back.",
+   "source_name": "Statz",
+   "source_url": "https://statz.ai/team/nottingham-forest/predicted-lineup",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.4,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

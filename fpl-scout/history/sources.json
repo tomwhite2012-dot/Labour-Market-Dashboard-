@@ -19,6 +19,10 @@
   "hits": 1,
   "total": 3
  },
+ "fantasyfootballscout.co.uk": {
+  "hits": 1,
+  "total": 1
+ },
  "goal.com": {
   "hits": 1,
   "total": 1
@@ -32,8 +36,8 @@
   "total": 1
  },
  "livescore.com": {
-  "hits": 1,
-  "total": 2
+  "hits": 2,
+  "total": 3
  },
  "lufcnews.co.uk": {
   "hits": 1,
@@ -52,16 +56,20 @@
   "total": 1
  },
  "rotowire.com": {
-  "hits": 3,
-  "total": 3
+  "hits": 4,
+  "total": 4
+ },
+ "shieldsgazette.com": {
+  "hits": 1,
+  "total": 1
  },
  "sports.yahoo.com": {
   "hits": 1,
   "total": 1
  },
  "sportsmole.co.uk": {
-  "hits": 13,
-  "total": 16
+  "hits": 15,
+  "total": 19
  },
  "squawka.com": {
   "hits": 1,
@@ -76,8 +84,8 @@
   "total": 1
  },
  "thefalse9.com": {
-  "hits": 3,
-  "total": 3
+  "hits": 4,
+  "total": 4
  },
  "theleedspress.com": {
   "hits": 1,
@@ -85,6 +93,10 @@
  },
  "thestatszone.com": {
   "hits": 1,
+  "total": 1
+ },
+ "uk.sports.yahoo.com": {
+  "hits": 0,
   "total": 1
  },
  "yardbarker.com": {

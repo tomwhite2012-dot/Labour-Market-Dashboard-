@@ -1,0 +1,461 @@
+{
+ "gw": 17,
+ "generated": "2026-12-24T19:01+00:00",
+ "horizon": [
+  17,
+  18,
+  19
+ ],
+ "verdict": "SWAP",
+ "logic": "season",
+ "moves": [
+  {
+   "in": 586,
+   "out": 389,
+   "season_gain": 11.7,
+   "bar": 11.0,
+   "weeks": 14.1,
+   "kind": "season",
+   "hold": null,
+   "out_role": "hold",
+   "p_win_before": 0.0306,
+   "p_win_after": 0.04,
+   "gain_next": 1.07,
+   "gain_3gw": 2.43,
+   "gain_by_gw": [
+    1.07,
+    0.73,
+    0.64,
+    0.38,
+    0.74,
+    0.91,
+    0.86,
+    0.28,
+    0.91,
+    0.0,
+    0.43,
+    0.0,
+    0.0,
+    0.67,
+    0.26,
+    0.77,
+    0.35,
+    0.62,
+    0.63,
+    0.64,
+    0.27,
+    0.5
+   ],
+   "rivals": [
+    {
+     "team": "Djibril Seasnail",
+     "points": -7.2
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -3.5
+    },
+    {
+     "team": "Eel Shipperley",
+     "points": -2.4
+    },
+    {
+     "team": "Eddie McGoldfish",
+     "points": -2.0
+    },
+    {
+     "team": "Owlfish-Inge InLand",
+     "points": 0.9
+    }
+   ],
+   "backups": [],
+   "gain": 4.86,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Matheus N. is level with the best free agents within the model's error. The swap changes your XI in about 14.1 gameweeks, so it must add more than the model's own error over those weeks: +11",
+   "gain_3gw_players": 4.86,
+   "p_land": 0.93,
+   "threats": []
+  },
+  {
+   "in": 472,
+   "out": 8,
+   "season_gain": 15.4,
+   "bar": 11.9,
+   "weeks": 15.3,
+   "kind": "season",
+   "hold": null,
+   "out_role": "hold",
+   "p_win_before": 0.0145,
+   "p_win_after": 0.0219,
+   "gain_next": 0.0,
+   "gain_3gw": 1.25,
+   "gain_by_gw": [
+    0.0,
+    0.03,
+    1.22,
+    1.55,
+    0.46,
+    1.13,
+    0.83,
+    0.81,
+    0.94,
+    0.83,
+    0.91,
+    0.69,
+    0.49,
+    0.54,
+    0.39,
+    0.42,
+    1.11,
+    0.26,
+    0.9,
+    0.29,
+    1.04,
+    0.6
+   ],
+   "rivals": [
+    {
+     "team": "Djibril Seasnail",
+     "points": -7.2
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -4.1
+    },
+    {
+     "team": "Eel Shipperley",
+     "points": -2.4
+    },
+    {
+     "team": "Eddie McGoldfish",
+     "points": -1.7
+    }
+   ],
+   "backups": [
+    {
+     "id": 445,
+     "season_gain": 13.9,
+     "bar": 12.7,
+     "kind": "season",
+     "gain_next": 0.46,
+     "gain_3gw": 1.55,
+     "gain": 13.9,
+     "p_land": 0.0
+    }
+   ],
+   "gain": 1.66,
+   "fpl": "agrees",
+   "soft_lock": false,
+   "bar_reason": "Calafiori is level with the best free agents within the model's error. The swap changes your XI in about 15.3 gameweeks, so it must add more than the model's own error over those weeks: +11.9",
+   "gain_3gw_players": 1.66,
+   "p_land": 1.0,
+   "threats": []
+  },
+  {
+   "in": 542,
+   "out": 67,
+   "season_gain": 13.0,
+   "bar": 12.7,
+   "weeks": 16.3,
+   "kind": "season",
+   "hold": null,
+   "out_role": "hold",
+   "p_win_before": 0.0219,
+   "p_win_after": 0.0306,
+   "gain_next": -0.55,
+   "gain_3gw": -0.39,
+   "gain_by_gw": [
+    -0.55,
+    -0.12,
+    0.29,
+    0.91,
+    0.35,
+    1.44,
+    0.23,
+    1.03,
+    0.71,
+    0.73,
+    0.83,
+    1.23,
+    0.75,
+    0.5,
+    1.2,
+    0.65,
+    0.54,
+    0.73,
+    0.13,
+    0.66,
+    0.16,
+    0.63
+   ],
+   "rivals": [
+    {
+     "team": "Eddie McGoldfish",
+     "points": -13.4
+    },
+    {
+     "team": "Owlfish-Inge InLand",
+     "points": 9.7
+    },
+    {
+     "team": "Djibril Seasnail",
+     "points": -4.3
+    },
+    {
+     "team": "Nicky Halibutt",
+     "points": -3.7
+    },
+    {
+     "team": "Eel Shipperley",
+     "points": -1.6
+    }
+   ],
+   "backups": [],
+   "gain": -6.05,
+   "fpl": "disagrees",
+   "soft_lock": false,
+   "bar_reason": "Rayan is level with the best free agents within the model's error. The swap changes your XI in about 16.3 gameweeks, so it must add more than the model's own error over those weeks: +12.7",
+   "gain_3gw_players": -6.05,
+   "p_land": 1.0,
+   "threats": []
+  }
+ ],
+ "short_term": {
+  "in": 614,
+  "out": 13,
+  "gain": 1.34,
+  "season_gain": -2.0,
+  "gain_next": 0.38,
+  "gain_3gw": 0.79,
+  "bar": 9.6,
+  "weeks": 16.3,
+  "out_role": "hold",
+  "kind": "stream",
+  "hold": 3,
+  "bar_reason": "Rice is level with the best free agents within the model's error. A short-term claim: keep him 3 gameweeks, then refill the slot from free agents. It changes your XI in about 16.3 gameweeks, so it must add more than the model's error over those weeks: +9.6",
+  "fpl": "agrees",
+  "meets_threshold": false,
+  "soft_lock": false,
+  "gain_3gw_players": 1.34,
+  "threats": [
+   "Owlfish-Inge InLand"
+  ]
+ },
+ "medium_term": {
+  "in": 445,
+  "out": 87,
+  "gain": 0.84,
+  "season_gain": 7.8,
+  "gain_next": -0.13,
+  "gain_3gw": 0.66,
+  "bar": 12.7,
+  "weeks": 16.3,
+  "out_role": "hold",
+  "kind": "season",
+  "hold": null,
+  "bar_reason": "Ajer is level with the best free agents within the model's error. The swap changes your XI in about 16.3 gameweeks, so it must add more than the model's own error over those weeks: +12.7",
+  "fpl": "agrees",
+  "meets_threshold": false,
+  "soft_lock": false,
+  "gain_3gw_players": 0.84,
+  "threats": []
+ },
+ "p_win_now": 0.0145,
+ "p_win_after": 0.04,
+ "intel_effects": [
+  {
+   "player_id": 542,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 542,
+   "effect": "avail",
+   "value": 0.4,
+   "weight": 0.32,
+   "basis": "single rumour",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 553,
+   "effect": "avail",
+   "value": 0.6,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "fantasyfootballscout.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 472,
+   "effect": "start_prob",
+   "value": 0.575,
+   "weight": 0.85,
+   "basis": "2 independent sources",
+   "domains": [
+    "racingpost.com",
+    "statz.ai"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 8,
+   "effect": "start_prob",
+   "value": 0.55,
+   "weight": 0.32,
+   "basis": "single rumour",
+   "domains": [
+    "rotowire.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 67,
+   "effect": "start_prob",
+   "value": 0.75,
+   "weight": 0.8,
+   "basis": "2 independent sources",
+   "domains": [
+    "khelnow.com",
+    "racingpost.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 380,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "thisisanfield.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 380,
+   "effect": "avail",
+   "value": 0.4,
+   "weight": 0.3,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 87,
+   "effect": "start_prob",
+   "value": 0.9,
+   "weight": 0.25,
+   "basis": "single rumour",
+   "domains": [
+    "khelnow.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 649,
+   "effect": "start_prob",
+   "value": 0.85,
+   "weight": 0.9,
+   "basis": "2 independent sources",
+   "domains": [
+    "sports.yahoo.com",
+    "thefalse9.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 389,
+   "effect": "start_prob",
+   "value": 0.475,
+   "weight": 0.84,
+   "basis": "3 independent sources",
+   "domains": [
+    "101greatgoals.com",
+    "racingpost.com",
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 316,
+   "effect": "start_prob",
+   "value": 0.44999999999999996,
+   "weight": 0.75,
+   "basis": "2 independent sources",
+   "domains": [
+    "eadt.co.uk",
+    "khelnow.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 233,
+   "effect": "start_prob",
+   "value": 0.92,
+   "weight": 0.3,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 586,
+   "effect": "start_prob",
+   "value": 0.92,
+   "weight": 0.28,
+   "basis": "single rumour",
+   "domains": [
+    "racingpost.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 165,
+   "effect": "start_prob",
+   "value": 0.6,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "chelseafc.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 170,
+   "effect": "avail",
+   "value": 0.0,
+   "weight": 1.0,
+   "basis": "confirmed",
+   "domains": [
+    "caughtoffside.com"
+   ],
+   "ignored": 0
+  },
+  {
+   "player_id": 170,
+   "effect": "avail",
+   "value": 0.5,
+   "weight": 0.3,
+   "basis": "single rumour",
+   "domains": [
+    "sportsmole.co.uk"
+   ],
+   "ignored": 0
+  }
+ ]
+}

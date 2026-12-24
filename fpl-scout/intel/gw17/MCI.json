@@ -1,0 +1,52 @@
+{
+ "club": "MCI",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Previews split on right-back at Newcastle: more have Khusanov than Matheus Nunes. Only Kovačić is out.",
+ "claims": [
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Predicted on the bench at Newcastle, with Khusanov at right-back.",
+   "source_name": "Racing Post",
+   "source_url": "https://racingpost.com/sport/football-tips/premier-league/newcastle-vs-man-city-predictions-team-news-odds-betting-tips-bet-builder-aKU2X1i8J3lV",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.35,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Khusanov predicted at right-back.",
+   "source_name": "101 Great Goals",
+   "source_url": "https://www.101greatgoals.com/match-previews/premier-league-matches/newcastle-v-manchester-city-preview-expected-line-ups-stats-stream-where-to-watch/",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.35,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 389,
+   "player": "Matheus N.",
+   "text": "Predicted to start at right-back.",
+   "source_name": "Sports Mole",
+   "source_url": "https://www.sportsmole.co.uk/football/man-city/predicted-lineups/haaland-decision-how-man-city-could-line-up-against-newcastle_611730.html",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.6,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

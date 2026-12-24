@@ -1,0 +1,52 @@
+{
+ "club": "NEW",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Wissa is suspended for Manchester City. Jaissle has been giving Fernandez-Pardo a run at centre-forward ahead of Osula, and he has three goals in his last two games. The club wants a striker in January.",
+ "claims": [
+  {
+   "player_id": 649,
+   "player": "Fernandez-Pardo",
+   "text": "Jaissle is considering a run in the side for him in place of Osula through the festive period.",
+   "source_name": "Yahoo Sports",
+   "source_url": "https://sports.yahoo.com/soccer/articles/matthias-jaissle-consider-fernandez-pardo-082400379.html",
+   "date": "2026-12-12",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.85,
+    "gameweeks": [
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "player_id": 649,
+   "player": "Fernandez-Pardo",
+   "text": "With Wissa suspended, previews have him leading the line against Manchester City.",
+   "source_name": "The False 9",
+   "source_url": "https://thefalse9.com/2026/12/newcastle-vs-man-city-lineups-team-news-burn-kovacic-26-december.html",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.85,
+    "gameweeks": [
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "player_id": 649,
+   "player": "Fernandez-Pardo",
+   "text": "Newcastle reportedly want a new striker in January whatever happens with him.",
+   "source_name": "Yahoo Sports",
+   "source_url": "https://sports.yahoo.com/soccer/articles/newcastle-fernandez-pardo-plans-revealed-160000697.html",
+   "date": "2026-12-15",
+   "tag": "rumour"
+  }
+ ]
+}

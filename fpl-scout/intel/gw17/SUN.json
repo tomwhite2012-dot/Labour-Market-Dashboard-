@@ -1,0 +1,52 @@
+{
+ "club": "SUN",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Le Fée is still in pain with his knee and misses Everton; one report has him needing another week or two. Isidor is back in training and close. Xhaka and Brobbey are out until about mid or late January.",
+ "claims": [
+  {
+   "player_id": 542,
+   "player": "E.Le Fée",
+   "text": "Le Bris: still recovering and will miss Saturday's match at Everton. The knee is stable but still painful.",
+   "source_name": "RotoWire",
+   "source_url": "https://www.rotowire.com/soccer/headlines/enzo-le-fee-injury-still-recovering-555127",
+   "date": "2026-12-23",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 542,
+   "player": "E.Le Fée",
+   "text": "Could need another week or two, with three possible returns between 26 December and 5 January.",
+   "source_name": "RotoWire",
+   "source_url": "https://www.rotowire.com/soccer/headlines/enzo-le-fee-injury-still-recovering-555127",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.4,
+    "gameweeks": [
+     18
+    ]
+   }
+  },
+  {
+   "player_id": 553,
+   "player": "Isidor",
+   "text": "Back in training this week; Le Bris says he 'could be close' for the weekend.",
+   "source_name": "Fantasy Football Scout",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+   "date": "2026-12-23",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.6,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

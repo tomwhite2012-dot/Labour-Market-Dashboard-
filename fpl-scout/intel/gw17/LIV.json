@@ -1,0 +1,54 @@
+{
+ "club": "LIV",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Ekitiké is now expected in February at the earliest. Gakpo and Szoboszlai are in the predicted side at Hull; Szoboszlai was ill earlier in the week. Van Dijk is a doubt, Gravenberch unlikely, Araújo suspended.",
+ "claims": [
+  {
+   "player_id": 380,
+   "player": "Ekitiké",
+   "text": "Iraola: recovery is 'going slower than we expected' and a return before the end of January is 'going to be difficult'.",
+   "source_name": "This Is Anfield",
+   "source_url": "https://www.thisisanfield.com/2026/12/conor-bradley-hugo-ekitike-injury-update-slower-than-expected/",
+   "date": "2026-12-23",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   }
+  },
+  {
+   "player_id": 380,
+   "player": "Ekitiké",
+   "text": "L'Equipe: back in training only in mid-February after a setback. Liverpool and his agent dispute that there was a setback.",
+   "source_name": "Sports Mole",
+   "source_url": "https://www.sportsmole.co.uk/football/liverpool/news/liverpool-suffer-ekitike-injury-setback-after-iraola-admission_611697.html",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.4,
+    "gameweeks": [
+     24,
+     25,
+     26
+    ]
+   }
+  },
+  {
+   "player_id": 368,
+   "player": "Szoboszlai",
+   "text": "Among the players who were ill this week, but in the predicted team at Hull.",
+   "source_name": "Fantasy Football Scout",
+   "source_url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+   "date": "2026-12-23",
+   "tag": "rumour"
+  }
+ ]
+}

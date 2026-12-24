@@ -1,0 +1,22 @@
+{
+ "club": "ARS",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Arteta reports no new injuries. Hincapié has signed a new deal and is sharing left-back with Calafiori, who did not play in GW16. No word on who starts at Crystal Palace.",
+ "claims": [
+  {
+   "player_id": 8,
+   "player": "Calafiori",
+   "text": "Fit, but Hincapié started at left-back earlier this month as Arteta rotates in a busy spell.",
+   "source_name": "RotoWire",
+   "source_url": "https://www.rotowire.com/soccer/headlines/riccardo-calafiori-news-unused-against-brentford-550802",
+   "date": "2026-12-03",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.55,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "club": "IPS",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Gary O'Neil has been sacked; Sone Aluko is in charge for now and Anthony Barry is expected to take over. Previews disagree on whether Emersonn starts against Brentford.",
+ "claims": [
+  {
+   "player_id": 316,
+   "player": "Emersonn",
+   "text": "Predicted to lead the line against Brentford.",
+   "source_name": "Khel Now",
+   "source_url": "https://khelnow.com/football/ipswich-town-vs-brentford-preview-premier-league-202612",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.6,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 316,
+   "player": "Emersonn",
+   "text": "Left out of the local paper's proposed team after 'a frustrating afternoon' against Newcastle, with Enciso up front instead.",
+   "source_name": "East Anglian Daily Times",
+   "source_url": "https://www.eadt.co.uk/sport/26844683.ipswich-town---proposed-xi-brentford-clash/",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.3,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

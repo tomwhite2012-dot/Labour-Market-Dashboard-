@@ -391,14 +391,39 @@ class Model:
 
     def absent(self, pid, gw):
         """He didn't play in gameweek `gw` while FPL had him flagged injured, doubtful, suspended or
-        unavailable before it: that match says nothing about his place in the side."""
-        return (self.flags.get(gw, {}).get(pid) is not None
-                and self.pstats[pid].get(gw, {}).get("minutes", 0) == 0)
+        unavailable before it: that match says nothing about his place in the side. Flags are only on
+        file from the first gameweek in history/flags.json, so for a player already injured then, the
+        matches he missed straight before it count too."""
+        if self.pstats[pid].get(gw, {}).get("minutes", 0) > 0:
+            return False
+        if self.flags.get(gw, {}).get(pid) is not None:
+            return True
+        first = min(self.flags) if self.flags else None
+        if first is None or gw >= first or first >= self.next_gw or self.flags[first].get(pid) != "i":
+            return False
+        return all(self.pstats[pid].get(g, {}).get("minutes", 0) == 0 for g in range(gw, first + 1))
+
+    def eased_back(self, pid, team, gws=None):
+        """His first one or two matches back from a flagged absence of two or more, if he came off the
+        bench in them: he was being eased in, so they say nothing about his place in the side either."""
+        gws = sorted(self.team_gws[team]) if gws is None else gws
+        out, run, back = set(), 0, 0
+        for g in gws:
+            st = self.pstats[pid].get(g, {})
+            if self.absent(pid, g):
+                run, back = (run + 1 if not back else 1), 0
+            elif run >= 2 and back < 2 and st.get("minutes", 0) > 0 and st.get("starts", 0) == 0:
+                out.add(g)
+                back += 1
+            else:
+                run, back = 0, 0
+        return out
 
     def minutes_profile(self, pid, team, skip_absences=False):
         gws = sorted(self.team_gws[team])
         if skip_absences:
-            gws = [g for g in gws if not self.absent(pid, g)]
+            eased = self.eased_back(pid, team, gws)
+            gws = [g for g in gws if not self.absent(pid, g) and g not in eased]
         gws = gws[-6:]
         weights = [1, 1, 1.5, 1.5, 2, 2][-len(gws):] if gws else []
         sw = sum(weights) or 1
@@ -462,8 +487,14 @@ class Model:
         gws = sorted(self.team_gws[team])
         played = [g for g in gws if self.pstats[pid].get(g, {}).get("minutes", 0) > 0]
         if not played:
-            return None
-        gws = [g for g in gws if g >= played[0] and not self.absent(pid, g)]
+            # injured all season: the role he had in past Premier League seasons is all there is
+            hr = self.hist_role.get(pid) if self.P["history_role_games"] else None
+            if not hr or self.elements[pid].get("status") != "i":
+                return None
+            n = self.P["history_role_games"]
+            return {"p_start": (n * hr[0] + 0.5) / (n + 1), "p_sub": (n * hr[1] + 0.25) / (n + 1), "games": 0}
+        eased = self.eased_back(pid, team, gws)
+        gws = [g for g in gws if g >= played[0] and not self.absent(pid, g) and g not in eased]
         if self.elements[pid].get("status") in ("i", "d", "s", "n"):
             gws = [g for g in gws if g <= played[-1]]
         st = [self.pstats[pid].get(g, {}) for g in gws]
@@ -535,7 +566,15 @@ class Model:
         out_now = el.get("status") in ("i", "d", "s", "n")
         team_last = max(self.team_gws[team]) if self.team_gws[team] else None
         # fit again after missing the last match while flagged: eased back in like a dated return
-        returning = bool(season and fit and not out_now and team_last and self.absent(pid, team_last))
+        # `back` = how many matches of the ease-in he has already had, as a substitute
+        returning, back = False, 0
+        if season and fit and not out_now and team_last:
+            eased = self.eased_back(pid, team)
+            for g in sorted(self.team_gws[team], reverse=True)[:2]:
+                if g not in eased:
+                    break
+                back += 1
+            returning = bool(back) or self.absent(pid, team_last)
         ret = self.return_date(el) if season and out_now else None
         r = self.rates(pid, el)
         ce = self.classic_by_code.get(el["code"], {})
@@ -559,8 +598,8 @@ class Model:
                     p_start_raw = w * prof["p_start"] + (1 - w) * fit["p_start"]
                     p_sub_raw = w * prof["p_sub"] + (1 - w) * fit["p_sub"]
                     ease = self.P["return_ease_in"]
-                    if returning and k < len(ease):
-                        p_start_raw *= ease[k]
+                    if returning and k + back < len(ease):
+                        p_start_raw *= ease[k + back]
             mult, pen = 1.0, 0.0
             for e in eff:
                 if e.get("gameweeks") and gw not in e["gameweeks"]:

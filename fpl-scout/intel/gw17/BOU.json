@@ -1,0 +1,37 @@
+{
+ "club": "BOU",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Rayan was on the bench against Coventry after starting all 15 league games before it. Previews expect him back in the team at Spurs.",
+ "claims": [
+  {
+   "player_id": 67,
+   "player": "Rayan",
+   "text": "Predicted back in the side on the right at Tottenham.",
+   "source_name": "Khel Now",
+   "source_url": "https://khelnow.com/football/tottenham-vs-bournemouth-preview-premier-league-202612",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 67,
+   "player": "Rayan",
+   "text": "Predicted to start on the right of the front three at Tottenham.",
+   "source_name": "Racing Post",
+   "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/premier-league-match-predictions-odds-tips-for-boxing-day-aMuN63D5Qm3I/",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.75,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

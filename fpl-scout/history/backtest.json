@@ -1,18 +1,18 @@
 {
- "players_scored": 5316,
+ "players_scored": 5783,
  "gameweeks": [
   4,
-  15
+  16
  ],
- "mae": 1.69,
- "bias": -0.093,
- "corr": 0.425,
- "mae_ppg": 1.812,
- "mae_last5": 1.776,
- "corr_ppg": 0.371,
- "mins_mae": 20.1,
- "top30_actual": 4.57,
- "top30_naive": 3.9,
+ "mae": 1.682,
+ "bias": -0.094,
+ "corr": 0.43,
+ "mae_ppg": 1.802,
+ "mae_last5": 1.767,
+ "corr_ppg": 0.377,
+ "mins_mae": 20.0,
+ "top30_actual": 4.61,
+ "top30_naive": 4.05,
  "per_gw": [
   {
    "gw": 4,
@@ -85,62 +85,68 @@
    "mae": 1.696,
    "top30_actual": 5.2,
    "top30_naive": 4.37
+  },
+  {
+   "gw": 16,
+   "mae": 1.59,
+   "top30_actual": 5.17,
+   "top30_naive": 5.8
   }
  ],
  "by_pos": {
   "GKP": {
-   "mae": 2.003,
-   "bias": -0.242
+   "mae": 1.975,
+   "bias": -0.181
   },
   "DEF": {
-   "mae": 1.822,
-   "bias": -0.006
+   "mae": 1.789,
+   "bias": -0.008
   },
   "MID": {
-   "mae": 1.547,
-   "bias": -0.1
+   "mae": 1.559,
+   "bias": -0.115
   },
   "FWD": {
-   "mae": 1.724,
-   "bias": -0.255
+   "mae": 1.719,
+   "bias": -0.228
   }
  },
  "calibration": [
   {
    "band": "0-1",
-   "n": 1682,
+   "n": 1842,
    "pred": 0.41,
-   "actual": 0.66
+   "actual": 0.64
   },
   {
    "band": "1-2",
-   "n": 1117,
-   "pred": 1.47,
-   "actual": 1.75
+   "n": 1213,
+   "pred": 1.48,
+   "actual": 1.76
   },
   {
    "band": "2-3",
-   "n": 1085,
-   "pred": 2.51,
-   "actual": 2.42
+   "n": 1186,
+   "pred": 2.5,
+   "actual": 2.43
   },
   {
    "band": "3-4",
-   "n": 1078,
+   "n": 1148,
    "pred": 3.44,
-   "actual": 3.29
+   "actual": 3.26
   },
   {
    "band": "4-5",
-   "n": 308,
+   "n": 338,
    "pred": 4.37,
-   "actual": 4.6
+   "actual": 4.62
   },
   {
    "band": "5-+",
-   "n": 46,
-   "pred": 5.35,
-   "actual": 4.54
+   "n": 56,
+   "pred": 5.36,
+   "actual": 4.89
   }
  ],
  "params": {
@@ -165,48 +171,48 @@
   "points_blend_k": 0
  },
  "season_error": {
-  "lasting_per_gw": 1.11,
-  "luck_per_gw": 2.72,
+  "lasting_per_gw": 1.1,
+  "luck_per_gw": 2.71,
   "cutoffs": [
    5,
-   15
+   16
   ],
   "by_weeks": [
    {
     "weeks": 1,
-    "n": 3031,
-    "player": 2.93,
-    "swap": 4.32
+    "n": 3368,
+    "player": 2.92,
+    "swap": 4.27
    },
    {
     "weeks": 2,
-    "n": 2701,
-    "player": 2.23,
-    "swap": 3.28
+    "n": 3031,
+    "player": 2.24,
+    "swap": 3.29
    },
    {
     "weeks": 3,
-    "n": 2379,
+    "n": 2701,
     "player": 1.91,
-    "swap": 2.86
+    "swap": 2.85
    },
    {
     "weeks": 4,
-    "n": 2064,
-    "player": 1.74,
-    "swap": 2.55
+    "n": 2379,
+    "player": 1.73,
+    "swap": 2.52
    },
    {
     "weeks": 6,
-    "n": 1473,
-    "player": 1.59,
-    "swap": 2.36
+    "n": 1763,
+    "player": 1.57,
+    "swap": 2.33
    },
    {
     "weeks": 8,
-    "n": 924,
-    "player": 1.47,
-    "swap": 2.2
+    "n": 1191,
+    "player": 1.45,
+    "swap": 2.15
    }
   ]
  }

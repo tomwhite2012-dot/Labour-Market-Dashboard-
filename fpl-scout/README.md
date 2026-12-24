@@ -48,6 +48,11 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
    missed while flagged is left out of his role, and a player back from one is eased in over two weeks like a
    dated return. Added 10 Dec 2026, when Gakpo came off the injury list and his five missed games made him look
    dropped (63 season points became 43). Blanks without a recorded flag still count as before.
+   Extended 24 Dec 2026, when João Pedro's comeback as a substitute cut him from 86 season points to 53: for a
+   player already injured when the flag records begin (GW11), the blanks just before count as injury too, and
+   up to two substitute appearances straight after a flagged absence of two or more matches are left out of his
+   role. The replay can't test this: João Pedro is the only case so far. A player injured all season is valued on
+   his past-season role from his return, instead of at zero.
    **Track record.** Each player's last two Premier League seasons (2024/25 and 2025/26, from the official FPL
    site, kept in `data/past_seasons.json`) count alongside this season. In his per-90 rates (xG, xA, bonus,
    cards, saves) a minute of last season counts as 0.3 of a minute of this season, and the season before half
@@ -79,7 +84,8 @@ in `pipeline/season.py`; its settings are the `season` block in `config.json`.
    inside the model's error, so it is not a reason to drop an established starter.
    **Short-term claims.** Every swap is also tested as a claim kept `season.stream_weeks` (3) gameweeks and
    then refilled from free agents. Its bar is two players' error for those weeks and one player's after. The
-   scout takes whichever version clears its bar by more.
+   scout takes whichever version clears its bar by more. Any swap must also add at least `season.min_gain`
+   (0.5) points, because one that never changes the best XI has a bar of 0.
    Roles compare each player's season points above a free agent with the model's error on him, times
    `season.role_z` (1, kept apart from `confidence_z`): *core* (clearly above), *stash* (the same, but out
    now), *hold* (level within the error) or *below free agent* (clearly below). Letting a below-free-agent

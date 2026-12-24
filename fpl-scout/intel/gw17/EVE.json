@@ -1,0 +1,22 @@
+{
+ "club": "EVE",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Garner is suspended for Sunderland and Nørgaard is a long-term absentee. Mykolenko is in the predicted team.",
+ "claims": [
+  {
+   "player_id": 233,
+   "player": "Mykolenko",
+   "text": "Predicted to start at left-back against Sunderland.",
+   "source_name": "Sports Mole",
+   "source_url": "https://www.sportsmole.co.uk/football/everton/relegation-battle/preview/everton-vs-sunderland-prediction-team-news-lineups_611715.html",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.92,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

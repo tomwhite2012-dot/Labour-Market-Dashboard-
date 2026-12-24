@@ -1,0 +1,22 @@
+{
+ "club": "BRE",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "No new injuries. Kelleher is suspended. Ajer is in the predicted back four at Ipswich.",
+ "claims": [
+  {
+   "player_id": 87,
+   "player": "Ajer",
+   "text": "Predicted to start at centre-back at Ipswich.",
+   "source_name": "Khel Now",
+   "source_url": "https://khelnow.com/football/ipswich-town-vs-brentford-preview-premier-league-202612",
+   "date": "2026-12-24",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.9,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

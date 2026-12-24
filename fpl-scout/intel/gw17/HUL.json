@@ -1,0 +1,22 @@
+{
+ "club": "HUL",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "Mendy is in every predicted Hull back line against Liverpool. Coyle, McBurnie and several left-backs are out.",
+ "claims": [
+  {
+   "player_id": 586,
+   "player": "Mendy",
+   "text": "Predicted to start at centre-back against Liverpool.",
+   "source_name": "Racing Post",
+   "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/hull-vs-liverpool-predictions-team-news-odds-betting-tips-bet-builder-a0HEy9C4EV99/",
+   "date": "2026-12-23",
+   "tag": "rumour",
+   "effect": {
+    "start_prob": 0.92,
+    "gameweeks": [
+     17
+    ]
+   }
+  }
+ ]
+}

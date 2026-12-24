@@ -1,0 +1,55 @@
+{
+ "club": "CHE",
+ "generated": "2026-12-24T19:20Z",
+ "summary": "João Pedro (thigh) came on against Aston Villa and came through it. Alonso decides on Boxing Day whether he starts at Coventry on Sunday. Emegha (hamstring) is out until about mid-January. James and Hato are out until the New Year.",
+ "claims": [
+  {
+   "player_id": 165,
+   "player": "João Pedro",
+   "text": "Alonso, 23 December: 'We still have a few days, and we will check, and probably on Saturday we will decide everything.' He was 'feeling fine' after his return as a substitute against Villa.",
+   "source_name": "Chelsea FC",
+   "source_url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry",
+   "date": "2026-12-23",
+   "tag": "confirmed",
+   "effect": {
+    "start_prob": 0.6,
+    "gameweeks": [
+     17
+    ]
+   }
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Alonso: 'going to be a few weeks out' with the hamstring injury, still awaiting a full diagnosis. Misses Coventry and Ipswich.",
+   "source_name": "CaughtOffside",
+   "source_url": "https://www.caughtoffside.com/2026/12/18/xabi-alonso-confirms-hamstring-blow-for-in-form-chelsea-player/",
+   "date": "2026-12-18",
+   "tag": "confirmed",
+   "effect": {
+    "avail": 0.0,
+    "gameweeks": [
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "player_id": 170,
+   "player": "Emegha",
+   "text": "Listed as not back before the middle of January.",
+   "source_name": "Sports Mole",
+   "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/pedro-caicedo-boost-chelsea-injury-suspension-list-vs-aston-villa_611394.html",
+   "date": "2026-12-20",
+   "tag": "rumour",
+   "effect": {
+    "avail": 0.5,
+    "gameweeks": [
+     21
+    ]
+   }
+  }
+ ]
+}
